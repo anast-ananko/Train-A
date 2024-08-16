@@ -1,1 +1,112 @@
-/* You can add global styles to this file, and also import other style files */
+// Color sets
+$completely-white: #ffffff;
+$medium-white: #f8f9fa;
+
+$dark-black: #050505;
+$medium-black: #191919;
+$light-black: #2c2c2c;
+
+$color-primary-0: #128888;
+$color-primary-1: #246666;
+$color-primary-2: #065858;
+$color-primary-3: #45c3c3;
+$color-primary-4: #66c3c3;
+
+$color-secondary-a-0: #e39f1f;	
+$color-secondary-a-1: #aa843c;
+$color-secondary-a-2: #93640a;
+$color-secondary-a-3: #f1bb55;
+$color-secondary-a-4: #f1c97e;
+
+$color-secondary-b-0: #e3281f;
+$color-secondary-b-1: #aa413c;
+$color-secondary-b-2: #93110a;
+$color-secondary-b-3: #f15c55;
+$color-secondary-b-4: #f1847e;
+
+// Success, warning, error
+$success-color: $color-primary-0;
+$warning-color: $color-secondary-a-0;
+$error-color: $color-secondary-b-2;
+
+// Shadows and borders
+$box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+$border-radius: 4px;
+
+// Spacing
+$spacing-small: 8px;
+$spacing-medium: 16px;
+$spacing-large: 24px;
+
+// Font sizes
+$font-size-xsmall: 10px;
+$font-size-small: 12px;
+$font-size-medium: 14px;
+$font-size-large: 16px;
+$font-size-xlarge: 20px;
+$font-size-xxlarge: 24px;
+
+// Breakpoints
+$breakpoint-small: 576px;
+$breakpoint-medium: 768px;
+$breakpoint-large: 992px;
+$breakpoint-xlarge: 1200px;
+
+// Pages
+$background-color: $completely-white;
+$text-color: $medium-black;
+
+// Fonts
+$font-family-base: "Gill Sans", "Roboto", "Arial", sans-serif;
+$font-size-base: $font-size-xsmall;
+$line-height-base: 1.5;
+
+* {
+  font-size: $font-size-base;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow-x: hidden;
+ }
+
+body {
+  background: $background-color;
+  font-family: $font-family-base;
+  line-height: $line-height-base;
+  color: $text-color;
+}
+// Headings
+h1 {
+  font-size: $font-size-xxlarge;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: $font-size-xlarge;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: $font-size-large;
+  line-height: 1.4;
+}
+
+h4 {
+  font-size: $font-size-medium;
+  line-height: 1.5;
+}
+
+h5 {
+  font-size: $font-size-small;
+  line-height: 1.6;
+}
+
+h6 {
+  font-size: $font-size-xsmall;
+  line-height: 1.6;
+}
