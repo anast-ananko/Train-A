@@ -1,1 +1,43 @@
-<p>sign-in works!</p>
+<div class="sign-in-container">
+  <h2>Sign In</h2>
+  <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="email">Email</label>
+      <input
+        id="email"
+        formControlName="email"
+        placeholder="Enter your email" />
+      @if (submitted && signInForm.get('email')?.hasError('required')) {
+        <tui-error error="Required" />
+      }
+      @if (submitted && signInForm.get('email')?.hasError('pattern')) {
+        <tui-error error="Incorrect email" />
+      }
+    </div>
+
+    <div>
+      <label for="password">Password</label>
+      <input
+        id="password"
+        formControlName="password"
+        type="password"
+        placeholder="Enter your password" />
+      @if (submitted && signInForm.get('password')?.hasError('required')) {
+        <tui-error error="Required" />
+      }
+      @if (submitted && signInForm.get('password')?.hasError('minlength')) {
+        <tui-error error="Password must be at least 8 characters long" />
+      }
+    </div>
+
+    <div class="buttons-block">
+      <button
+        tuiButton
+        type="submit"
+        [disabled]="submitted && signInForm.invalid">
+        Sign In
+      </button>
+      <a tuiLink [routerLink]="['/sign-up']">Sign Up</a>
+    </div>
+  </form>
+</div>

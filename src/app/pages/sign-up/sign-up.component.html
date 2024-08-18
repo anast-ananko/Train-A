@@ -1,1 +1,57 @@
-<p>sign-up works!</p>
+<div class="sign-up-container">
+  <h2>Sign Up</h2>
+  <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="email">Email</label>
+      <input
+        id="email"
+        formControlName="email"
+        placeholder="Enter your email" />
+      @if (submitted && signUpForm.get('email')?.hasError('required')) {
+        <tui-error error="Required" />
+      }
+    </div>
+
+    <div>
+      <label for="password">Password</label>
+      <input
+        id="password"
+        formControlName="password"
+        type="password"
+        placeholder="Enter your password" />
+      @if (submitted && signUpForm.get('password')?.hasError('required')) {
+        <tui-error error="Required" />
+      }
+      @if (submitted && signUpForm.get('password')?.hasError('minlength')) {
+        <tui-error error="Password must be at least 8 characters long" />
+      }
+    </div>
+
+    <div>
+      <label for="repeatPassword">Repeat Password</label>
+      <input
+        id="repeatPassword"
+        formControlName="repeatPassword"
+        type="password"
+        placeholder="Repeat your password" />
+      @if (
+        submitted && signUpForm.get('repeatPassword')?.hasError('required')
+      ) {
+        <tui-error error="Required" />
+      }
+      @if (submitted && signUpForm.hasError('mismatch')) {
+        <tui-error error="Passwords do not match" />
+      }
+    </div>
+
+    <div class="buttons-block">
+      <button
+        tuiButton
+        type="submit"
+        [disabled]="submitted && signUpForm.invalid">
+        Register
+      </button>
+      <a tuiLink [routerLink]="['/sign-in']">Sign In</a>
+    </div>
+  </form>
+</div>

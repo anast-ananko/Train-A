@@ -1,0 +1,68 @@
+@import '../../../styles.scss';
+
+.sign-up-container {
+  max-width: 400px;
+  margin: $spacing-large auto;
+  padding: $spacing-medium;
+
+  h2 {
+    text-align: center;
+    margin-bottom: $spacing-large;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+
+  div {
+    margin-bottom: $spacing-medium;
+  }
+
+  label {
+    display: block;
+    margin-bottom: $spacing-small;
+    font-size: $font-size-large;
+  }
+
+  input {
+    width: 100%;
+    padding: $spacing-small;
+    border: 1px solid $color-primary-1;
+    border-radius: 5px;
+    font-size: $font-size-medium;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.3s ease;
+  }
+
+  .buttons-block {
+    margin-top: $spacing-small;
+    display: flex;
+    justify-content: center;
+    align-self: center;
+    padding: 0 $spacing-large;
+    width: 100%;
+    font-size: $font-size-large;
+
+    button {
+      margin: 0 $spacing-medium 0 0;
+      flex-grow: 2;
+      padding: $spacing-small;
+      font-size: $font-size-large;
+    }
+
+    a {
+      color: $color-primary-0;
+      display: block;
+      align-self: center;
+      font-size: $font-size-large;
+    }
+  }
+
+  @media (max-width: $breakpoint-small) {
+    form {
+      padding: $spacing-medium;
+    }
+  }
+}
