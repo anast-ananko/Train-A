@@ -1,5 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable, signal } from '@angular/core';
+import { Router } from '@angular/router';
 import { ResponseLogin } from '../../../shared/models/response';
 
 @Injectable({
@@ -12,7 +13,10 @@ export class LoginService {
 
   private readonly tokenKey = 'token';
 
-  constructor(private readonly http: HttpClient) {}
+  constructor(
+    private readonly http: HttpClient,
+    private readonly router: Router
+  ) {}
 
   login(email: string, password: string): void {
     const body = { email, password };
@@ -23,6 +27,7 @@ export class LoginService {
           this.storeToken(response.token);
         }
         this.clearError();
+        this.router.navigate(['/']);
       },
       error: (response): void => {
         this.error.set(response.error.message);
