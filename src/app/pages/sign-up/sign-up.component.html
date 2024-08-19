@@ -10,6 +10,12 @@
       @if (submitted && signUpForm.get('email')?.hasError('required')) {
         <tui-error error="Required" />
       }
+      @if (submitted && signUpForm.get('email')?.hasError('email')) {
+        <tui-error error="Invalid email" />
+      }
+      @if (error()) {
+        <tui-error error="Account with this email already exists" />
+      }
     </div>
 
     <div>
@@ -51,7 +57,7 @@
         [disabled]="submitted && signUpForm.invalid">
         Register
       </button>
-      <a tuiLink [routerLink]="['/sign-in']">Sign In</a>
+      <a tuiLink [routerLink]="['/signin']">Sign In</a>
     </div>
   </form>
 </div>

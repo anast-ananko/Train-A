@@ -1,8 +1,16 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  OnInit,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
+import { LoginService } from '../../core/services/login/login.service';
 
 @Component({
   selector: 'app-sign-in',
@@ -19,20 +27,44 @@ import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
   styleUrl: './sign-in.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SignInComponent {
+export class SignInComponent implements OnInit {
   signInForm = this.fb.group({
-    email: [
-      '',
-      [Validators.required, Validators.pattern(/^[\w\d_]+@[\w\d_]+\.\w{2,7}$/)],
-    ],
-    password: ['', [Validators.required, Validators.minLength(8)]],
+    email: this.fb.control<string>('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email],
+    }),
+    password: this.fb.control<string>('', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.minLength(8)],
+    }),
   });
 
   submitted = false;
+  error = computed(() => this.loginService.error());
 
-  constructor(private readonly fb: FormBuilder) {}
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly loginService: LoginService,
+    private readonly destroyRef: DestroyRef
+  ) {}
+
+  ngOnInit(): void {
+    this.signInForm.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.loginService.clearError();
+      });
+  }
 
   onSubmit(): void {
     this.submitted = true;
+
+    if (this.signInForm.valid) {
+      const { email, password } = this.signInForm.controls;
+
+      if (email && password) {
+        this.loginService.login(email.value, password.value);
+      }
+    }
   }
 }

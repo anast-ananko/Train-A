@@ -1,9 +1,17 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  OnInit,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
 import { passwordMatchValidator } from '../../shared/helpers/passwordMatchValidator';
+import { AuthService } from '../../core/services/auth/auth.service';
 
 @Component({
   selector: 'app-sign-up',
@@ -20,25 +28,51 @@ import { passwordMatchValidator } from '../../shared/helpers/passwordMatchValida
   styleUrl: './sign-up.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SignUpComponent {
+export class SignUpComponent implements OnInit {
   signUpForm = this.fb.group(
     {
-      email: ['', [Validators.required]],
-      password: ['', [Validators.required, Validators.minLength(8)]],
-      repeatPassword: ['', [Validators.required]],
+      email: this.fb.control<string>('', {
+        nonNullable: true,
+        validators: [Validators.required, Validators.email],
+      }),
+      password: this.fb.control<string>('', {
+        nonNullable: true,
+        validators: [Validators.required, Validators.minLength(8)],
+      }),
+      repeatPassword: this.fb.control<string>('', {
+        nonNullable: true,
+        validators: [Validators.required],
+      }),
     },
     { validators: passwordMatchValidator() }
   );
 
   submitted = false;
+  error = computed(() => this.authService.error());
 
-  constructor(private readonly fb: FormBuilder) {}
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly authService: AuthService,
+    private readonly destroyRef: DestroyRef
+  ) {}
+
+  ngOnInit(): void {
+    this.signUpForm.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.authService.clearError();
+      });
+  }
 
   onSubmit(): void {
     this.submitted = true;
 
     if (this.signUpForm.valid) {
-      console.log(this.signUpForm.value.email);
+      const { email, password } = this.signUpForm.controls;
+
+      if (email && password) {
+        this.authService.signUp(email.value, password.value);
+      }
     }
   }
 }

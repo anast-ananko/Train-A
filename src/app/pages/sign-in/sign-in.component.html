@@ -13,6 +13,9 @@
       @if (submitted && signInForm.get('email')?.hasError('pattern')) {
         <tui-error error="Incorrect email" />
       }
+      @if (error()) {
+        <tui-error error="Incorrect email or password" />
+      }
     </div>
 
     <div>
@@ -28,6 +31,9 @@
       @if (submitted && signInForm.get('password')?.hasError('minlength')) {
         <tui-error error="Password must be at least 8 characters long" />
       }
+      @if (error()) {
+        <tui-error error="Incorrect email or password" />
+      }
     </div>
 
     <div class="buttons-block">
@@ -37,7 +43,7 @@
         [disabled]="submitted && signInForm.invalid">
         Sign In
       </button>
-      <a tuiLink [routerLink]="['/sign-up']">Sign Up</a>
+      <a tuiLink [routerLink]="['/signup']">Sign Up</a>
     </div>
   </form>
 </div>
