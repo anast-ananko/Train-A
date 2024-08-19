@@ -1,7 +1,9 @@
 import { signalStore, withMethods, withState } from '@ngrx/signals';
 import { StoreState } from './store-types';
 
-const initialState: StoreState = {};
+const initialState: StoreState = {
+  userData: {},
+};
 
 export const Store = signalStore(
   { providedIn: 'root' },
