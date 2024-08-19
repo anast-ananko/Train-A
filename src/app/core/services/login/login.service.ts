@@ -1,7 +1,8 @@
 import { HttpClient } from '@angular/common/http';
-import { Injectable, signal } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ResponseLogin } from '../../../shared/models/response';
+import { Store } from '../../../store/store';
 
 @Injectable({
   providedIn: 'root',
@@ -12,6 +13,8 @@ export class LoginService {
   error = signal<string | null>(null);
 
   private readonly tokenKey = 'token';
+
+  readonly store = inject(Store);
 
   constructor(
     private readonly http: HttpClient,
@@ -27,6 +30,7 @@ export class LoginService {
           this.storeToken(response.token);
         }
         this.clearError();
+        this.store.loadUser();
         this.router.navigate(['/']);
       },
       error: (response): void => {
