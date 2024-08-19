@@ -1,0 +1,66 @@
+@import '../../../../styles.scss';
+
+:host {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: $color-primary-2;
+  box-shadow: $box-shadow;
+}
+
+.nav-links-wrapper{
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.navigation {
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.header-icon{
+  font-size: 3rem;
+}
+
+button {
+  background-color: transparent;
+  border: none;
+  font-size: $font-size-xlarge;
+  color: $color-secondary-a-3;
+  font-weight: bold;
+  &:hover {
+    color: $color-secondary-a-1
+  }
+}
+
+.dropdown span {
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dropdown {
+  background-color: $light-grey;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.dropdown-icon {
+  font-size: 1.8rem;
+  color: $color-primary-2;
+  transition: all 0.3s ease-in-out;
+
+}
+
+
+
+
+

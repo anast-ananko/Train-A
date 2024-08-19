@@ -2,6 +2,9 @@
 $completely-white: #ffffff;
 $medium-white: #f8f9fa;
 
+$dark-grey: #3e3e3e;
+$light-grey: #e9e8e8;
+
 $dark-black: #050505;
 $medium-black: #191919;
 $light-black: #2c2c2c;
@@ -12,7 +15,7 @@ $color-primary-2: #065858;
 $color-primary-3: #45c3c3;
 $color-primary-4: #66c3c3;
 
-$color-secondary-a-0: #e39f1f;	
+$color-secondary-a-0: #e39f1f;
 $color-secondary-a-1: #aa843c;
 $color-secondary-a-2: #93640a;
 $color-secondary-a-3: #f1bb55;
@@ -109,4 +112,10 @@ h5 {
 h6 {
   font-size: $font-size-xsmall;
   line-height: 1.6;
+}
+
+button, a {
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease-in-out;
 }

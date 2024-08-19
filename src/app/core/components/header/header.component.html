@@ -1,1 +1,73 @@
-<p>header works!</p>
+<nav class="navigation">
+  <button (click)="navigateTo('/')">
+    <tui-icon class="header-icon" icon="@tui.material.filled.home" />
+  </button>
+
+  <div class="nav-links-wrapper">
+    <!-- Links for authenticated users and admins -->
+    <ng-container class="links">
+      <button *ngIf="user.role === 'admin'" (click)="navigateTo('/admin')">
+        Admin
+      </button>
+      <button *ngIf="user.isAuthenticated" (click)="navigateTo('/orders')">
+        My Orders
+      </button>
+    </ng-container>
+
+    <!-- Dropdown for Profile -->
+    <button
+      (click)="onClick()"
+      [tuiDropdown]="dropdownContent"
+      [tuiDropdownManual]="open"
+      [tuiObscuredEnabled]="open"
+      (tuiActiveZoneChange)="onActiveZone($event)"
+      (tuiObscured)="onObscured($event)"
+    >
+      <tui-icon
+        class="header-icon"
+        icon="@tui.material.filled.account_circle"
+      ></tui-icon>
+    </button>
+  </div>
+
+  <ng-template #dropdownContent>
+    <div *ngIf="open" class="dropdown">
+      <button *ngIf="user.isAuthenticated" (click)="navigateTo('/profile')">
+        <span>
+          <tui-icon
+            class="dropdown-icon"
+            icon="@tui.material.filled.person"
+          ></tui-icon>
+          Profile
+        </span>
+      </button>
+      <button *ngIf="!user.isAuthenticated" (click)="navigateTo('/signin')">
+        <span>
+          <tui-icon
+            class="dropdown-icon"
+            icon="@tui.material.filled.login"
+          ></tui-icon>
+          Sign In
+        </span>
+      </button>
+      <button *ngIf="user.isAuthenticated" (click)="logout()">
+        <span class="icon-text-wrapper">
+          <tui-icon
+            class="dropdown-icon"
+            icon="@tui.material.filled.logout"
+          ></tui-icon>
+          Log Out
+        </span>
+      </button>
+      <button *ngIf="!user.isAuthenticated" (click)="navigateTo('/signup')">
+        <span>
+          <tui-icon
+            class="dropdown-icon"
+            icon="@tui.material.filled.app_registration"
+          ></tui-icon>
+          Sign Up
+        </span>
+      </button>
+    </div>
+  </ng-template>
+</nav>
