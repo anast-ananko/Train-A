@@ -20,9 +20,8 @@ const initialState: StoreState = {
 
 export const Store = signalStore(
   withState(initialState),
-  withMethods((store) => {
-    const storage = inject(StorageService);
-    const updateToken = (token?: string): void => {
+  withMethods((store, storage = inject(StorageService)) => ({
+    updateToken(token?: string): void {
       if (token) {
         storage.saveData(storageKeys.token, token);
       } else {
@@ -32,29 +31,29 @@ export const Store = signalStore(
         ...state,
         token,
       }));
-    };
-    const updateUserData = (userData?: UserData): void => {
+    },
+    updateUserData(userData?: UserData): void {
       patchState(store, (state) => ({
         ...state,
         userData: userData || {},
       }));
-    };
+    },
 
-    // Left for compatibility (maybe removed):
-    const updateStateOnLogout = (): void => {
-      updateUserData();
-    };
-    const addUserDataOnSignIn = (userDataFromAPI: UserData): void => {
-      updateUserData(userDataFromAPI);
-    };
-
-    return {
-      updateToken,
-      updateUserData,
-      updateStateOnLogout,
-      addUserDataOnSignIn,
-    };
-  }),
+    // Left for compatibility (removed):
+    updateStateOnLogout(): void {
+      patchState(store, (state) => ({
+        ...state,
+        userData: {},
+      }));
+    },
+    // Left for compatibility (removed):
+    addUserDataOnSignIn(userDataFromAPI: UserData): void {
+      patchState(store, (state) => ({
+        ...state,
+        userData: userDataFromAPI,
+      }));
+    },
+  })),
 
   withHooks({
     onInit(store): void {

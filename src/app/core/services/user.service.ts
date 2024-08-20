@@ -117,16 +117,13 @@ export class UserService {
     });
   }
 
-  async updateProfile(
-    email: string,
-    name: string,
-  ): Promise<ApiResult<UserData>> {
+  async updateProfile(userUpdatedData: UserData): Promise<ApiResult<UserData>> {
     if (!this.store.token()) return this.missingTokenError();
     return new Promise<ApiResult<UserData>>((resolve): void => {
       this.fetchClient
         .fetch<UserData>('/api/profile', {
           method: 'PUT',
-          body: { email, name },
+          body: { email: userUpdatedData.email, name: userUpdatedData.name },
         })
         .then((result) => {
           resolve(

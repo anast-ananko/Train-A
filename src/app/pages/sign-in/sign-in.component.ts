@@ -54,7 +54,7 @@ export class SignInComponent {
 
   updateProfile(): void {
     this.userService
-      .updateProfile('user@mail.com', 'New Name')
+      .updateProfile({ email: 'user@mail.com', name: 'New Name' })
       .then((result) => {
         if (result.data) {
           console.log('updateProfile success:', result.data);
