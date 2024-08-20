@@ -3,6 +3,8 @@ $completely-white: #ffffff;
 $medium-white: #f8f9fa;
 
 $dark-grey: #3e3e3e;
+$medium-grey: #6e6e6e;
+$medium-light-grey: #b5b5b5;
 $light-grey: #e9e8e8;
 
 $dark-black: #050505;
@@ -26,6 +28,7 @@ $color-secondary-b-1: #aa413c;
 $color-secondary-b-2: #93110a;
 $color-secondary-b-3: #f15c55;
 $color-secondary-b-4: #f1847e;
+$color-secondary-b-5: #fbbab7;
 
 // Success, warning, error
 $success-color: $color-primary-0;
@@ -71,11 +74,12 @@ $line-height-base: 1.5;
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   width: 100vw;
   height: 100vh;
   overflow-x: hidden;
- }
+}
 
 body {
   background: $background-color;
@@ -114,7 +118,8 @@ h6 {
   line-height: 1.6;
 }
 
-button, a {
+button,
+a {
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease-in-out;

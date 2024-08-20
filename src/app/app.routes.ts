@@ -8,6 +8,12 @@ export const routes: Routes = [
   },
 
   {
+    path: 'trip/:id',
+    loadComponent: () =>
+      import('./pages/trip/trip.component').then((m) => m.TripComponent),
+  },
+
+  {
     path: 'admin',
     loadComponent: () =>
       import('./pages/admin/admin.component').then((m) => m.AdminComponent),

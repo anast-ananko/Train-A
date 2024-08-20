@@ -1,7 +1,5 @@
 import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
-import { inject } from '@angular/core';
-import { StoreState } from './store-types';
-import { UserService } from '../core/services/user/user.service';
+import { StoreState, UserData } from './store-types';
 
 const initialState: StoreState = {
   userData: {},
@@ -10,11 +8,30 @@ const initialState: StoreState = {
 export const Store = signalStore(
   { providedIn: 'root' },
   withState(initialState),
-  withMethods((store, userService = inject(UserService)) => ({
-    async loadUser(): Promise<void> {
-      const user = await userService.fetchUser();
-
-      user.subscribe(data => patchState(store, { userData: data }));
+  withMethods((store) => ({
+    updateStateOnLogout(): void {
+      patchState(store, () => ({
+        userData: {},
+      }));
     },
-  }))
+    addUserDataOnSignIn(userDataFromAPI: UserData): void {
+      patchState(store, () => ({
+        userData: {
+          name: userDataFromAPI.name,
+          email: userDataFromAPI.email,
+          role: userDataFromAPI.role,
+        },
+      }));
+    },
+
+    updateUserData(updatedUserData: UserData): void {
+      patchState(store, () => ({
+        userData: {
+          name: updatedUserData.name,
+          email: updatedUserData.email,
+          role: updatedUserData.role,
+        },
+      }));
+    },
+  })),
 );
