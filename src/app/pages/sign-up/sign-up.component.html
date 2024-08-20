@@ -3,14 +3,11 @@
   <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="email">Email</label>
-      <input
-        id="email"
-        formControlName="email"
-        placeholder="Enter your email" />
-      @if (submitted && signUpForm.get('email')?.hasError('required')) {
+      <tui-input id="email" formControlName="email">Enter your email</tui-input>
+      @if (submitted && signUpForm.get("email")?.hasError("required")) {
         <tui-error error="Required" />
       }
-      @if (submitted && signUpForm.get('email')?.hasError('email')) {
+      @if (submitted && signUpForm.get("email")?.hasError("email")) {
         <tui-error error="Invalid email" />
       }
       @if (error()) {
@@ -20,32 +17,34 @@
 
     <div>
       <label for="password">Password</label>
-      <input
+      <tui-input-password
         id="password"
         formControlName="password"
         type="password"
-        placeholder="Enter your password" />
-      @if (submitted && signUpForm.get('password')?.hasError('required')) {
-        <tui-error error="Required" />
-      }
-      @if (submitted && signUpForm.get('password')?.hasError('minlength')) {
-        <tui-error error="Password must be at least 8 characters long" />
-      }
+        >Enter your password</tui-input-password
+      >
     </div>
+    @if (submitted && signUpForm.get("password")?.hasError("required")) {
+      <tui-error error="Required" />
+    }
+    @if (submitted && signUpForm.get("password")?.hasError("minlength")) {
+      <tui-error error="Password must be at least 8 characters long" />
+    }
 
     <div>
       <label for="repeatPassword">Repeat Password</label>
-      <input
+      <tui-input-password
         id="repeatPassword"
         formControlName="repeatPassword"
         type="password"
-        placeholder="Repeat your password" />
+        >Repeat your password</tui-input-password
+      >
       @if (
-        submitted && signUpForm.get('repeatPassword')?.hasError('required')
+        submitted && signUpForm.get("repeatPassword")?.hasError("required")
       ) {
         <tui-error error="Required" />
       }
-      @if (submitted && signUpForm.hasError('mismatch')) {
+      @if (submitted && signUpForm.hasError("mismatch")) {
         <tui-error error="Passwords do not match" />
       }
     </div>
@@ -54,7 +53,8 @@
       <button
         tuiButton
         type="submit"
-        [disabled]="submitted && signUpForm.invalid">
+        [disabled]="submitted && signUpForm.invalid"
+      >
         Register
       </button>
       <a tuiLink [routerLink]="['/signin']">Sign In</a>

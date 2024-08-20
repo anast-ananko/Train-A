@@ -30,7 +30,6 @@ export class LoginService {
           this.storeToken(response.token);
         }
         this.clearError();
-        this.store.loadUser();
         this.router.navigate(['/']);
       },
       error: (response): void => {

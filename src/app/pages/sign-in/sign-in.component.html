@@ -3,14 +3,15 @@
   <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="email">Email</label>
-      <input
-        id="email"
-        formControlName="email"
-        placeholder="Enter your email" />
-      @if (submitted && signInForm.get('email')?.hasError('required')) {
+      <tui-input id="email" formControlName="email">Enter your email</tui-input>
+      @if (submitted && signInForm.get("email")?.hasError("required")) {
         <tui-error error="Required" />
       }
-      @if (submitted && signInForm.get('email')?.hasError('pattern')) {
+      @if (
+        submitted &&
+        (signInForm.get("email")?.hasError("pattern") ||
+          signInForm.get("email")?.hasError("email"))
+      ) {
         <tui-error error="Incorrect email" />
       }
       @if (error()) {
@@ -20,15 +21,16 @@
 
     <div>
       <label for="password">Password</label>
-      <input
+      <tui-input-password
         id="password"
         formControlName="password"
         type="password"
-        placeholder="Enter your password" />
-      @if (submitted && signInForm.get('password')?.hasError('required')) {
+        >Enter your password</tui-input-password
+      >
+      @if (submitted && signInForm.get("password")?.hasError("required")) {
         <tui-error error="Required" />
       }
-      @if (submitted && signInForm.get('password')?.hasError('minlength')) {
+      @if (submitted && signInForm.get("password")?.hasError("minlength")) {
         <tui-error error="Password must be at least 8 characters long" />
       }
       @if (error()) {
@@ -40,7 +42,8 @@
       <button
         tuiButton
         type="submit"
-        [disabled]="submitted && signInForm.invalid">
+        [disabled]="submitted && signInForm.invalid"
+      >
         Sign In
       </button>
       <a tuiLink [routerLink]="['/signup']">Sign Up</a>

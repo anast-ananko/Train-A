@@ -10,6 +10,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
+import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
 import { passwordMatchValidator } from '../../shared/helpers/passwordMatchValidator';
 import { AuthService } from '../../core/services/auth/auth.service';
 
@@ -23,6 +24,8 @@ import { AuthService } from '../../core/services/auth/auth.service';
     TuiButton,
     TuiLink,
     TuiError,
+    TuiInputModule,
+    TuiInputPasswordModule,
   ],
   templateUrl: './sign-up.component.html',
   styleUrl: './sign-up.component.scss',
@@ -44,7 +47,7 @@ export class SignUpComponent implements OnInit {
         validators: [Validators.required],
       }),
     },
-    { validators: passwordMatchValidator() }
+    { validators: passwordMatchValidator() },
   );
 
   submitted = false;
@@ -53,7 +56,7 @@ export class SignUpComponent implements OnInit {
   constructor(
     private readonly fb: FormBuilder,
     private readonly authService: AuthService,
-    private readonly destroyRef: DestroyRef
+    private readonly destroyRef: DestroyRef,
   ) {}
 
   ngOnInit(): void {

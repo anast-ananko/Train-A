@@ -10,6 +10,7 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
+import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
 import { LoginService } from '../../core/services/login/login.service';
 
 @Component({
@@ -22,6 +23,8 @@ import { LoginService } from '../../core/services/login/login.service';
     TuiButton,
     TuiLink,
     TuiError,
+    TuiInputModule,
+    TuiInputPasswordModule,
   ],
   templateUrl: './sign-in.component.html',
   styleUrl: './sign-in.component.scss',
@@ -31,7 +34,11 @@ export class SignInComponent implements OnInit {
   signInForm = this.fb.group({
     email: this.fb.control<string>('', {
       nonNullable: true,
-      validators: [Validators.required, Validators.email],
+      validators: [
+        Validators.required,
+        Validators.email,
+        Validators.pattern(/^[\w\d_]+@[\w\d_]+\.\w{2,7}$/),
+      ],
     }),
     password: this.fb.control<string>('', {
       nonNullable: true,
@@ -45,7 +52,7 @@ export class SignInComponent implements OnInit {
   constructor(
     private readonly fb: FormBuilder,
     private readonly loginService: LoginService,
-    private readonly destroyRef: DestroyRef
+    private readonly destroyRef: DestroyRef,
   ) {}
 
   ngOnInit(): void {
