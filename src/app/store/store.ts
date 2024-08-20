@@ -1,37 +1,65 @@
-import { patchState, signalStore, withMethods, withState } from '@ngrx/signals';
+import {
+  signalStore,
+  withMethods,
+  withState,
+  patchState,
+  withHooks,
+} from '@ngrx/signals';
+import { inject } from '@angular/core';
 import { StoreState, UserData } from './store-types';
+import { StorageService } from '../core/services/storage.service';
+
+const storageKeys = {
+  token: 'token-7a52ea2e',
+};
 
 const initialState: StoreState = {
   userData: {},
+  token: undefined,
 };
 
 export const Store = signalStore(
-  { providedIn: 'root' },
   withState(initialState),
-  withMethods((store) => ({
-    updateStateOnLogout(): void {
-      patchState(store, () => ({
-        userData: {},
+  withMethods((store) => {
+    const storage = inject(StorageService);
+    const updateToken = (token?: string): void => {
+      if (token) {
+        storage.saveData(storageKeys.token, token);
+      } else {
+        storage.removeData(storageKeys.token);
+      }
+      patchState(store, (state) => ({
+        ...state,
+        token,
       }));
-    },
-    addUserDataOnSignIn(userDataFromAPI: UserData): void {
-      patchState(store, () => ({
-        userData: {
-          name: userDataFromAPI.name,
-          email: userDataFromAPI.email,
-          role: userDataFromAPI.role,
-        },
+    };
+    const updateUserData = (userData?: UserData): void => {
+      patchState(store, (state) => ({
+        ...state,
+        userData: userData || {},
       }));
-    },
+    };
 
-    updateUserData(updatedUserData: UserData): void {
-      patchState(store, () => ({
-        userData: {
-          name: updatedUserData.name,
-          email: updatedUserData.email,
-          role: updatedUserData.role,
-        },
-      }));
+    // Left for compatibility (maybe removed):
+    const updateStateOnLogout = (): void => {
+      updateUserData();
+    };
+    const addUserDataOnSignIn = (userDataFromAPI: UserData): void => {
+      updateUserData(userDataFromAPI);
+    };
+
+    return {
+      updateToken,
+      updateUserData,
+      updateStateOnLogout,
+      addUserDataOnSignIn,
+    };
+  }),
+
+  withHooks({
+    onInit(store): void {
+      const token = inject(StorageService).getData<string>(storageKeys.token);
+      if (token) store.updateToken(token);
     },
-  })),
+  }),
 );

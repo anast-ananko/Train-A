@@ -6,4 +6,5 @@ export type UserData = {
 
 export type StoreState = {
   userData: UserData;
+  token: string | undefined;
 };
