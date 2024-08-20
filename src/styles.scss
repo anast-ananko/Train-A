@@ -74,11 +74,12 @@ $line-height-base: 1.5;
   box-sizing: border-box;
 }
 
-html, body {
+html,
+body {
   width: 100vw;
   height: 100vh;
   overflow-x: hidden;
- }
+}
 
 body {
   background: $background-color;
@@ -117,7 +118,8 @@ h6 {
   line-height: 1.6;
 }
 
-button, a {
+button,
+a {
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease-in-out;

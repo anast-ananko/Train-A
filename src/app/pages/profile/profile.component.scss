@@ -1,0 +1,168 @@
+@import "./../../../styles.scss";
+
+.profile-wrapper {
+  transition: ease-in 0.5s;
+  display: flex;
+  max-width: 50%;
+  margin: auto;
+  padding: 2rem;
+}
+
+.profile-block {
+  display: flex;
+  margin: 0 auto;
+  flex-direction: column;
+  flex-wrap: wrap;
+  padding: 2rem 2rem;
+  width: 100%;
+  padding: 2rem;
+
+  box-shadow: $box-shadow;
+  border-radius: $border-radius;
+
+  &__title {
+    box-sizing: border-box;
+    padding-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    border-bottom: 0.1rem solid $color-primary-4;
+    margin-bottom: 1rem;
+  }
+}
+
+.user-title_role {
+  font-size: 1.2rem !important;
+}
+
+.title {
+  font-size: $font-size-xlarge;
+}
+
+.change-password-btn,
+.save-new-password-btn {
+  background-color: $color-primary-0;
+  width: 14rem;
+  font-size: 1.2rem !important;
+}
+
+.password-tui-input {
+  padding: 1.4rem 0;
+}
+
+.user-icon {
+  width: 4rem;
+  height: 4rem;
+}
+
+tui-icon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.user-data-block {
+  box-sizing: border-box;
+  padding: 1.4rem 0rem 1.4rem 0rem;
+}
+
+.edit-data-block {
+  transition: all ease-in 0.5s;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 1.4rem 0rem;
+  border-radius: $border-radius;
+  max-width: 60%;
+  border: 1px solid $light-grey;
+  padding: 1.4rem 1.4rem;
+  height: 4.2rem;
+
+  &:hover {
+    border: 1px solid $color-primary-4;
+  }
+
+  & p {
+    overflow-y: hidden;
+    overflow-x: auto;
+    font-size: 1.4rem;
+  }
+  ::-webkit-scrollbar {
+    width: 1rem;
+    height: 0.2rem;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+    border-radius: 0.5rem;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 2px;
+
+    background-color: $light-grey;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: $dark-grey;
+  }
+
+  & p,
+  tui-input {
+    box-shadow: none;
+    flex: 0 0 75%;
+  }
+
+  & button {
+    margin-left: auto;
+  }
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  box-sizing: border-box;
+  padding: 2rem 0rem;
+}
+
+.log-out-btn {
+  width: 6rem;
+  font-size: 1.2rem !important;
+}
+
+tui-dialog {
+  .t-content {
+    background-color: red;
+  }
+}
+
+tui-input {
+  & input {
+    font-size: 1.4rem;
+  }
+}
+
+tui-input-password {
+  & input {
+    font-size: 1.4rem;
+  }
+}
+
+.hint {
+  color: $color-secondary-b-0;
+}
+
+@media (min-width: 320px) and (max-width: 900px) {
+  .profile-wrapper {
+    transition: all 1s;
+    max-width: 90%;
+  }
+
+  .edit-data-block {
+    transition: ease-in 1s;
+    max-width: 80%;
+  }
+}

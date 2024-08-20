@@ -1,1 +1,151 @@
-<p>profile works!</p>
+<div class="profile-wrapper">
+  <div class="profile-block">
+    <div class="profile-block__title">
+      <tui-icon class="user-icon" icon="@tui.material.filled.person_outline" />
+      <div tuiTitle="m">
+        <strong class="title">{{
+          userData().name ? userData().name : "User"
+        }}</strong>
+        <div class="user-title_role" tuiSubtitle>
+          {{ userData().role }}
+        </div>
+      </div>
+    </div>
+    <button
+      class="change-password-btn"
+      appearance="primary"
+      tuiButton
+      size="m"
+      (click)="showDialog()"
+    >
+      Change Password
+    </button>
+    <div class="user-data-block">
+      <form [formGroup]="editForm">
+        <div class="edit-data-block edit-name-block">
+          @if (isEditing.name) {
+            <tui-input
+              id="name"
+              tuiTextfieldSize="m"
+              [tuiTextfieldCleaner]="true"
+              formControlName="nameEdit"
+            >
+              <input
+                type="text"
+                size="s"
+                tuiTextfieldLegacy
+                placeholder="Enter name"
+                id="name-input"
+                value="{{ store.userData().name }}"
+              />
+            </tui-input>
+            <button
+              [disabled]="editForm.controls.nameEdit.invalid"
+              appearance="destructive"
+              size="m"
+              tuiIconButton
+              (click)="onEditSave('name')"
+            >
+              <tui-icon
+                class="edit-icon"
+                icon="@tui.material.filled.save"
+              ></tui-icon>
+            </button>
+          }
+          @if (!isEditing.name) {
+            <p>{{ userData().name }}</p>
+            <button
+              appearance="destructive"
+              size="m"
+              tuiIconButton
+              (click)="onEditClick('name')"
+            >
+              <tui-icon icon="@tui.material.filled.edit"></tui-icon>
+            </button>
+          }
+        </div>
+        @if (editForm.controls.nameEdit.hasError("maxlength")) {
+          <div class="hint">Name cannot be longer than 20 characters</div>
+        }
+        <div class="edit-data-block edit-email-block">
+          @if (isEditing.email) {
+            <tui-input
+              id="email"
+              tuiTextfieldSize="m"
+              [tuiTextfieldCleaner]="true"
+              formControlName="emailEdit"
+            >
+              <input
+                type="email"
+                tuiTextfieldLegacy
+                placeholder="Enter email"
+              />
+            </tui-input>
+            <button
+              [disabled]="editForm.controls.emailEdit.invalid"
+              appearance="destructive"
+              size="m"
+              tuiIconButton
+              (click)="onEditSave('email')"
+            >
+              <tui-icon icon="@tui.material.filled.save"></tui-icon>
+            </button>
+          }
+          @if (!isEditing.email) {
+            <p>{{ userData().email }}</p>
+            <button
+              appearance="destructive"
+              size="m"
+              tuiIconButton
+              (click)="onEditClick('email')"
+            >
+              <tui-icon icon="@tui.material.filled.edit"></tui-icon>
+            </button>
+          }
+        </div>
+      </form>
+      <button
+        class="log-out-btn"
+        appearance="accent"
+        size="m"
+        tuiButton
+        (click)="onLogOut()"
+      >
+        Log out
+      </button>
+    </div>
+  </div>
+</div>
+
+<ng-template #template [formGroup]="editForm" let-observer [(tuiDialog)]="open">
+  <h3>Change Password</h3>
+  <form [formGroup]="passwordForm" (ngSubmit)="observer.complete()">
+    <tui-input-password
+      class="password-tui-input"
+      id="password"
+      tuiTextfieldSize="m"
+      formControlName="passwordEdit"
+      tuiAutoFocus
+    >
+      <input tuiTextfieldLegacy placeholder="Enter new password" />
+    </tui-input-password>
+    @if (
+      passwordForm.touched &&
+      passwordForm.controls.passwordEdit.hasError("minlength")
+    ) {
+      <div class="hint">Password must be at least 8 characters long</div>
+    }
+
+    <button
+      class="save-new-password-btn"
+      appearance="primary"
+      tuiButton
+      size="l"
+      type="submit"
+      (click)="onSaveUpdatedPassword()"
+      [disabled]="passwordForm.invalid"
+    >
+      Save
+    </button>
+  </form>
+</ng-template>
