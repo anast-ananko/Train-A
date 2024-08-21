@@ -6,12 +6,13 @@
   <div class="nav-links-wrapper">
     <!-- Links for authenticated users and admins -->
     <ng-container class="links">
-      <button *ngIf="user.role === 'admin'" (click)="navigateTo('/admin')">
-        Admin
-      </button>
-      <button *ngIf="user.isAuthenticated" (click)="navigateTo('/orders')">
-        My Orders
-      </button>
+      @if (userRole() === "manager") {
+        <button (click)="navigateTo('/admin')">Admin</button>
+        <button (click)="navigateTo('/orders')">Orders</button>
+      }
+      @if (userRole() === "user") {
+        <button (click)="navigateTo('/orders')">My Orders</button>
+      }
     </ng-container>
 
     <!-- Dropdown for Profile -->
@@ -32,7 +33,7 @@
 
   <ng-template #dropdownContent>
     <div *ngIf="open" class="dropdown">
-      <button *ngIf="user.isAuthenticated" (click)="navigateTo('/profile')">
+      <button *ngIf="userRole()" (click)="navigateTo('/profile')">
         <span>
           <tui-icon
             class="dropdown-icon"
@@ -41,7 +42,7 @@
           Profile
         </span>
       </button>
-      <button *ngIf="!user.isAuthenticated" (click)="navigateTo('/signin')">
+      <button *ngIf="!userRole()" (click)="navigateTo('/signin')">
         <span>
           <tui-icon
             class="dropdown-icon"
@@ -50,7 +51,7 @@
           Sign In
         </span>
       </button>
-      <button *ngIf="user.isAuthenticated" (click)="logout()">
+      <button *ngIf="userRole()" (click)="logout()">
         <span class="icon-text-wrapper">
           <tui-icon
             class="dropdown-icon"
@@ -59,7 +60,7 @@
           Log Out
         </span>
       </button>
-      <button *ngIf="!user.isAuthenticated" (click)="navigateTo('/signup')">
+      <button *ngIf="!userRole()" (click)="navigateTo('/signup')">
         <span>
           <tui-icon
             class="dropdown-icon"

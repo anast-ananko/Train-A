@@ -64,6 +64,12 @@
             </button>
           }
         </div>
+        @if (
+          editForm.controls.nameEdit.touched &&
+          editForm.controls.nameEdit.hasError("required")
+        ) {
+          <div class="hint">Enter name</div>
+        }
         @if (editForm.controls.nameEdit.hasError("maxlength")) {
           <div class="hint">Name cannot be longer than 20 characters</div>
         }
@@ -103,6 +109,13 @@
             </button>
           }
         </div>
+        @if (
+          editForm.controls.emailEdit.touched &&
+          (editForm.controls.emailEdit.hasError("pattern") ||
+            editForm.controls.emailEdit.hasError("required"))
+        ) {
+          <div class="hint">Email example: 'example&#64;example.com'</div>
+        }
       </form>
       <button
         class="log-out-btn"

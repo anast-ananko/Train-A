@@ -1,10 +1,8 @@
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
 import {
   ChangeDetectionStrategy,
   Component,
   computed,
-  DestroyRef,
   effect,
   inject,
 } from '@angular/core';
@@ -24,11 +22,12 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { Router } from '@angular/router';
+
 import { TuiConfirmService } from '@taiga-ui/kit';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
 import { Store } from '../../store/store';
-import { ProfileService } from '../../core/services/profile.service';
+import { UserService } from '../../core/services/user.service';
+import { printError } from '../../core/services/errors/responce-error';
 
 type UserControlsName = 'name' | 'email';
 
@@ -72,7 +71,11 @@ export class ProfileComponent {
       nonNullable: true,
     }),
     emailEdit: new FormControl('', {
-      validators: [Validators.required, Validators.email],
+      validators: [
+        Validators.required,
+        Validators.email,
+        Validators.pattern(/^[\w\d_]+@[\w\d_]+\.\w{2,7}$/),
+      ],
       nonNullable: true,
     }),
   });
@@ -88,11 +91,7 @@ export class ProfileComponent {
     this.isEditing[controlName] = !this.isEditing[controlName];
   }
 
-  constructor(
-    private readonly destroyRef: DestroyRef,
-    private readonly router: Router,
-    private readonly profileService: ProfileService,
-  ) {
+  constructor(private readonly userService: UserService) {
     effect(() => {
       if (this.userData().name) {
         this.editForm.controls.nameEdit.setValue(this.userData().name || '');
@@ -114,29 +113,23 @@ export class ProfileComponent {
   onEditSave(controlName: UserControlsName): void {
     this.toggleEditIsClicked(controlName);
     const newValue = this.editForm.controls[`${controlName}Edit`].value.trim();
-    this.profileService
-      .updateUserData({
-        ...this.store.userData(),
-        [`${controlName}`]: newValue,
-      })
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((response) => this.store.updateUserData(response));
+    this.userService
+      .updateProfile({ ...this.store.userData(), [`${controlName}`]: newValue })
+      .then((result) => this.store.updateUserData(result.data))
+      .catch((error: unknown) => printError(error));
   }
 
   onSaveUpdatedPassword(): void {
     const newPasswordValue =
       this.passwordForm.controls.passwordEdit.value.trim();
-    this.profileService
+    this.userService
       .updatePassword(newPasswordValue)
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((response) => console.log(response));
+      .then(() => console.log('Password was successfully updated'))
+      .catch((error: unknown) => printError(error));
     this.passwordForm.controls.passwordEdit.reset();
   }
 
   onLogOut(): void {
-    this.profileService.logOut();
-    localStorage.clear();
-    this.store.updateStateOnLogout();
-    this.router.navigate(['']);
+    this.userService.logout();
   }
 }
