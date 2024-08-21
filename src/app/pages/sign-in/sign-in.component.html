@@ -3,7 +3,14 @@
   <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="email">Email</label>
-      <tui-input id="email" formControlName="email">Enter your email</tui-input>
+      <tui-input
+        id="email"
+        tuiTextfieldSize="m"
+        [tuiTextfieldCleaner]="true"
+        formControlName="email"
+      >
+        <input tuiTextfieldLegacy type="email" />
+      </tui-input>
       @if (submitted && signInForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
       }
@@ -23,15 +30,18 @@
       <label for="password">Password</label>
       <tui-input-password
         id="password"
+        tuiTextfieldSize="m"
+        [tuiTextfieldCleaner]="true"
         formControlName="password"
-        type="password"
-        >Enter your password</tui-input-password
       >
-      @if (submitted && signInForm.controls.password.errors?.["required"]) {
+        <input tuiTextfieldLegacy type="password" />
+      </tui-input-password>
+      @if (
+        submitted &&
+        (signInForm.controls.password.errors?.["required"] ||
+          signInForm.controls.password.errors?.["whitespaceOnly"])
+      ) {
         <tui-error error="Required" />
-      }
-      @if (submitted && signInForm.controls.password.errors?.["minlength"]) {
-        <tui-error error="Password must be at least 8 characters long" />
       }
       @if (error()) {
         <tui-error error="Incorrect email or password" />
@@ -42,9 +52,9 @@
       <button
         tuiButton
         type="submit"
-        [disabled]="submitted && signInForm.invalid"
+        [disabled]="signInForm.invalid || isLoading() || error()"
       >
-        Sign In
+        {{ isLoading() ? "Logging in..." : "Sign In" }}
       </button>
       <a tuiLink [routerLink]="['/signup']">Sign Up</a>
     </div>

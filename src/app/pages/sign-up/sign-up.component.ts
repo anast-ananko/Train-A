@@ -11,7 +11,6 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TuiButton, TuiError, TuiLink, TuiTextfield } from '@taiga-ui/core';
 import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
-import { TuiConfirmService } from '@taiga-ui/kit';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { passwordMatchValidator } from '../../shared/helpers/passwordMatchValidator';
 import { Store } from '../../store/store';
@@ -32,7 +31,6 @@ import { minLengthWithoutSpaces } from '../../shared/helpers/minLengthWithoutSpa
     TuiInputPasswordModule,
     TuiTextfield,
   ],
-  providers: [TuiConfirmService],
   templateUrl: './sign-up.component.html',
   styleUrl: './sign-up.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -56,14 +54,6 @@ export class SignUpComponent implements OnInit {
     { validators: passwordMatchValidator() },
   );
 
-  ngOnInit(): void {
-    this.signUpForm.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.error.set(undefined);
-      });
-  }
-
   submitted = false;
   error = signal<string | undefined>(undefined);
   isLoading = signal<boolean>(false);
@@ -74,6 +64,14 @@ export class SignUpComponent implements OnInit {
     private readonly router: Router,
     private readonly destroyRef: DestroyRef,
   ) {}
+
+  ngOnInit(): void {
+    this.signUpForm.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.error.set(undefined);
+      });
+  }
 
   onSubmit(): void {
     this.submitted = true;
