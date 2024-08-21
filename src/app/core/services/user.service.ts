@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 // import { StorageService } from './storage.service';
+import { Router } from '@angular/router';
 import { Store } from '../../store/store';
 import { FetchClient } from './fetch/fetchClient.service';
 import { ResponseError } from './errors/responce-error';
@@ -28,7 +29,10 @@ export class UserService {
     });
   };
 
-  constructor(readonly fetchClient: FetchClient) {
+  constructor(
+    readonly fetchClient: FetchClient,
+    private readonly router: Router,
+  ) {
     if (this.store.token()) this.getProfile();
   }
 
@@ -76,6 +80,10 @@ export class UserService {
         .then((result) => {
           if (!result.error) {
             this.store.updateToken();
+            this.store.updateUserData({});
+            this.router.navigate(['']);
+            localStorage.clear();
+
             resolve({});
           } else {
             resolve({ error: ResponseError.of(result.error) });

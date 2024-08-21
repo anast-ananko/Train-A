@@ -2,5 +2,5 @@
   "files.eol": "\n",
   "prettier.printWidth": 100,
   "jestrunner.preserveEditorFocus": false,
-  "jest.useDashedArgs": false,
+  "jest.useDashedArgs": false
 }

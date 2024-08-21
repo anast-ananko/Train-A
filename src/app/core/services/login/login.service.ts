@@ -18,7 +18,7 @@ export class LoginService {
 
   constructor(
     private readonly http: HttpClient,
-    private readonly router: Router
+    private readonly router: Router,
   ) {}
 
   login(email: string, password: string): void {

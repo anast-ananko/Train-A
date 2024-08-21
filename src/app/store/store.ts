@@ -38,21 +38,6 @@ export const Store = signalStore(
         userData: userData || {},
       }));
     },
-
-    // Left for compatibility (removed):
-    updateStateOnLogout(): void {
-      patchState(store, (state) => ({
-        ...state,
-        userData: {},
-      }));
-    },
-    // Left for compatibility (removed):
-    addUserDataOnSignIn(userDataFromAPI: UserData): void {
-      patchState(store, (state) => ({
-        ...state,
-        userData: userDataFromAPI,
-      }));
-    },
   })),
 
   withHooks({

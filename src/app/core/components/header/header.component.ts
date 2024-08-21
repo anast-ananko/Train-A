@@ -1,8 +1,15 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+} from '@angular/core';
 import { TuiActiveZone, TuiObscured } from '@taiga-ui/cdk';
 import { CommonModule } from '@angular/common';
 import { TuiIcon, TuiDropdown, TuiLink } from '@taiga-ui/core';
 import { Router } from '@angular/router';
+import { UserService } from '../../services/user.service';
+import { Store } from '../../../store/store';
 
 @Component({
   selector: 'app-header',
@@ -20,14 +27,15 @@ import { Router } from '@angular/router';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
+  readonly store = inject(Store);
   protected open = false;
 
-  user = {
-    isAuthenticated: true,
-    role: 'admin',
-  };
+  readonly userRole = computed(() => this.store.userData().role);
 
-  constructor(readonly router: Router) {}
+  constructor(
+    readonly router: Router,
+    private readonly userService: UserService,
+  ) {}
 
   protected onObscured(obscured: boolean): void {
     if (obscured) {
@@ -49,7 +57,6 @@ export class HeaderComponent {
   }
 
   logout(): void {
-    console.log('User logged out');
-    this.user.isAuthenticated = false;
+    this.userService.logout();
   }
 }
