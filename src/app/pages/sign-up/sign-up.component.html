@@ -3,15 +3,23 @@
   <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="email">Email</label>
-      <tui-input id="email" tuiTextfieldSize="m" formControlName="email">
-        Enter email
+      <tui-input
+        id="email"
+        tuiTextfieldSize="m"
+        [tuiTextfieldCleaner]="true"
+        formControlName="email"
+      >
         <input tuiTextfieldLegacy type="email" />
       </tui-input>
       @if (submitted && signUpForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
       }
-      @if (submitted && signUpForm.controls.email.errors?.["email"]) {
-        <tui-error error="Invalid email" />
+      @if (
+        submitted &&
+        (signUpForm.controls.email.errors?.["pattern"] ||
+          signUpForm.controls.email.errors?.["email"])
+      ) {
+        <tui-error error="Incorrect email" />
       }
       @if (error()) {
         <tui-error error="Account with this email already exists" />
@@ -22,14 +30,19 @@
       <label for="password">Password</label>
       <tui-input-password
         id="password"
+        tuiTextfieldSize="m"
+        [tuiTextfieldCleaner]="true"
         formControlName="password"
-        type="password"
-        >Enter your password</tui-input-password
       >
+        <input tuiTextfieldLegacy type="password" />
+      </tui-input-password>
       @if (submitted && signUpForm.controls.password.errors?.["required"]) {
         <tui-error error="Required" />
       }
-      @if (submitted && signUpForm.controls.password.errors?.["minlength"]) {
+      @if (
+        signUpForm.controls.password.touched &&
+        signUpForm.controls.password.errors?.["minlength"]
+      ) {
         <tui-error error="Password must be at least 8 characters long" />
       }
     </div>
@@ -38,16 +51,18 @@
       <label for="repeatPassword">Repeat Password</label>
       <tui-input-password
         id="repeatPassword"
+        tuiTextfieldSize="m"
+        [tuiTextfieldCleaner]="true"
         formControlName="repeatPassword"
-        type="password"
-        >Repeat your password</tui-input-password
       >
+        <input tuiTextfieldLegacy type="password" />
+      </tui-input-password>
       @if (
         submitted && signUpForm.controls.repeatPassword.errors?.["required"]
       ) {
         <tui-error error="Required" />
       }
-      @if (submitted && signUpForm.hasError("mismatch")) {
+      @if (signUpForm.hasError("mismatch")) {
         <tui-error error="Passwords do not match" />
       }
     </div>
@@ -56,9 +71,9 @@
       <button
         tuiButton
         type="submit"
-        [disabled]="submitted && signUpForm.invalid"
+        [disabled]="signUpForm.invalid || isLoading() || error()"
       >
-        Register
+        {{ isLoading() ? "Registering..." : "Register" }}
       </button>
       <a tuiLink [routerLink]="['/signin']">Sign In</a>
     </div>
