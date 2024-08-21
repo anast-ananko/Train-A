@@ -34,18 +34,12 @@ import { AuthService } from '../../core/services/auth/auth.service';
 export class SignUpComponent implements OnInit {
   signUpForm = this.fb.group(
     {
-      email: this.fb.control<string>('', {
-        nonNullable: true,
-        validators: [Validators.required, Validators.email],
-      }),
-      password: this.fb.control<string>('', {
-        nonNullable: true,
-        validators: [Validators.required, Validators.minLength(8)],
-      }),
-      repeatPassword: this.fb.control<string>('', {
-        nonNullable: true,
-        validators: [Validators.required],
-      }),
+      email: this.fb.control('', [Validators.required, Validators.email]),
+      password: this.fb.control<string>('', [
+        Validators.required,
+        Validators.minLength(8),
+      ]),
+      repeatPassword: this.fb.control<string>('', [Validators.required]),
     },
     { validators: passwordMatchValidator() },
   );
@@ -73,7 +67,7 @@ export class SignUpComponent implements OnInit {
     if (this.signUpForm.valid) {
       const { email, password } = this.signUpForm.controls;
 
-      if (email && password) {
+      if (email.value && password.value) {
         this.authService.signUp(email.value, password.value);
       }
     }

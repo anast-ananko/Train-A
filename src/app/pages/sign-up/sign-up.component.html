@@ -4,10 +4,10 @@
     <div>
       <label for="email">Email</label>
       <tui-input id="email" formControlName="email">Enter your email</tui-input>
-      @if (submitted && signUpForm.get("email")?.hasError("required")) {
+      @if (submitted && signUpForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
       }
-      @if (submitted && signUpForm.get("email")?.hasError("email")) {
+      @if (submitted && signUpForm.controls.email.errors?.["email"]) {
         <tui-error error="Invalid email" />
       }
       @if (error()) {
@@ -23,13 +23,13 @@
         type="password"
         >Enter your password</tui-input-password
       >
+      @if (submitted && signUpForm.controls.password.errors?.["required"]) {
+        <tui-error error="Required" />
+      }
+      @if (submitted && signUpForm.controls.password.errors?.["minlength"]) {
+        <tui-error error="Password must be at least 8 characters long" />
+      }
     </div>
-    @if (submitted && signUpForm.get("password")?.hasError("required")) {
-      <tui-error error="Required" />
-    }
-    @if (submitted && signUpForm.get("password")?.hasError("minlength")) {
-      <tui-error error="Password must be at least 8 characters long" />
-    }
 
     <div>
       <label for="repeatPassword">Repeat Password</label>
@@ -40,7 +40,7 @@
         >Repeat your password</tui-input-password
       >
       @if (
-        submitted && signUpForm.get("repeatPassword")?.hasError("required")
+        submitted && signUpForm.controls.repeatPassword.errors?.["required"]
       ) {
         <tui-error error="Required" />
       }

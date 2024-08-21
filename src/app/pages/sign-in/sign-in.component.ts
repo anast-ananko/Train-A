@@ -32,18 +32,15 @@ import { LoginService } from '../../core/services/login/login.service';
 })
 export class SignInComponent implements OnInit {
   signInForm = this.fb.group({
-    email: this.fb.control<string>('', {
-      nonNullable: true,
-      validators: [
-        Validators.required,
-        Validators.email,
-        Validators.pattern(/^[\w\d_]+@[\w\d_]+\.\w{2,7}$/),
-      ],
-    }),
-    password: this.fb.control<string>('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.minLength(8)],
-    }),
+    email: this.fb.control('', [
+      Validators.required,
+      Validators.email,
+      Validators.pattern(/^[\w\d_]+@[\w\d_]+\.\w{2,7}$/),
+    ]),
+    password: this.fb.control('', [
+      Validators.required,
+      Validators.minLength(8),
+    ]),
   });
 
   submitted = false;
@@ -69,7 +66,7 @@ export class SignInComponent implements OnInit {
     if (this.signInForm.valid) {
       const { email, password } = this.signInForm.controls;
 
-      if (email && password) {
+      if (email.value && password.value) {
         this.loginService.login(email.value, password.value);
       }
     }

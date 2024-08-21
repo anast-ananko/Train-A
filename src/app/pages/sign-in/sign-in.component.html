@@ -4,13 +4,13 @@
     <div>
       <label for="email">Email</label>
       <tui-input id="email" formControlName="email">Enter your email</tui-input>
-      @if (submitted && signInForm.get("email")?.hasError("required")) {
+      @if (submitted && signInForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
       }
       @if (
         submitted &&
-        (signInForm.get("email")?.hasError("pattern") ||
-          signInForm.get("email")?.hasError("email"))
+        (signInForm.controls.email.errors?.["pattern"] ||
+          signInForm.controls.email.errors?.["email"])
       ) {
         <tui-error error="Incorrect email" />
       }
@@ -27,10 +27,10 @@
         type="password"
         >Enter your password</tui-input-password
       >
-      @if (submitted && signInForm.get("password")?.hasError("required")) {
+      @if (submitted && signInForm.controls.password.errors?.["required"]) {
         <tui-error error="Required" />
       }
-      @if (submitted && signInForm.get("password")?.hasError("minlength")) {
+      @if (submitted && signInForm.controls.password.errors?.["minlength"]) {
         <tui-error error="Password must be at least 8 characters long" />
       }
       @if (error()) {
