@@ -2,16 +2,19 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
-  DestroyRef,
+  inject,
+  signal,
   OnInit,
+  DestroyRef,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
+import { Router, RouterModule } from '@angular/router';
+import { TuiButton, TuiError, TuiLink, TuiTextfield } from '@taiga-ui/core';
 import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
-import { LoginService } from '../../core/services/login/login.service';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { UserService } from '../../core/services/user.service';
+import { Store } from '../../store/store';
+import { noWhitespaceOnlyValidator } from '../../shared/helpers/noWhitespaceOnlyValidator';
 
 @Component({
   selector: 'app-sign-in',
@@ -25,12 +28,15 @@ import { LoginService } from '../../core/services/login/login.service';
     TuiError,
     TuiInputModule,
     TuiInputPasswordModule,
+    TuiTextfield,
   ],
   templateUrl: './sign-in.component.html',
   styleUrl: './sign-in.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignInComponent implements OnInit {
+  readonly store = inject(Store);
+
   signInForm = this.fb.group({
     email: this.fb.control('', [
       Validators.required,
@@ -39,16 +45,18 @@ export class SignInComponent implements OnInit {
     ]),
     password: this.fb.control('', [
       Validators.required,
-      Validators.minLength(8),
+      noWhitespaceOnlyValidator(),
     ]),
   });
 
   submitted = false;
-  error = computed(() => this.loginService.error());
+  error = signal<string | undefined>(undefined);
+  isLoading = signal<boolean>(false);
 
   constructor(
     private readonly fb: FormBuilder,
-    private readonly loginService: LoginService,
+    private readonly userService: UserService,
+    private readonly router: Router,
     private readonly destroyRef: DestroyRef,
   ) {}
 
@@ -56,19 +64,34 @@ export class SignInComponent implements OnInit {
     this.signInForm.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(() => {
-        this.loginService.clearError();
+        this.error.set(undefined);
       });
   }
 
   onSubmit(): void {
     this.submitted = true;
+    this.isLoading.set(true);
 
     if (this.signInForm.valid) {
       const { email, password } = this.signInForm.controls;
 
       if (email.value && password.value) {
-        this.loginService.login(email.value, password.value);
+        this.userService.login(email.value, password.value).then((result) => {
+          if (result.data) {
+            this.userService.getProfile().then((res) => {
+              if (res.data) {
+                this.store.updateUserData(res.data);
+              }
+            });
+            this.router.navigate(['/']);
+          } else {
+            this.error.set(result.error?.message);
+            this.isLoading.set(false);
+          }
+        });
       }
+    } else {
+      this.isLoading.set(false);
     }
   }
 }

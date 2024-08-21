@@ -62,13 +62,10 @@ form {
   }
 }
 
-
-// .button {
-//   font-size: large;
-// }
-// .test-actions{
-//   display: flex;
-//   flex-direction: row;
-//   gap: 20px;
-//   justify-content: center;
-//   padding-bottom: 40px;}
+tui-input,
+tui-input-password {
+  & input {
+    font-size: 1.6rem;
+    padding: $spacing-small;
+  }
+}

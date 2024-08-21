@@ -61,3 +61,11 @@ form {
     }
   }
 }
+
+tui-input,
+tui-input-password {
+  & input {
+    font-size: 1.6rem;
+    padding: $spacing-small;
+  }
+}
