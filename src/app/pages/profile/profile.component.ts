@@ -27,7 +27,6 @@ import { TuiConfirmService } from '@taiga-ui/kit';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
 import { Store } from '../../store/store';
 import { UserService } from '../../core/services/user.service';
-import { printError } from '../../core/services/errors/responce-error';
 
 type UserControlsName = 'name' | 'email';
 
@@ -115,8 +114,7 @@ export class ProfileComponent {
     const newValue = this.editForm.controls[`${controlName}Edit`].value.trim();
     this.userService
       .updateProfile({ ...this.store.userData(), [`${controlName}`]: newValue })
-      .then((result) => this.store.updateUserData(result.data))
-      .catch((error: unknown) => printError(error));
+      .then((result) => this.store.updateUserData(result.data));
   }
 
   onSaveUpdatedPassword(): void {
@@ -124,8 +122,7 @@ export class ProfileComponent {
       this.passwordForm.controls.passwordEdit.value.trim();
     this.userService
       .updatePassword(newPasswordValue)
-      .then(() => console.log('Password was successfully updated'))
-      .catch((error: unknown) => printError(error));
+      .then(() => console.log('Password was successfully updated'));
     this.passwordForm.controls.passwordEdit.reset();
   }
 
