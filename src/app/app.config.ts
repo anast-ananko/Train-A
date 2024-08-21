@@ -16,6 +16,7 @@ export const appConfig: ApplicationConfig = {
     provideAnimations(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+    provideHttpClient(),
     NG_EVENT_PLUGINS,
     Store,
     provideHttpClient(withInterceptorsFromDi()),

@@ -1,5 +1,57 @@
-<p>sign-in works!</p>
-<div class="test-actions">
+<div class="sign-in-container">
+  <h2>Sign In</h2>
+  <form [formGroup]="signInForm" (ngSubmit)="onSubmit()">
+    <div>
+      <label for="email">Email</label>
+      <tui-input id="email" formControlName="email">Enter your email</tui-input>
+      @if (submitted && signInForm.controls.email.errors?.["required"]) {
+        <tui-error error="Required" />
+      }
+      @if (
+        submitted &&
+        (signInForm.controls.email.errors?.["pattern"] ||
+          signInForm.controls.email.errors?.["email"])
+      ) {
+        <tui-error error="Incorrect email" />
+      }
+      @if (error()) {
+        <tui-error error="Incorrect email or password" />
+      }
+    </div>
+
+    <div>
+      <label for="password">Password</label>
+      <tui-input-password
+        id="password"
+        formControlName="password"
+        type="password"
+        >Enter your password</tui-input-password
+      >
+      @if (submitted && signInForm.controls.password.errors?.["required"]) {
+        <tui-error error="Required" />
+      }
+      @if (submitted && signInForm.controls.password.errors?.["minlength"]) {
+        <tui-error error="Password must be at least 8 characters long" />
+      }
+      @if (error()) {
+        <tui-error error="Incorrect email or password" />
+      }
+    </div>
+
+    <div class="buttons-block">
+      <button
+        tuiButton
+        type="submit"
+        [disabled]="submitted && signInForm.invalid"
+      >
+        Sign In
+      </button>
+      <a tuiLink [routerLink]="['/signup']">Sign Up</a>
+    </div>
+  </form>
+</div>
+
+<!-- <div class="test-actions">
   <button class="button" (click)="login()">LOGIN (Admin)</button>
   <button class="button" (click)="signup()">SIGNUP (User)</button>
   <button class="button" (click)="login('user@mail.com', 'Password1@')">
@@ -10,4 +62,4 @@
   <button class="button" (click)="updatePassword()">UPDATE PASSWORD</button>
   <button class="button" (click)="logout()">LOGOUT</button>
   <button class="button" (click)="getStations()">getStations</button>
-</div>
+</div> -->

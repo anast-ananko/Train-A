@@ -1,80 +1,144 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { UserService } from '../../core/services/user.service';
+import { CommonModule } from '@angular/common';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  DestroyRef,
+  OnInit,
+} from '@angular/core';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import { RouterModule } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
+import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
+import { LoginService } from '../../core/services/login/login.service';
 
 @Component({
   selector: 'app-sign-in',
   standalone: true,
-  imports: [],
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    RouterModule,
+    TuiButton,
+    TuiLink,
+    TuiError,
+    TuiInputModule,
+    TuiInputPasswordModule,
+  ],
   templateUrl: './sign-in.component.html',
   styleUrl: './sign-in.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SignInComponent {
-  constructor(private readonly userService: UserService) {}
+export class SignInComponent implements OnInit {
+  signInForm = this.fb.group({
+    email: this.fb.control('', [
+      Validators.required,
+      Validators.email,
+      Validators.pattern(/^[\w\d_]+@[\w\d_]+\.\w{2,7}$/),
+    ]),
+    password: this.fb.control('', [
+      Validators.required,
+      Validators.minLength(8),
+    ]),
+  });
 
-  login(email = 'admin@admin.com', password = 'my-password'): void {
-    this.userService.login(email, password).then((result) => {
-      if (result.data) {
-        console.log('login success:', result.data.token);
-      } else {
-        console.log('login failure:', result.error?.message);
-      }
-    });
-  }
+  submitted = false;
+  error = computed(() => this.loginService.error());
 
-  logout(): void {
-    this.userService.logout().then((result) => {
-      if (result.error) {
-        console.log('logout failure:', result.error.message);
-      } else {
-        console.log('logout success:');
-      }
-    });
-  }
+  constructor(
+    private readonly fb: FormBuilder,
+    private readonly loginService: LoginService,
+    private readonly destroyRef: DestroyRef,
+  ) {}
 
-  signup(email = 'user@mail.com', password = 'Password1@'): void {
-    this.userService.signup(email, password).then((result) => {
-      if (result.data) {
-        console.log('signup success:', result.data);
-      } else {
-        console.log('signup failure:', result.error?.message);
-      }
-    });
-  }
-
-  getProfile(): void {
-    this.userService.getProfile().then((result) => {
-      if (result.data) {
-        console.log('getProfile success:', result.data);
-      } else {
-        console.log('getProfile failure:', result.error?.message);
-      }
-    });
-  }
-
-  updateProfile(): void {
-    this.userService
-      .updateProfile({ email: 'user@mail.com', name: 'New Name' })
-      .then((result) => {
-        if (result.data) {
-          console.log('updateProfile success:', result.data);
-        } else {
-          console.log('updateProfile failure:', result.error?.message);
-        }
+  ngOnInit(): void {
+    this.signInForm.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe(() => {
+        this.loginService.clearError();
       });
   }
 
-  updatePassword(): void {
-    this.userService.updatePassword('NewPassword999@').then((result) => {
-      if (!result.error) {
-        console.log('updatePassword success');
-      } else {
-        console.log('updatePassword failure:', result.error?.message);
-      }
-    });
-  }
+  onSubmit(): void {
+    this.submitted = true;
 
-  getStations(): void {
-    this.userService.getStations();
+    if (this.signInForm.valid) {
+      const { email, password } = this.signInForm.controls;
+
+      if (email.value && password.value) {
+        this.loginService.login(email.value, password.value);
+      }
+    }
   }
 }
+
+// export class SignInComponent {
+//   constructor(private readonly userService: UserService) {}
+
+//   login(email = 'admin@admin.com', password = 'my-password'): void {
+//     this.userService.login(email, password).then((result) => {
+//       if (result.data) {
+//         console.log('login success:', result.data.token);
+//       } else {
+//         console.log('login failure:', result.error?.message);
+//       }
+//     });
+//   }
+
+//   logout(): void {
+//     this.userService.logout().then((result) => {
+//       if (result.error) {
+//         console.log('logout failure:', result.error.message);
+//       } else {
+//         console.log('logout success:');
+//       }
+//     });
+//   }
+
+//   signup(email = 'user@mail.com', password = 'Password1@'): void {
+//     this.userService.signup(email, password).then((result) => {
+//       if (result.data) {
+//         console.log('signup success:', result.data);
+//       } else {
+//         console.log('signup failure:', result.error?.message);
+//       }
+//     });
+//   }
+
+//   getProfile(): void {
+//     this.userService.getProfile().then((result) => {
+//       if (result.data) {
+//         console.log('getProfile success:', result.data);
+//       } else {
+//         console.log('getProfile failure:', result.error?.message);
+//       }
+//     });
+//   }
+
+//   updateProfile(): void {
+//     this.userService
+//       .updateProfile({ email: 'user@mail.com', name: 'New Name' })
+//       .then((result) => {
+//         if (result.data) {
+//           console.log('updateProfile success:', result.data);
+//         } else {
+//           console.log('updateProfile failure:', result.error?.message);
+//         }
+//       });
+//   }
+
+//   updatePassword(): void {
+//     this.userService.updatePassword('NewPassword999@').then((result) => {
+//       if (!result.error) {
+//         console.log('updatePassword success');
+//       } else {
+//         console.log('updatePassword failure:', result.error?.message);
+//       }
+//     });
+//   }
+
+//   getStations(): void {
+//     this.userService.getStations();
+//   }
+// }
