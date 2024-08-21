@@ -2,16 +2,15 @@ import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  computed,
-  DestroyRef,
-  OnInit,
+  inject,
+  signal,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { RouterModule } from '@angular/router';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, RouterModule } from '@angular/router';
 import { TuiButton, TuiError, TuiLink } from '@taiga-ui/core';
 import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
-import { LoginService } from '../../core/services/login/login.service';
+import { UserService } from '../../core/services/user.service';
+import { Store } from '../../store/store';
 
 @Component({
   selector: 'app-sign-in',
@@ -30,7 +29,9 @@ import { LoginService } from '../../core/services/login/login.service';
   styleUrl: './sign-in.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SignInComponent implements OnInit {
+export class SignInComponent {
+  readonly store = inject(Store);
+
   signInForm = this.fb.group({
     email: this.fb.control('', [
       Validators.required,
@@ -44,21 +45,13 @@ export class SignInComponent implements OnInit {
   });
 
   submitted = false;
-  error = computed(() => this.loginService.error());
+  error = signal<string | undefined>(undefined);
 
   constructor(
     private readonly fb: FormBuilder,
-    private readonly loginService: LoginService,
-    private readonly destroyRef: DestroyRef,
+    private readonly userService: UserService,
+    private readonly router: Router,
   ) {}
-
-  ngOnInit(): void {
-    this.signInForm.valueChanges
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe(() => {
-        this.loginService.clearError();
-      });
-  }
 
   onSubmit(): void {
     this.submitted = true;
@@ -67,7 +60,18 @@ export class SignInComponent implements OnInit {
       const { email, password } = this.signInForm.controls;
 
       if (email.value && password.value) {
-        this.loginService.login(email.value, password.value);
+        this.userService.login(email.value, password.value).then((result) => {
+          if (result.data) {
+            this.userService.getProfile().then((res) => {
+              if (res.data) {
+                this.store.updateUserData(res.data);
+              }
+            });
+            this.router.navigate(['/']);
+          } else {
+            this.error.set(result.error?.message);
+          }
+        });
       }
     }
   }

@@ -3,7 +3,10 @@
   <form [formGroup]="signUpForm" (ngSubmit)="onSubmit()">
     <div>
       <label for="email">Email</label>
-      <tui-input id="email" formControlName="email">Enter your email</tui-input>
+      <tui-input id="email" tuiTextfieldSize="m" formControlName="email">
+        Enter email
+        <input tuiTextfieldLegacy type="email" />
+      </tui-input>
       @if (submitted && signUpForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
       }

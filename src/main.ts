@@ -5,4 +5,4 @@ import { AppComponent } from './app/app.component';
 
 startServer()
   .then(() => bootstrapApplication(AppComponent, appConfig))
-  .catch(err => console.error(err));
+  .catch((err) => console.error(err));
