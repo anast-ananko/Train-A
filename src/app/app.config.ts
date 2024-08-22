@@ -10,7 +10,6 @@ import { routes } from './app.routes';
 import { Store } from './store/store';
 import { fetchInterceptorProvider } from './core/services/fetch/fetchInterceptor.provider';
 import { httpInterceptorProvider } from './core/services/http/httpInterceptor.provider';
-import { PermissionsService } from './core/guards/auth/auth.guard';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -23,6 +22,5 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptorsFromDi()),
     fetchInterceptorProvider,
     httpInterceptorProvider,
-    PermissionsService,
   ],
 };
