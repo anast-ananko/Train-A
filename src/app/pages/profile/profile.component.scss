@@ -5,7 +5,7 @@
   display: flex;
   max-width: 50%;
   margin: auto;
-  padding: 2rem;
+  padding: 1rem;
 }
 
 .profile-block {
@@ -13,9 +13,9 @@
   margin: 0 auto;
   flex-direction: column;
   flex-wrap: wrap;
-  padding: 2rem 2rem;
+  padding: 1rem 1rem;
   width: 100%;
-  padding: 2rem;
+  padding: 1rem;
 
   box-shadow: $box-shadow;
   border-radius: $border-radius;
@@ -32,19 +32,10 @@
   }
 }
 
-.user-title_role {
-  font-size: 1.2rem !important;
-}
-
-.title {
-  font-size: $font-size-xlarge;
-}
-
 .change-password-btn,
 .save-new-password-btn {
   background-color: $color-primary-0;
-  width: 14rem;
-  font-size: 1.2rem !important;
+  width: 10rem;
 }
 
 .password-tui-input {
@@ -52,18 +43,18 @@
 }
 
 .user-icon {
-  width: 4rem;
-  height: 4rem;
+  width: 3rem;
+  height: 3rem;
 }
 
 tui-icon {
-  width: 2rem;
-  height: 2rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .user-data-block {
   box-sizing: border-box;
-  padding: 1.4rem 0rem 1.4rem 0rem;
+  padding: 1rem 0rem 1rem 0rem;
 }
 
 .edit-data-block {
@@ -73,12 +64,11 @@ tui-icon {
   justify-content: space-between;
   align-items: center;
   box-sizing: border-box;
-  padding: 1.4rem 0rem;
   border-radius: $border-radius;
   max-width: 60%;
   border: 1px solid $light-grey;
-  padding: 1.4rem 1.4rem;
-  height: 4.4em;
+  padding: 1rem 1rem;
+  height: 4rem;
 
   &:hover {
     border: 1px solid $color-primary-4;
@@ -87,7 +77,6 @@ tui-icon {
   & p {
     overflow-y: hidden;
     overflow-x: auto;
-    font-size: 1.4rem;
     height: 2rem;
     align-self: baseline;
   }
@@ -127,29 +116,16 @@ form {
   flex-direction: column;
   gap: 2rem;
   box-sizing: border-box;
-  padding: 2rem 0rem;
+  padding: 1rem 0rem;
 }
 
 .log-out-btn {
   width: 6rem;
-  font-size: 1.2rem !important;
 }
 
 tui-dialog {
   .t-content {
     background-color: red;
-  }
-}
-
-tui-input {
-  & input {
-    font-size: 1.3rem;
-  }
-}
-
-tui-input-password {
-  & input {
-    font-size: 1.3rem;
   }
 }
 
