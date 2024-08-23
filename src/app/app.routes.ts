@@ -62,6 +62,7 @@ export const routes: Routes = [
       import('./pages/sign-in/sign-in.component').then(
         (m) => m.SignInComponent,
       ),
+    canActivate: [AuthGuard],
   },
 
   {
@@ -70,6 +71,7 @@ export const routes: Routes = [
       import('./pages/sign-up/sign-up.component').then(
         (m) => m.SignUpComponent,
       ),
+    canActivate: [AuthGuard],
   },
 
   {
