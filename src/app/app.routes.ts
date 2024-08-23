@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { ManagerRoleResolver } from './core/guards/manager-role.resolver';
+import { AuthGuard } from './core/guards/auth/auth.guard';
 
 export const routes: Routes = [
   {
