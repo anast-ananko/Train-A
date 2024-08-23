@@ -1,1 +1,15 @@
-<p>carriages works!</p>
+<div class="container">
+  <button tuiButton>Create</button>
+
+  <div class="carriage-list">
+    @for (carriage of carriages(); track $index) {
+      <app-carriage-manager
+        [code]="carriage.code"
+        [name]="carriage.name"
+        [rows]="carriage.rows"
+        [leftSeats]="carriage.leftSeats"
+        [rightSeats]="carriage.rightSeats"
+      />
+    }
+  </div>
+</div>

@@ -1,0 +1,23 @@
+@import "../../../../styles.scss";
+
+.container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  button {
+    padding: 1rem;
+    font-size: $font-size-large;
+    background-color: $color-primary-0;
+    color: $completely-white;
+    border: none;
+    border-radius: 5px;
+    margin-bottom: 2rem;
+    align-self: center;
+
+    &:hover {
+      background-color: $color-primary-1;
+    }
+  }
+}
