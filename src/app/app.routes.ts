@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { ManagerRoleResolver } from './core/guards/manager-role.resolver';
 
 export const routes: Routes = [
   {
@@ -17,36 +18,42 @@ export const routes: Routes = [
     path: 'admin',
     loadComponent: () =>
       import('./pages/admin/admin.component').then((m) => m.AdminComponent),
-  },
+    resolve: { managerRoselved: ManagerRoleResolver },
+    children: [
+      {
+        path: 'stations',
+        loadComponent: () =>
+          import('./pages/admin/stations/stations.component').then(
+            (m) => m.StationsComponent,
+          ),
+      },
 
-  {
-    path: 'admin/stations',
-    loadComponent: () =>
-      import('./pages/admin/stations/stations.component').then(
-        (m) => m.StationsComponent,
-      ),
-  },
+      {
+        path: 'carriages',
+        loadComponent: () =>
+          import('./pages/admin/carriages/carriages.component').then(
+            (m) => m.CarriagesComponent,
+          ),
+      },
 
-  {
-    path: 'admin/carriages',
-    loadComponent: () =>
-      import('./pages/admin/carriages/carriages.component').then(
-        (m) => m.CarriagesComponent,
-      ),
-  },
-
-  {
-    path: 'admin/routes',
-    loadComponent: () =>
-      import('./pages/admin/routes/routes.component').then(
-        (m) => m.RoutesComponent,
-      ),
-  },
-
-  {
-    path: 'admin/routes/:id',
-    loadComponent: () =>
-      import('./pages/admin/ride/ride.component').then((m) => m.RideComponent),
+      {
+        path: 'routes',
+        loadComponent: () =>
+          import('./pages/admin/routes/routes.component').then(
+            (m) => m.RoutesComponent,
+          ),
+        children: [
+          {
+            path: ':id',
+            loadComponent: () =>
+              import('./pages/admin/ride/ride.component').then(
+                (m) => m.RideComponent,
+              ),
+          },
+        ],
+      },
+      { path: '', redirectTo: 'stations', pathMatch: 'full' },
+    ],
   },
 
   {
