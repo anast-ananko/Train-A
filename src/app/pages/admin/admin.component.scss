@@ -1,0 +1,57 @@
+@import "./../../../styles.scss";
+
+.wrapper {
+  display: flex;
+
+  flex-direction: row;
+  height: 100vh;
+}
+
+.side-bar {
+  background-color: $medium-white;
+  width: clamp(120px, 20%, 200px);
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+
+  & a {
+    color: $color-primary-4;
+    font-weight: 600;
+    font-size: $font-size-large;
+    border-bottom: 1px solid $light-grey;
+
+    &:hover {
+      color: $color-secondary-a-4;
+    }
+  }
+
+  .active {
+    color: $color-secondary-a-4;
+  }
+}
+
+.content {
+  display: flex;
+  justify-content: center;
+  width: clamp(200px, 80%, 1200px);
+}
+
+@media (min-width: 320px) and (max-width: $breakpoint-medium) {
+  .wrapper {
+    width: 100%;
+    flex-direction: column;
+    height: unset;
+  }
+
+  .side-bar {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 5%;
+  }
+
+  .content {
+    width: 100%;
+  }
+}
