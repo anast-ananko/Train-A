@@ -21,3 +21,47 @@
     }
   }
 }
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  background-color: $light-grey;
+  border-radius: 8px;
+  padding: 2rem;
+  box-shadow: 0 2px 5px rgba(18, 41, 141, 0.1);
+  width: 200px;
+  margin: 0 auto 20px;
+
+  label {
+    display: block;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-button {
+    margin-bottom: 0;
+    background-color: $color-primary-0;
+    color: $completely-white;
+    font-size: 1.4rem;
+
+    &:hover {
+      background-color: $color-primary-1;
+    }
+  }
+}
+
+tui-input {
+  input {
+    font-size: 1.4rem;
+  }
+}
+
+tui-input-number {
+  max-width: 20rem;
+  font-size: 1.4rem;
+
+  &:not(:last-child) {
+    margin-bottom: 1rem;
+  }
+}
