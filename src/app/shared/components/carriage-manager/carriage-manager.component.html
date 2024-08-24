@@ -1,10 +1,17 @@
-<div class="carriage">
-  <div class="carriage-info">
-    <div class="carriage-name">{{ name() }}</div>
-    <button appearance="destructive" size="m" tuiIconButton>
-      <tui-icon icon="@tui.material.filled.edit"></tui-icon>
-    </button>
-  </div>
+<div class="carriage" [ngClass]="{ 'no-padding': !infoBlock() }">
+  @if (infoBlock()) {
+    <div class="carriage-info">
+      <div class="carriage-name">{{ name() }}</div>
+      <button
+        appearance="destructive"
+        size="m"
+        tuiIconButton
+        (click)="selectActive()"
+      >
+        <tui-icon icon="@tui.material.filled.edit"></tui-icon>
+      </button>
+    </div>
+  }
 
   <div class="carriage-inner">
     <div class="right-side">

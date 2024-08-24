@@ -1,7 +1,11 @@
 <div class="container">
   <button tuiButton (click)="showDialog()">Create</button>
 
-  <ng-template let-observer [(tuiDialog)]="open">
+  <ng-template
+    let-observer
+    [(tuiDialog)]="open"
+    [tuiDialogOptions]="{ size: 'auto' }"
+  >
     <form [formGroup]="carriageForm" (ngSubmit)="onSave()">
       <div>
         <label for="name">Name</label>
@@ -39,6 +43,15 @@
         </tui-input>
       </div>
 
+      <app-carriage-manager
+        [code]="'New type'"
+        [name]="formValues.name"
+        [rows]="formValues.rows"
+        [leftSeats]="formValues.leftSeats"
+        [rightSeats]="formValues.rightSeats"
+        [infoBlock]="false"
+      ></app-carriage-manager>
+
       <button
         tuiButton
         class="form-button"
@@ -51,61 +64,6 @@
     </form>
   </ng-template>
 
-  <!-- @if (showForm()) {
-    <form [formGroup]="carriageForm" (ngSubmit)="onSave()">
-      <div>
-        <label for="name">Name</label>
-        <tui-input id="name" tuiTextfieldSize="m" formControlName="name">
-          <input tuiTextfieldLegacy type="text" />
-        </tui-input>
-      </div>
-
-      <div>
-        <label for="rows">Rows</label>
-        <tui-input id="rows" tuiTextfieldSize="m" formControlName="rows">
-          <input tuiTextfieldLegacy type="number" />
-        </tui-input>
-      </div>
-
-      <div>
-        <label for="leftSeats">Left Seats</label>
-        <tui-input
-          id="leftSeats"
-          tuiTextfieldSize="m"
-          formControlName="leftSeats"
-        >
-          <input tuiTextfieldLegacy type="number" />
-        </tui-input>
-      </div>
-
-      <div>
-        <label for="rightSeats">Right Seats</label>
-        <tui-input-number formControlName="rightSeats">
-          Type a sum
-        </tui-input-number>
-      </div>
-
-      <button
-        tuiButton
-        class="form-button"
-        size="m"
-        appearance="success"
-        type="submit"
-      >
-        {{ editing ? "Update" : "Save" }}
-      </button>
-    </form>
-  } -->
-
-  <!-- <div class="carriage-preview">
-      <h4>Carriage Preview</h4>
-      <div *ngFor="let row of rowsArray">
-        <span *ngFor="let seat of leftSeatsArray">[ ]</span>
-        <span> | </span>
-        <span *ngFor="let seat of rightSeatsArray">[ ]</span>
-      </div>
-    </div> -->
-
   <div class="carriage-list">
     @for (carriage of store.carriages(); track $index) {
       <app-carriage-manager
@@ -114,6 +72,8 @@
         [rows]="carriage.rows"
         [leftSeats]="carriage.leftSeats"
         [rightSeats]="carriage.rightSeats"
+        [infoBlock]="true"
+        (selectCarriage)="onEdit($event)"
       />
     }
   </div>

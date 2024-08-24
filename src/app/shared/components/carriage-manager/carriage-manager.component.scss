@@ -3,13 +3,34 @@
 .carriage {
   display: flex;
   flex-direction: row;
-  overflow-x: auto;
   border: 1px solid $color-primary-2;
   border-radius: 10px;
   padding: 2rem 6rem;
   box-shadow: 0 0 5px $color-primary-2;
   margin: 0 auto $spacing-large;
-  max-width: fit-content;
+  width: fit-content;
+  max-width: 900px;
+  overflow: auto;
+
+  @media (max-width: $breakpoint-xlarge) {
+    padding: 2rem 1rem;
+    max-width: 750px;
+  }
+
+  @media (max-width: $breakpoint-large) {
+    max-width: 650px;
+  }
+
+  @media (max-width: $breakpoint-medium) {
+    max-width: 450px;
+    flex-direction: column;
+    padding: 1rem;
+    margin: 0 auto $spacing-small;
+  }
+
+  @media (max-width: $breakpoint-small) {
+    padding: 0.5rem;
+  }
 }
 
 .carriage-info {
@@ -22,6 +43,10 @@
   background-color: $medium-white;
   margin-right: 3rem;
   box-shadow: 0 0 5px $color-primary-2;
+
+  @media (max-width: $breakpoint-medium) {
+    margin: 0 0 $spacing-small;
+  }
 }
 
 .carriage-name {
@@ -29,6 +54,7 @@
   font-weight: bold;
   color: $color-primary-2;
   margin-bottom: 2rem;
+  text-align: center;
 }
 
 button {
@@ -85,7 +111,18 @@ button {
   border-radius: 5px;
   margin: 2px;
   text-align: center;
-  line-height: 2.6rem;
+  line-height: 2.2rem;
   background-color: $light-grey;
   font-size: 1.4rem;
+
+  @media (max-width: $breakpoint-small) {
+    width: 20px;
+    height: 20px;
+    font-size: 1rem;
+    line-height: 1.6rem;
+  }
+}
+
+.no-padding {
+  padding: 1rem;
 }

@@ -30,8 +30,14 @@ form {
   border-radius: 8px;
   padding: 2rem;
   box-shadow: 0 2px 5px rgba(18, 41, 141, 0.1);
-  width: 200px;
+  width: 500px;
   margin: 0 auto 20px;
+
+  @media (max-width: $breakpoint-small) {
+    padding: 0.5rem;
+    width: 280px;
+    margin: 0 auto;
+  }
 
   label {
     display: block;

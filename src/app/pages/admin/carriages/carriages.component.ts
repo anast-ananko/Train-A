@@ -11,9 +11,7 @@ import { TuiInputModule, TuiInputNumberModule } from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiButton, TuiDialog, TuiHint } from '@taiga-ui/core';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
-
-import { HttpClient } from '@angular/common/http';
-import { switchMap, tap } from 'rxjs';
+import { map, switchMap, tap } from 'rxjs';
 import { CarriagesService } from '../../../core/services/carriages/carriages.service';
 import { CarriageManagerComponent } from '../../../shared/components/carriage-manager/carriage-manager.component';
 import { Store } from '../../../store/store';
@@ -38,10 +36,6 @@ import { Store } from '../../../store/store';
 })
 export class CarriagesComponent implements OnInit {
   readonly store = inject(Store);
-  // carriages: Signal<Carriage[]> = toSignal(
-  //   this.carriageService.getCarriages(),
-  //   { initialValue: [] },
-  // );
 
   protected open = false;
   editing = false;
@@ -58,7 +52,6 @@ export class CarriagesComponent implements OnInit {
     private readonly fb: FormBuilder,
     private readonly carriageService: CarriagesService,
     private readonly destroyRef: DestroyRef,
-    private readonly http: HttpClient,
   ) {}
 
   ngOnInit(): void {
@@ -70,43 +63,92 @@ export class CarriagesComponent implements OnInit {
 
   protected showDialog(): void {
     this.open = true;
+    this.editing = false;
   }
-
-  // onCreate(): void {
-  // this.editing = false;
-  // this.carriageForm.reset({
-  //   rows: 16,
-  //   leftSeats: 2,
-  //   rightSeats: 3,
-  // });
-  // }
 
   onSave(): void {
     const { name, rows, rightSeats, leftSeats } = this.carriageForm.controls;
 
     if (name.value && rows.value && rightSeats.value && leftSeats.value) {
       const body = {
-        code: 'sa',
         name: name.value,
-        rows: rows.value,
-        rightSeats: rightSeats.value,
-        leftSeats: leftSeats.value,
+        rows: Number(rows.value),
+        rightSeats: Number(rightSeats.value),
+        leftSeats: Number(leftSeats.value),
       };
 
-      // this.carriageService
-      //   .createCarriage(body)
-      //   .pipe(takeUntilDestroyed(this.destroyRef))
-      //   .subscribe(() => console.log(1));
-      this.carriageService
-        .createCarriage(body)
-        .pipe(
-          takeUntilDestroyed(this.destroyRef),
-          switchMap(() => this.carriageService.getCarriages()),
-          tap((carriages) => this.store.updateCarriages(carriages)),
-        )
-        .subscribe(() => console.log(1));
+      if (this.editing && this.selectedCarriageCode) {
+        console.log('edeee');
+        this.carriageService
+          .updateCarriage(body, this.selectedCarriageCode)
+          .pipe(
+            takeUntilDestroyed(this.destroyRef),
+            switchMap(() => this.carriageService.getCarriages()),
+            tap((carriages) => this.store.updateCarriages(carriages)),
+          )
+          .subscribe();
+      } else {
+        this.carriageService
+          .createCarriage(body)
+          .pipe(
+            takeUntilDestroyed(this.destroyRef),
+            switchMap((newCarriageCode) => {
+              return this.carriageService.getCarriages().pipe(
+                map((carriages) => {
+                  const newCarriage = { code: newCarriageCode.code, ...body };
+                  return [newCarriage, ...carriages];
+                }),
+              );
+            }),
+            tap((carriages) => {
+              this.store.updateCarriages(carriages);
+            }),
+          )
+          .subscribe();
+      }
     }
 
+    this.carriageForm.reset({
+      name: '',
+      rows: 10,
+      leftSeats: 2,
+      rightSeats: 2,
+    });
     this.open = false;
+  }
+
+  onEdit(code: string): void {
+    this.editing = true;
+    this.selectedCarriageCode = code;
+
+    const selectedCarriage = this.store
+      .carriages()
+      .find((carriage) => carriage.code === code);
+
+    if (selectedCarriage) {
+      this.carriageForm.setValue({
+        name: selectedCarriage.name,
+        rows: selectedCarriage.rows,
+        leftSeats: selectedCarriage.leftSeats,
+        rightSeats: selectedCarriage.rightSeats,
+      });
+
+      this.open = true;
+    }
+  }
+
+  get formValues(): {
+    name: string;
+    rows: number;
+    leftSeats: number;
+    rightSeats: number;
+  } {
+    const { name, rows, rightSeats, leftSeats } = this.carriageForm.controls;
+    return {
+      name: name.value ?? '',
+      rows: Number(rows.value) || 0,
+      leftSeats: Number(leftSeats.value) || 0,
+      rightSeats: Number(rightSeats.value) || 0,
+    };
   }
 }
