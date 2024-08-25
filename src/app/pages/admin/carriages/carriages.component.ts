@@ -11,7 +11,7 @@ import { TuiInputModule, TuiInputNumberModule } from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiButton, TuiDialog, TuiHint } from '@taiga-ui/core';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
-import { map, switchMap, tap } from 'rxjs';
+import { switchMap, tap } from 'rxjs';
 import { CarriagesService } from '../../../core/services/carriages/carriages.service';
 import { CarriageManagerComponent } from '../../../shared/components/carriage-manager/carriage-manager.component';
 import { Store } from '../../../store/store';
@@ -55,10 +55,16 @@ export class CarriagesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.loadCarriages();
+  }
+
+  private loadCarriages(): void {
     this.carriageService
       .getCarriages()
       .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((carriages) => this.store.updateCarriages(carriages));
+      .subscribe((carriages) => {
+        this.store.updateCarriages(carriages.reverse());
+      });
   }
 
   protected showDialog(): void {
@@ -77,35 +83,18 @@ export class CarriagesComponent implements OnInit {
         leftSeats: Number(leftSeats.value),
       };
 
-      if (this.editing && this.selectedCarriageCode) {
-        console.log('edeee');
-        this.carriageService
-          .updateCarriage(body, this.selectedCarriageCode)
-          .pipe(
-            takeUntilDestroyed(this.destroyRef),
-            switchMap(() => this.carriageService.getCarriages()),
-            tap((carriages) => this.store.updateCarriages(carriages)),
-          )
-          .subscribe();
-      } else {
-        this.carriageService
-          .createCarriage(body)
-          .pipe(
-            takeUntilDestroyed(this.destroyRef),
-            switchMap((newCarriageCode) => {
-              return this.carriageService.getCarriages().pipe(
-                map((carriages) => {
-                  const newCarriage = { code: newCarriageCode.code, ...body };
-                  return [newCarriage, ...carriages];
-                }),
-              );
-            }),
-            tap((carriages) => {
-              this.store.updateCarriages(carriages);
-            }),
-          )
-          .subscribe();
-      }
+      const saveOperation$ =
+        this.editing && this.selectedCarriageCode
+          ? this.carriageService.updateCarriage(body, this.selectedCarriageCode)
+          : this.carriageService.createCarriage(body);
+
+      saveOperation$
+        .pipe(
+          takeUntilDestroyed(this.destroyRef),
+          switchMap(() => this.carriageService.getCarriages()),
+          tap((carriages) => this.store.updateCarriages(carriages.reverse())),
+        )
+        .subscribe();
     }
 
     this.carriageForm.reset({

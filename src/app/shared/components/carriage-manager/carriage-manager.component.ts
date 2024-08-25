@@ -37,7 +37,7 @@ export class CarriageManagerComponent {
     return Array.from({ length: this.rightSeats() }, (_, index) => index);
   }
 
-  selectActive(): void {
+  setCode(): void {
     this.selectCarriage.emit(this.code());
   }
 }
