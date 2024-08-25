@@ -43,14 +43,16 @@
         </tui-input>
       </div>
 
-      <app-carriage-manager
-        [code]="'New type'"
-        [name]="formValues.name"
-        [rows]="formValues.rows"
-        [leftSeats]="formValues.leftSeats"
-        [rightSeats]="formValues.rightSeats"
-        [infoBlock]="false"
-      ></app-carriage-manager>
+      <ng-container *ngIf="formValues">
+        <app-carriage-manager
+          [code]="'New type'"
+          [name]="formValues.name"
+          [rows]="formValues.rows"
+          [leftSeats]="formValues.leftSeats"
+          [rightSeats]="formValues.rightSeats"
+          [infoBlock]="false"
+        ></app-carriage-manager>
+      </ng-container>
 
       <button
         tuiButton
