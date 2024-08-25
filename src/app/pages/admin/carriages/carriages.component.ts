@@ -11,7 +11,7 @@ import { TuiInputModule, TuiInputNumberModule } from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiAlertService, TuiButton, TuiDialog, TuiHint } from '@taiga-ui/core';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
-import { switchMap, tap } from 'rxjs';
+import { tap } from 'rxjs';
 import { CarriagesService } from '../../../core/services/carriages/carriages.service';
 import { CarriageManagerComponent } from '../../../shared/components/carriage-manager/carriage-manager.component';
 import { Store } from '../../../store/store';
@@ -64,7 +64,7 @@ export class CarriagesComponent implements OnInit {
       .getCarriages()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((carriages) => {
-        this.store.updateCarriages(carriages.reverse());
+        this.store.updateCarriages(carriages);
       });
   }
 
@@ -77,25 +77,44 @@ export class CarriagesComponent implements OnInit {
     const body = this.formValues;
 
     if (body) {
-      this.checkName();
+      this.checkNameAndCode();
 
-      const saveOperation$ =
-        this.editing && this.selectedCarriageCode
-          ? this.carriageService.updateCarriage(body, this.selectedCarriageCode)
-          : this.carriageService.createCarriage(body);
+      if (this.editing && this.selectedCarriageCode && !this.findMatchCode()) {
+        this.carriageService
+          .updateCarriage(body, this.selectedCarriageCode)
+          .pipe(
+            takeUntilDestroyed(this.destroyRef),
+            tap(() => {
+              const currentCarriages = this.store.carriages();
+              const updatedCarriages = currentCarriages.map((carriage) =>
+                carriage.code === this.selectedCarriageCode
+                  ? { ...carriage, ...body }
+                  : carriage,
+              );
 
-      saveOperation$
-        .pipe(
-          takeUntilDestroyed(this.destroyRef),
-          switchMap(() => this.carriageService.getCarriages()),
-          tap((carriages) => this.store.updateCarriages(carriages.reverse())),
-        )
-        .subscribe();
+              this.store.updateCarriages(updatedCarriages);
+            }),
+          )
+          .subscribe();
+      } else {
+        this.carriageService
+          .createCarriage(body)
+          .pipe(
+            takeUntilDestroyed(this.destroyRef),
+            tap((newCarriageCode) => {
+              const newCarriage = { code: newCarriageCode.code, ...body };
+              const currentCarriages = this.store.carriages();
+              const updatedCarriages = [newCarriage, ...currentCarriages];
+
+              this.store.updateCarriages(updatedCarriages);
+            }),
+          )
+          .subscribe();
+      }
 
       this.resetForm();
+      this.open = false;
     }
-
-    this.open = false;
   }
 
   onEdit(code: string): void {
@@ -126,21 +145,23 @@ export class CarriagesComponent implements OnInit {
       .subscribe();
   }
 
-  checkName(): void {
+  private checkNameAndCode(): void {
     const matchName = this.store
       .carriages()
       .find((item) => item.name === this.formValues?.name);
 
-    const matchCode = this.store
-      .carriages()
-      .find((item) => item.code === this.selectedCarriageCode);
-
-    if (matchName || matchCode) {
+    if (matchName || this.findMatchCode()) {
       this.showNotification();
     }
   }
 
-  resetForm(): void {
+  private findMatchCode(): boolean {
+    return this.store
+      .carriages()
+      .some((item) => item.code === this.formValues?.name);
+  }
+
+  private resetForm(): void {
     this.carriageForm.reset({
       name: '',
       rows: 10,
