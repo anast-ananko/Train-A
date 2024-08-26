@@ -8,9 +8,8 @@ describe('CarriageCreateComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CarriageCreateComponent]
-    })
-    .compileComponents();
+      imports: [CarriageCreateComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CarriageCreateComponent);
     component = fixture.componentInstance;

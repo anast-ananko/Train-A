@@ -44,9 +44,9 @@ export class CarriagesComponent implements OnInit {
 
   carriageForm = this.fb.group({
     name: ['', Validators.required],
-    rows: [10, Validators.required],
-    leftSeats: [2, Validators.required],
-    rightSeats: [2, Validators.required],
+    rows: [10, [Validators.required, Validators.min(1)]],
+    leftSeats: [2, [Validators.required, Validators.min(1)]],
+    rightSeats: [2, [Validators.required, Validators.min(1)]],
   });
 
   constructor(
@@ -71,15 +71,14 @@ export class CarriagesComponent implements OnInit {
   protected showDialog(): void {
     this.open = true;
     this.editing = false;
+    this.resetForm();
   }
 
   onSave(): void {
     const body = this.formValues;
 
     if (body) {
-      this.checkNameAndCode();
-
-      if (this.editing && this.selectedCarriageCode && !this.findMatchCode()) {
+      if (this.editing && this.selectedCarriageCode) {
         this.carriageService
           .updateCarriage(body, this.selectedCarriageCode)
           .pipe(
@@ -97,6 +96,8 @@ export class CarriagesComponent implements OnInit {
           )
           .subscribe();
       } else {
+        this.checkNameAndCode();
+
         this.carriageService
           .createCarriage(body)
           .pipe(
@@ -150,15 +151,13 @@ export class CarriagesComponent implements OnInit {
       .carriages()
       .find((item) => item.name === this.formValues?.name);
 
-    if (matchName || this.findMatchCode()) {
+    const matchCode = this.store
+      .carriages()
+      .find((item) => item.code === this.formValues?.name);
+
+    if (matchName || matchCode) {
       this.showNotification();
     }
-  }
-
-  private findMatchCode(): boolean {
-    return this.store
-      .carriages()
-      .some((item) => item.code === this.formValues?.name);
   }
 
   private resetForm(): void {
@@ -175,18 +174,14 @@ export class CarriagesComponent implements OnInit {
     rows: number;
     leftSeats: number;
     rightSeats: number;
-  } | null {
+  } {
     const { name, rows, rightSeats, leftSeats } = this.carriageForm.controls;
 
-    if (name.value && rows.value && rightSeats.value && leftSeats.value) {
-      return {
-        name: name.value,
-        rows: Number(rows.value),
-        rightSeats: Number(rightSeats.value),
-        leftSeats: Number(leftSeats.value),
-      };
-    }
-
-    return null;
+    return {
+      name: name.value || '',
+      rows: Number(rows.value) || 0,
+      rightSeats: Number(rightSeats.value) || 0,
+      leftSeats: Number(leftSeats.value) || 0,
+    };
   }
 }

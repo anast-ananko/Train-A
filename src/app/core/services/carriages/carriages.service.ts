@@ -21,20 +21,20 @@ export class CarriagesService {
   }
 
   createCarriage(body: CreateCarriage): Observable<CarriageCode> {
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${this.store.token()}`,
+    return this.http.post<CarriageCode>('/api/carriage', body, {
+      headers: this.createHeaders(),
     });
-
-    return this.http.post<CarriageCode>('/api/carriage', body, { headers });
   }
 
   updateCarriage(body: CreateCarriage, code: string): Observable<CarriageCode> {
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${this.store.token()}`,
-    });
-
     return this.http.put<CarriageCode>(`/api/carriage/${code}`, body, {
-      headers,
+      headers: this.createHeaders(),
+    });
+  }
+
+  private createHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      Authorization: `Bearer ${this.store.token()}`,
     });
   }
 }

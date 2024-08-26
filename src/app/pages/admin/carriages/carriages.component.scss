@@ -29,9 +29,9 @@ form {
   background-color: $light-grey;
   border-radius: 8px;
   padding: 2rem;
-  box-shadow: 0 2px 5px rgba(18, 41, 141, 0.1);
+  box-shadow: 0 2px 5px $light-black;
   width: 500px;
-  margin: 0 auto 20px;
+  margin: 0 auto 2rem;
 
   @media (max-width: $breakpoint-small) {
     padding: 0.5rem;
@@ -54,6 +54,10 @@ form {
     &:hover {
       background-color: $color-primary-1;
     }
+  }
+
+  .scroll-container {
+    overflow-x: auto;
   }
 }
 

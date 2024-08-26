@@ -17,7 +17,7 @@
       <div>
         <label for="rows">Rows</label>
         <tui-input id="rows" tuiTextfieldSize="m" formControlName="rows">
-          <input tuiTextfieldLegacy type="number" />
+          <input tuiTextfieldLegacy type="number" min="1" />
         </tui-input>
       </div>
 
@@ -28,7 +28,7 @@
           tuiTextfieldSize="m"
           formControlName="leftSeats"
         >
-          <input tuiTextfieldLegacy type="number" />
+          <input tuiTextfieldLegacy type="number" min="1" />
         </tui-input>
       </div>
 
@@ -39,11 +39,11 @@
           tuiTextfieldSize="m"
           formControlName="rightSeats"
         >
-          <input tuiTextfieldLegacy type="number" />
+          <input tuiTextfieldLegacy type="number" min="1" />
         </tui-input>
       </div>
 
-      <ng-container *ngIf="formValues">
+      <div class="scroll-container">
         <app-carriage-manager
           [code]="'New type'"
           [name]="formValues.name"
@@ -52,7 +52,7 @@
           [rightSeats]="formValues.rightSeats"
           [infoBlock]="false"
         ></app-carriage-manager>
-      </ng-container>
+      </div>
 
       <button
         tuiButton

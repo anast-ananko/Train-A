@@ -10,7 +10,6 @@
   margin: 0 auto $spacing-large;
   width: fit-content;
   max-width: 900px;
-  overflow: auto;
 
   @media (max-width: $breakpoint-xlarge) {
     padding: 2rem 1rem;
@@ -18,7 +17,7 @@
   }
 
   @media (max-width: $breakpoint-large) {
-    max-width: 650px;
+    max-width: 600px;
   }
 
   @media (max-width: $breakpoint-medium) {
@@ -38,15 +37,14 @@
   flex-direction: column;
   align-self: center;
   padding: 1rem;
-  border: 1px solid $color-primary-1;
+  border: 1px solid $medium-grey;
   border-radius: 5px;
   background-color: $medium-white;
   margin-right: 3rem;
-  box-shadow: 0 0 5px $color-primary-2;
 
-  @media (max-width: $breakpoint-medium) {
+ @media (max-width: $breakpoint-medium) {
     margin: 0 0 $spacing-small;
-  }
+  } 
 }
 
 .carriage-name {
@@ -79,7 +77,13 @@ button {
 .carriage-inner {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 2rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  @media (max-width: $breakpoint-medium) {
+    gap: 1rem;
+  }
 }
 
 .right-side {
@@ -97,12 +101,6 @@ button {
   flex-direction: column;
 }
 
-.aisle {
-  width: 1rem;
-  background-color: $medium-grey;
-  height: 100%;
-}
-
 .seat {
   display: inline-block;
   width: 30px;
@@ -113,7 +111,7 @@ button {
   text-align: center;
   line-height: 2.2rem;
   background-color: $light-grey;
-  font-size: 1.4rem;
+  font-size: 1.2rem;
 
   @media (max-width: $breakpoint-small) {
     width: 20px;
