@@ -44,9 +44,12 @@ export class CarriagesComponent implements OnInit {
 
   carriageForm = this.fb.group({
     name: ['', Validators.required],
-    rows: [10, [Validators.required, Validators.min(1)]],
-    leftSeats: [2, [Validators.required, Validators.min(1)]],
-    rightSeats: [2, [Validators.required, Validators.min(1)]],
+    rows: [10, [Validators.required, Validators.min(1), Validators.max(4)]],
+    leftSeats: [2, [Validators.required, Validators.min(1), Validators.max(4)]],
+    rightSeats: [
+      2,
+      [Validators.required, Validators.min(1), Validators.max(4)],
+    ],
   });
 
   constructor(
