@@ -7,6 +7,12 @@ import {
   CreateCarriage,
 } from '../../../shared/models/carriage';
 import { Store } from '../../../store/store';
+import {
+  CreateTrainRoute,
+  TrainRoute,
+  TrainRouteCode,
+} from '../../../shared/models/trainRoute';
+import { Station } from '../../../shared/models/station';
 
 @Injectable({
   providedIn: 'root',
@@ -36,5 +42,19 @@ export class CarriagesService {
     return new HttpHeaders({
       Authorization: `Bearer ${this.store.token()}`,
     });
+  }
+
+  getRoutes(): Observable<TrainRoute[]> {
+    return this.http.get<TrainRoute[]>('/api/route');
+  }
+
+  createRoute(body: CreateTrainRoute): Observable<TrainRouteCode> {
+    return this.http.post<TrainRouteCode>('/api/route', body, {
+      headers: this.createHeaders(),
+    });
+  }
+
+  getStations(): Observable<Station[]> {
+    return this.http.get<Station[]>('/api/station');
   }
 }

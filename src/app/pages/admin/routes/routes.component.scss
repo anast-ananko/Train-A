@@ -1,0 +1,13 @@
+@import "../../../../styles.scss";
+
+tui-pagination {
+  margin-top: 2rem;
+  --tui-background-accent-1: #065858;
+  --tui-background-accent-1-hover: #246666;
+  --tui-background-accent-1-pressed: #246666;
+  --tui-text-action: #246666;
+}
+
+.routes-list {
+  padding: 1rem;
+}

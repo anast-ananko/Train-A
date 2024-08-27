@@ -9,6 +9,7 @@ import { inject } from '@angular/core';
 import { StoreState, UserData } from './store-types';
 import { StorageService } from '../core/services/storage.service';
 import { Carriage } from '../shared/models/carriage';
+import { TrainRoute } from '../shared/models/trainRoute';
 
 const storageKeys = {
   token: 'token-7a52ea2e',
@@ -18,6 +19,7 @@ const initialState: StoreState = {
   userData: {},
   token: undefined,
   carriages: [],
+  routes: [],
 };
 
 export const Store = signalStore(
@@ -44,6 +46,12 @@ export const Store = signalStore(
       patchState(store, (state) => ({
         ...state,
         carriages,
+      }));
+    },
+    updateRoutes(routes: TrainRoute[]): void {
+      patchState(store, (state) => ({
+        ...state,
+        routes,
       }));
     },
   })),

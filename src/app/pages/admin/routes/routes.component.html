@@ -1,1 +1,16 @@
-<p>routes works!</p>
+<div class="routes-list">
+  <tui-pagination
+    [index]="index"
+    [length]="length()"
+    (indexChange)="goToPage($event)"
+    class="custom-pagination"
+  ></tui-pagination>
+
+  @for (route of paginatedRoutes; track route.id) {
+    <app-route-card
+      [id]="route.id"
+      [path]="route.path"
+      [carriages]="route.carriages"
+    />
+  }
+</div>
