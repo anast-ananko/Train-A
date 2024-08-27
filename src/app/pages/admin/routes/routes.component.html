@@ -1,3 +1,32 @@
+@if (!open()) {
+  <button tuiButton (click)="showForm()">Create</button>
+}
+
+@if (open()) {
+  <form [formGroup]="trainRouteForm" (ngSubmit)="onSubmit()">
+    <div formArrayName="carriages">
+      <h2>Carriages</h2>
+      <div
+        *ngFor="let carriage of carriages.controls; let i = index"
+        [formGroupName]="i"
+        class="form-group"
+      >
+        <tui-select [id]="'carriage' + i" formControlName="carriage">
+          <input tuiTextfieldLegacy />
+          <tui-data-list-wrapper
+            *tuiDataList
+            [items]="carriageNames"
+          ></tui-data-list-wrapper>
+        </tui-select>
+      </div>
+    </div>
+
+    <button tuiButton type="submit" [disabled]="trainRouteForm.invalid">
+      Save
+    </button>
+  </form>
+}
+
 <div class="routes-list">
   <tui-pagination
     [index]="index"
