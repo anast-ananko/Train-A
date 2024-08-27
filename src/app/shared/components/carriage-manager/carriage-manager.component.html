@@ -1,0 +1,46 @@
+<div class="carriage" [ngClass]="{ 'no-padding': !infoBlock() }">
+  @if (infoBlock()) {
+    <div class="carriage-info">
+      <div class="carriage-name">{{ name() }}</div>
+      <button
+        appearance="destructive"
+        size="m"
+        tuiIconButton
+        (click)="setCode()"
+      >
+        <tui-icon icon="@tui.material.filled.edit"></tui-icon>
+      </button>
+    </div>
+  }
+
+  <div class="carriage-inner">
+    <div class="right-side">
+      @for (rowIndex of rowArray; track $index) {
+        <div class="row">
+          @for (seatIndex of rightSeatsArray; track $index) {
+            <div class="seat">
+              {{ rowIndex * (rightSeats() + leftSeats()) + seatIndex + 1 }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="left-side">
+      @for (rowIndex of rowArray; track $index) {
+        <div class="row">
+          @for (seatIndex of leftSeatsArray; track $index) {
+            <div class="seat">
+              {{
+                rightSeats() +
+                  rowIndex * (rightSeats() + leftSeats()) +
+                  seatIndex +
+                  1
+              }}
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </div>
+</div>

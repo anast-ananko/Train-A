@@ -1,3 +1,5 @@
+import { Carriage } from '../shared/models/carriage';
+
 export type UserData = {
   name?: string | null;
   email?: string;
@@ -7,4 +9,5 @@ export type UserData = {
 export type StoreState = {
   userData: UserData;
   token: string | undefined;
+  carriages: Carriage[];
 };

@@ -1,1 +1,82 @@
-<p>carriages works!</p>
+<div class="container">
+  <button tuiButton (click)="showDialog()">Create</button>
+
+  <ng-template
+    let-observer
+    [(tuiDialog)]="open"
+    [tuiDialogOptions]="{ size: 'auto' }"
+  >
+    <form [formGroup]="carriageForm" (ngSubmit)="onSave()">
+      <div>
+        <label for="name">Name</label>
+        <tui-input id="name" tuiTextfieldSize="m" formControlName="name">
+          <input tuiTextfieldLegacy type="text" />
+        </tui-input>
+      </div>
+
+      <div>
+        <label for="rows">Rows</label>
+        <tui-input id="rows" tuiTextfieldSize="m" formControlName="rows">
+          <input tuiTextfieldLegacy type="number" min="1" max="30" />
+        </tui-input>
+      </div>
+
+      <div>
+        <label for="leftSeats">Left Seats</label>
+        <tui-input
+          id="leftSeats"
+          tuiTextfieldSize="m"
+          formControlName="leftSeats"
+        >
+          <input tuiTextfieldLegacy type="number" min="1" max="4" />
+        </tui-input>
+      </div>
+
+      <div>
+        <label for="rightSeats">Right Seats</label>
+        <tui-input
+          id="rightSeats"
+          tuiTextfieldSize="m"
+          formControlName="rightSeats"
+        >
+          <input tuiTextfieldLegacy type="number" min="1" max="4" />
+        </tui-input>
+      </div>
+
+      <div class="scroll-container">
+        <app-carriage-manager
+          [code]="'New type'"
+          [name]="formValues.name"
+          [rows]="formValues.rows"
+          [leftSeats]="formValues.leftSeats"
+          [rightSeats]="formValues.rightSeats"
+          [infoBlock]="false"
+        ></app-carriage-manager>
+      </div>
+
+      <button
+        tuiButton
+        class="form-button"
+        size="l"
+        type="submit"
+        [disabled]="carriageForm.invalid"
+      >
+        {{ editing ? "Update" : "Save" }}
+      </button>
+    </form>
+  </ng-template>
+
+  <div class="carriage-list">
+    @for (carriage of store.carriages(); track $index) {
+      <app-carriage-manager
+        [code]="carriage.code"
+        [name]="carriage.name"
+        [rows]="carriage.rows"
+        [leftSeats]="carriage.leftSeats"
+        [rightSeats]="carriage.rightSeats"
+        [infoBlock]="true"
+        (selectCarriage)="onEdit($event)"
+      />
+    }
+  </div>
+</div>
