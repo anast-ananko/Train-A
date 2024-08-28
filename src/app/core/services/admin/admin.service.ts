@@ -17,7 +17,7 @@ import { Station } from '../../../shared/models/station';
 @Injectable({
   providedIn: 'root',
 })
-export class CarriagesService {
+export class AdminService {
   readonly store = inject(Store);
 
   constructor(private readonly http: HttpClient) {}

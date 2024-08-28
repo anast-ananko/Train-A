@@ -3,7 +3,24 @@
 }
 
 @if (open()) {
-  <form [formGroup]="trainRouteForm" (ngSubmit)="onSubmit()">
+  <form [formGroup]="trainRouteForm" (ngSubmit)="onSave()">
+    <div formArrayName="stations">
+      <h2>Stations</h2>
+      <div
+        *ngFor="let station of stations.controls; let i = index"
+        [formGroupName]="i"
+        class="form-group"
+      >
+        <tui-select [id]="'station' + i" formControlName="station">
+          <input tuiTextfieldLegacy />
+          <tui-data-list-wrapper
+            *tuiDataList
+            [items]="stationStates[i].availableCities"
+          ></tui-data-list-wrapper>
+        </tui-select>
+      </div>
+    </div>
+
     <div formArrayName="carriages">
       <h2>Carriages</h2>
       <div
@@ -15,7 +32,7 @@
           <input tuiTextfieldLegacy />
           <tui-data-list-wrapper
             *tuiDataList
-            [items]="carriageNames"
+            [items]="carriageNames()"
           ></tui-data-list-wrapper>
         </tui-select>
       </div>
@@ -35,7 +52,7 @@
     class="custom-pagination"
   ></tui-pagination>
 
-  @for (route of paginatedRoutes; track route.id) {
+  @for (route of paginatedRoutes(); track route.id) {
     <app-route-card
       [id]="route.id"
       [path]="route.path"

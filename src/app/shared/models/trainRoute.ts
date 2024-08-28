@@ -1,5 +1,11 @@
 export interface TrainRoute {
   id: number;
+  path: number[];
+  carriages: string[];
+}
+
+export interface UIRoute {
+  id: number;
   path: string[];
   carriages: string[];
 }
