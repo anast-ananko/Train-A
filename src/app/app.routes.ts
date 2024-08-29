@@ -43,16 +43,16 @@ export const routes: Routes = [
           import('./pages/admin/routes/routes.component').then(
             (m) => m.RoutesComponent,
           ),
-        children: [
-          {
-            path: ':id',
-            loadComponent: () =>
-              import('./pages/admin/ride/ride.component').then(
-                (m) => m.RideComponent,
-              ),
-          },
-        ],
       },
+
+      {
+        path: 'routes/:id',
+        loadComponent: () =>
+          import('./pages/admin/ride/ride.component').then(
+            (m) => m.RideComponent,
+          ),
+      },
+
       { path: '', redirectTo: 'stations', pathMatch: 'full' },
     ],
   },

@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
@@ -51,6 +51,13 @@ export class AdminService {
   createRoute(body: CreateTrainRoute): Observable<TrainRouteCode> {
     return this.http.post<TrainRouteCode>('/api/route', body, {
       headers: this.createHeaders(),
+    });
+  }
+
+  deleteRoute(id: number): Observable<HttpResponse<void>> {
+    return this.http.delete<void>(`/api/route/${id}`, {
+      headers: this.createHeaders(),
+      observe: 'response',
     });
   }
 

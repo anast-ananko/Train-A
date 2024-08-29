@@ -5,20 +5,27 @@
       <button
         appearance="destructive"
         size="s"
-        tuiIconButton
+        tuiButton
         class="btn update-btn"
       >
         <tui-icon icon="@tui.material.filled.edit" /> Update
       </button>
+      <a
+        [routerLink]="['/admin/routes', id()]"
+        appearance="icon"
+        size="s"
+        tuiLink
+        class="btn assign-ride-btn"
+      >
+        <tui-icon icon="bus"></tui-icon> Assign ride
+      </a>
       <button
         appearance="icon"
         size="s"
         tuiIconButton
-        class="btn assign-ride-btn"
+        class="btn delete-btn"
+        (click)="onDelete()"
       >
-        <tui-icon icon="bus" /> Assign ride
-      </button>
-      <button appearance="icon" size="s" tuiIconButton class="btn delete-btn">
         <tui-icon icon="@tui.material.filled.delete" />
       </button>
     </div>
@@ -30,7 +37,7 @@
         @for (city of path(); track $index) {
           {{ city }}
           @if ($index !== path().length - 1) {
-            <span> - </span>
+            <span> &nbsp;-&nbsp; </span>
           }
         }
       </span>
@@ -41,7 +48,7 @@
         @for (carriage of carriages(); track $index) {
           {{ carriage }}
           @if ($index !== carriages().length - 1) {
-            <span> - </span>
+            <span> &nbsp;-&nbsp; </span>
           }
         }
       </span>

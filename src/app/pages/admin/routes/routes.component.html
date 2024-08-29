@@ -57,6 +57,7 @@
       [id]="route.id"
       [path]="route.path"
       [carriages]="route.carriages"
+      (deleteRoute)="onDeleteRoute($event)"
     />
   }
 </div>

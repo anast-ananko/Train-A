@@ -18,10 +18,11 @@ import {
   ReactiveFormsModule,
 } from '@angular/forms';
 import { TuiSelectModule } from '@taiga-ui/legacy';
+import { HttpResponse } from '@angular/common/http';
 import { RouteCardComponent } from '../../../shared/components/route-card/route-card.component';
 import { AdminService } from '../../../core/services/admin/admin.service';
 import { Store } from '../../../store/store';
-import { UIRoute } from '../../../shared/models/trainRoute';
+import { TrainRoute, UIRoute } from '../../../shared/models/trainRoute';
 import { minArrayLengthValidator } from '../../../shared/helpers/minArrayLengthValidator';
 
 @Component({
@@ -171,83 +172,6 @@ export class RoutesComponent implements OnInit {
     this.carriages.push(this.createCarriageSelect());
   }
 
-  protected onSave(): void {
-    this.open.set(false);
-
-    const { stations, carriages } = this.trainRouteForm.controls;
-
-    const stationNames = stations.value
-      .map((station) => station.station)
-      .slice(0, -1);
-    const stationIds: number[] = stationNames
-      .map(
-        (stationName) =>
-          this.store.stations().find((s) => s.city === stationName)?.id,
-      )
-      .filter((id): id is number => id !== undefined);
-
-    const carriageNames = carriages.value
-      .map((carriage) => carriage.carriage)
-      .slice(0, -1);
-    const carriageCodes: string[] = carriageNames
-      .map(
-        (carriageName) =>
-          this.store.carriages().find((s) => s.name === carriageName)?.code,
-      )
-      .filter((code): code is string => code !== undefined);
-
-    const body = {
-      path: stationIds,
-      carriages: carriageCodes,
-    };
-
-    if (body) {
-      this.adminService
-        .createRoute(body)
-        .pipe(
-          takeUntilDestroyed(this.destroyRef),
-          tap((newRouteId) => {
-            const newRoute = { id: newRouteId.id, ...body };
-
-            const currentRoutes = this.store.routes();
-            const updatedRoutes = [...currentRoutes, newRoute];
-            this.store.updateRoutes(updatedRoutes);
-
-            this.updatedRoutes.set(
-              updatedRoutes.map((route) => {
-                const updatedPath = route.path.map(
-                  (stationId) =>
-                    this.store
-                      .stations()
-                      .find((station) => station.id === stationId)?.city ||
-                    'Unknown Station',
-                );
-
-                const updatedCarriages = route.carriages.map(
-                  (carriageCode) =>
-                    this.store
-                      .carriages()
-                      .find((carriage) => carriage.code === carriageCode)
-                      ?.name || 'Unknown Carriage',
-                );
-
-                return {
-                  ...route,
-                  path: updatedPath,
-                  carriages: updatedCarriages,
-                };
-              }),
-            );
-
-            this.paginate();
-          }),
-        )
-        .subscribe();
-    }
-
-    this.resetForm();
-  }
-
   private loadRoutes(): void {
     forkJoin({
       routes: this.adminService.getRoutes(),
@@ -310,6 +234,57 @@ export class RoutesComponent implements OnInit {
       });
   }
 
+  protected onSave(): void {
+    this.open.set(false);
+
+    const { stations, carriages } = this.trainRouteForm.controls;
+
+    const stationNames = stations.value
+      .map((station) => station.station)
+      .slice(0, -1);
+    const stationIds: number[] = stationNames
+      .map(
+        (stationName) =>
+          this.store.stations().find((s) => s.city === stationName)?.id,
+      )
+      .filter((id): id is number => id !== undefined);
+
+    const carriageNames = carriages.value
+      .map((carriage) => carriage.carriage)
+      .slice(0, -1);
+    const carriageCodes: string[] = carriageNames
+      .map(
+        (carriageName) =>
+          this.store.carriages().find((s) => s.name === carriageName)?.code,
+      )
+      .filter((code): code is string => code !== undefined);
+
+    const body = {
+      path: stationIds,
+      carriages: carriageCodes,
+    };
+
+    if (body) {
+      this.adminService
+        .createRoute(body)
+        .pipe(
+          takeUntilDestroyed(this.destroyRef),
+          tap((newRouteId) => {
+            const newRoute = { id: newRouteId.id, ...body };
+
+            const currentRoutes = this.store.routes();
+            const updatedRoutes = [...currentRoutes, newRoute];
+
+            this.store.updateRoutes(updatedRoutes);
+            this.refreshUI(updatedRoutes);
+          }),
+        )
+        .subscribe();
+    }
+
+    this.resetForm();
+  }
+
   protected goToPage(index: number): void {
     this.index = index;
     this.paginate();
@@ -329,11 +304,10 @@ export class RoutesComponent implements OnInit {
   private resetForm(): void {
     this.stations.clear();
     this.carriages.clear();
-
-    this.stations.push(this.createStationSelect());
-    this.carriages.push(this.createCarriageSelect());
-
     this.trainRouteForm.reset();
+
+    this.addStationSelect();
+    this.addCarriageSelect();
   }
 
   private getConnectedStations(currentStationCity: string): string[] {
@@ -355,5 +329,54 @@ export class RoutesComponent implements OnInit {
       .map((station) => station.city);
 
     return connectedCities;
+  }
+
+  onDeleteRoute(id: number): void {
+    this.adminService
+      .deleteRoute(id)
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
+        tap((response: HttpResponse<void>) => {
+          if (response.status === 200) {
+            const currentRoutes = this.store.routes();
+
+            const updatedRoutes = currentRoutes.filter(
+              (route) => route.id !== id,
+            );
+
+            this.store.updateRoutes(updatedRoutes);
+            this.refreshUI(updatedRoutes);
+          }
+        }),
+      )
+      .subscribe();
+  }
+
+  private refreshUI(updatedRoutes: TrainRoute[]): void {
+    this.updatedRoutes.set(
+      updatedRoutes.map((route) => {
+        const updatedPath = route.path.map(
+          (stationId) =>
+            this.store.stations().find((station) => station.id === stationId)
+              ?.city || 'Unknown Station',
+        );
+
+        const updatedCarriages = route.carriages.map(
+          (carriageCode) =>
+            this.store
+              .carriages()
+              .find((carriage) => carriage.code === carriageCode)?.name ||
+            'Unknown Carriage',
+        );
+
+        return {
+          ...route,
+          path: updatedPath,
+          carriages: updatedCarriages,
+        };
+      }),
+    );
+
+    this.paginate();
   }
 }
