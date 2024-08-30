@@ -7,10 +7,20 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { TuiButton, TuiDataList, TuiDialog } from '@taiga-ui/core';
+import {
+  TuiButton,
+  TuiDataList,
+  TuiDialog,
+  TuiDialogService,
+} from '@taiga-ui/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { forkJoin, map, tap } from 'rxjs';
-import { TuiDataListWrapper, TuiPagination } from '@taiga-ui/kit';
+import {
+  TUI_CONFIRM,
+  TuiConfirmData,
+  TuiDataListWrapper,
+  TuiPagination,
+} from '@taiga-ui/kit';
 import {
   FormArray,
   FormBuilder,
@@ -45,6 +55,7 @@ import { minArrayLengthValidator } from '../../../shared/helpers/minArrayLengthV
 })
 export class RoutesComponent implements OnInit {
   readonly store = inject(Store);
+  private readonly dialogs = inject(TuiDialogService);
 
   protected length = signal(0);
   protected index = 0;
@@ -332,6 +343,27 @@ export class RoutesComponent implements OnInit {
   }
 
   onDeleteRoute(id: number): void {
+    const data: TuiConfirmData = {
+      appearance: 'warning',
+      content: `Are you sure you want to delete Route ${id}?`,
+      yes: 'Yes, delete the route',
+      no: 'No, keep the route',
+    };
+
+    this.dialogs
+      .open<boolean>(TUI_CONFIRM, {
+        size: 's',
+        data,
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((confirmed) => {
+        if (confirmed) {
+          this.deleteRoute(id);
+        }
+      });
+  }
+
+  private deleteRoute(id: number): void {
     this.adminService
       .deleteRoute(id)
       .pipe(
