@@ -1,1 +1,221 @@
-<p>stations works!</p>
+<div class="page-wrapper">
+  <div class="map-wrapper">
+    <div
+      class="map"
+      leaflet
+      [leafletOptions]="leafleatOptions"
+      (leafletMapReady)="onMapReady($event)"
+      id="map"
+    ></div>
+    <div class="map-settings">
+      <label tuiLabel class="map-settings-labels">
+        <input
+          tuiSwitch
+          type="checkbox"
+          size="s"
+          [showIcons]="false"
+          [formControl]="showConnectedLines"
+          (ngModelChange)="toggleConnectedLines()"
+        />
+        Show Connected Lines
+      </label>
+      <label tuiLabel class="map-settings-labels">
+        <input
+          tuiSwitch
+          type="checkbox"
+          size="s"
+          [showIcons]="false"
+          [formControl]="showExistingStations"
+          (ngModelChange)="toggleExistingStations()"
+        />
+        Show Stations Markers
+      </label>
+      <label tuiLabel class="map-settings-labels">
+        <input
+          tuiSwitch
+          type="checkbox"
+          size="s"
+          [showIcons]="false"
+          [formControl]="showTooltip"
+          (ngModelChange)="toggleTooltips()"
+        />
+        Show Tooltip
+      </label>
+    </div>
+  </div>
+  <!--  -->
+  <div>
+    <form class="map-data" [formGroup]="form" (ngSubmit)="createNewStantion()">
+      <fieldset [disabled]="false">
+        <h3>Station</h3>
+        <div class="controls-wrapper names-controls-wrapper">
+          <label tuiLabel>
+            <tui-input
+              formControlName="city"
+              (ngModelChange)="onDataControlChange('city', $event)"
+              [tuiTextfieldCleaner]="true"
+              (keydown.enter)="onDataControlEnterBlur('city', $event)"
+            >
+              Name
+              <input
+                inputmode="text"
+                tuiTextfieldLegacy
+                appFocusNext
+                (blur)="onDataControlEnterBlur('city', $event)"
+              />
+            </tui-input>
+            <tui-error
+              formArrayName="city"
+              class="form-array-error"
+              [error]="[] | tuiFieldError | async"
+            />
+          </label>
+          <label tuiLabel>
+            <tui-input-number
+              formControlName="latitude"
+              (ngModelChange)="onDataControlChange('latitude', $event)"
+              [tuiTextfieldCleaner]="true"
+              (keydown.enter)="onDataControlEnterBlur('latitude', $event)"
+              [tuiNumberFormat]="tuiNumberFormat"
+            >
+              Latitude
+              <input
+                inputmode="numeric"
+                tuiTextfieldLegacy
+                (blur)="onDataControlEnterBlur('latitude', $event)"
+              />
+            </tui-input-number>
+            <tui-error
+              formArrayName="latitude"
+              class="form-array-error"
+              [error]="[] | tuiFieldError | async"
+            />
+          </label>
+          <label tuiLabel>
+            <tui-input-number
+              formControlName="longitude"
+              (ngModelChange)="onDataControlChange('longitude', $event)"
+              [tuiTextfieldCleaner]="true"
+              (keydown.enter)="onDataControlEnterBlur('longitude', $event)"
+              [tuiNumberFormat]="tuiNumberFormat"
+            >
+              Longitude
+              <input
+                inputmode="numeric"
+                tuiTextfieldLegacy
+                (blur)="onDataControlEnterBlur('longitude', $event)"
+              />
+            </tui-input-number>
+            <tui-error
+              formArrayName="longitude"
+              class="form-array-error"
+              [error]="[] | tuiFieldError | async"
+            />
+          </label>
+        </div>
+        <h3>
+          Connected Stations
+          @if (stations.controls.length > 1) {
+            <span>({{ stations.controls.length - 1 }})</span>
+          }
+        </h3>
+        <tui-scrollbar class="connected-controls-scrollbar">
+          <div class="controls-wrapper">
+            <!-- @if (items$ | async; as items) { -->
+            @for (station of stations.controls; track $index) {
+              @if (validItems.length > 0) {
+                <label tuiLabel>
+                  <!-- next line for fix eslint error: A label component must be associated with a form element -->
+                  <input style="display: none" />
+                  <div class="connected-control-wrapper">
+                    <span>{{ $count - 1 !== $index ? $index + 1 : "" }}</span>
+                    <tui-combo-box
+                      class="combo-box"
+                      [stringify]="stringifyStations"
+                      [formControl]="station.controls.station"
+                      [tuiTextfieldLabelOutside]="true"
+                      [tuiTextfieldCleaner]="true"
+                      (ngModelChange)="onConectedStationChange($index, $event)"
+                      (searchChange)="
+                        onInputConectedStationChange($event, $index)
+                      "
+                      [tuiValidator]="stationConnectedValidator1"
+                      (click)="filterItems()"
+                      (keydown.enter)="
+                        onDataControlEnterBlur('connected', $event, $index)
+                      "
+                    >
+                      Name
+                      <tui-data-list-wrapper
+                        *tuiDataList
+                        [itemContent]="stringifyStations | tuiStringifyContent"
+                        [items]="
+                          items$ | stationFilterByInput: inputTempValue | async
+                        "
+                      />
+                    </tui-combo-box>
+                  </div>
+                  <tui-error
+                    [formControl]="station.controls.station"
+                    class="form-array-error"
+                    [error]="[] | tuiFieldError | async"
+                  />
+                </label>
+              } @else {
+                <label tuiLabel>
+                  <div class="connected-control-wrapper">
+                    <span>{{ $count - 1 !== $index ? $index + 1 : "" }}</span>
+                    <tui-input
+                      [formControl]="station.controls.stringControl"
+                      [tuiTextfieldLabelOutside]="true"
+                      [tuiTextfieldCleaner]="true"
+                      (ngModelChange)="
+                        onConectedStationChange($index, $event, true)
+                      "
+                    >
+                      Name
+                      <input
+                        inputmode="text"
+                        tuiTextfieldLegacy
+                        (keydown.enter)="
+                          onDataControlEnterBlur('connected', $event, $index)
+                        "
+                      />
+                    </tui-input>
+                  </div>
+                  <tui-error
+                    [formControl]="station.controls.stringControl"
+                    class="form-array-error"
+                    [error]="[] | tuiFieldError | async"
+                  />
+                </label>
+              }
+            }
+            <!-- } -->
+          </div>
+        </tui-scrollbar>
+        <div class="buttons-wrapper">
+          <button
+            class="button-submit"
+            size="m"
+            tuiButton
+            type="submit"
+            [disabled]="!selectedMakerDataChanged"
+          >
+            {{ submitName() }}
+          </button>
+          <button
+            class="button-delete"
+            size="m"
+            tuiButton
+            type="button"
+            [disabled]="buttonDeleteDisabled()"
+            (click)="deleteStation()"
+          >
+            Delete
+          </button>
+        </div>
+      </fieldset>
+    </form>
+  </div>
+</div>

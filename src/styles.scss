@@ -64,11 +64,11 @@ $text-color: $medium-black;
 
 // Fonts
 $font-family-base: "Gill Sans", "Roboto", "Arial", sans-serif;
-$font-size-base: $font-size-medium;
+$font-size-base: $font-size-large;
 $line-height-base: 1.5;
 
 * {
-  font-size: $font-size-base;
+  // font-size: $font-size-base;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -124,4 +124,58 @@ a {
   cursor: pointer;
   text-decoration: none;
   transition: all 0.3s ease-in-out;
+}
+
+// Map clases:
+.t-bar_vertical {
+  right: 3px !important;
+}
+
+.leaflet-control-zoom-out, .leaflet-control-zoom-in {
+  border: none !important;
+}
+
+.leaflet-touch .leaflet-bar {
+  border: 1px solid rgb(182, 197, 221);;
+}
+
+.leaflet-touch .leaflet-bar a:last-child {
+  border-bottom-left-radius: 4px;
+  border-bottom-right-radius: 4px;
+}
+.leaflet-touch .leaflet-bar a:first-child {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+.leaflet-control-zoom-out span, .leaflet-control-zoom-in span {
+  font-size: 20px;
+  color: $medium-black;
+}
+
+.leaflet-grab {cursor: crosshair;}
+.leaflet-dragging .leaflet-grab {cursor: move !important;}
+
+.map-new-station {
+  background: radial-gradient(rgb(247, 90, 90) 2px, rgb(255, 25, 25) 80%, #ff4242 10%);
+  outline: 1px solid rgb(235, 43, 43);
+  border-radius: 50%;
+  box-shadow: 0 0 18px rgba(0, 0, 0, 0.5);
+}
+
+.map-exist-station {
+  background-color: rgb(0, 102, 255);
+  border: 1px solid rgb(182, 197, 221);;
+  border-radius: 50%;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
+.map-active-marker {
+  border: none !important;
+  outline: 2px solid rgb(255, 255, 255) !important;
+  box-shadow: 0 0 14px rgba(0, 0, 0, 0.8) !important;
+  z-index: 2000 !important;
+}
+
+.map-line-exist, .map-line-new {
+  cursor: crosshair;
 }
