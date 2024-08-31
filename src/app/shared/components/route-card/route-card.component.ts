@@ -23,9 +23,15 @@ export class RouteCardComponent {
   id = input.required<number>();
   path = input.required<string[]>();
   carriages = input.required<string[]>();
+
   deleteRoute = output<number>();
+  selectRoute = output<number>();
 
   onDelete(): void {
     this.deleteRoute.emit(this.id());
+  }
+
+  setId(): void {
+    this.selectRoute.emit(this.id());
   }
 }

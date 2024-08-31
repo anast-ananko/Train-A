@@ -39,7 +39,7 @@
     </div>
 
     <button tuiButton type="submit" [disabled]="trainRouteForm.invalid">
-      Save
+      {{ editing ? "Update" : "Save" }}
     </button>
   </form>
 }
@@ -58,6 +58,7 @@
       [path]="route.path"
       [carriages]="route.carriages"
       (deleteRoute)="onDeleteRoute($event)"
+      (selectRoute)="onEdit($event)"
     />
   }
 </div>

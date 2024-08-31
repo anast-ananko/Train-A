@@ -54,6 +54,12 @@ export class AdminService {
     });
   }
 
+  updateRoute(body: CreateTrainRoute, id: number): Observable<TrainRouteCode> {
+    return this.http.put<TrainRouteCode>(`/api/route/${id}`, body, {
+      headers: this.createHeaders(),
+    });
+  }
+
   deleteRoute(id: number): Observable<HttpResponse<void>> {
     return this.http.delete<void>(`/api/route/${id}`, {
       headers: this.createHeaders(),

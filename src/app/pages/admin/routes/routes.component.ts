@@ -65,7 +65,7 @@ export class RoutesComponent implements OnInit {
 
   protected open = signal(false);
   editing = false;
-  selectedRouteId: string | null = null;
+  selectedRouteId: number | null = null;
 
   carriageNames = signal<string[]>([]);
   stationsCities = signal<string[]>([]);
@@ -276,21 +276,41 @@ export class RoutesComponent implements OnInit {
     };
 
     if (body) {
-      this.adminService
-        .createRoute(body)
-        .pipe(
-          takeUntilDestroyed(this.destroyRef),
-          tap((newRouteId) => {
-            const newRoute = { id: newRouteId.id, ...body };
+      if (this.editing && this.selectedRouteId) {
+        this.adminService
+          .updateRoute(body, this.selectedRouteId)
+          .pipe(
+            takeUntilDestroyed(this.destroyRef),
+            tap(() => {
+              const currentRoutes = this.store.routes();
+              const updatedRoutes = currentRoutes.map((route) =>
+                route.id === this.selectedRouteId
+                  ? { ...route, ...body }
+                  : route,
+              );
 
-            const currentRoutes = this.store.routes();
-            const updatedRoutes = [...currentRoutes, newRoute];
+              this.store.updateRoutes(updatedRoutes);
+              this.refreshUI(updatedRoutes);
+            }),
+          )
+          .subscribe();
+      } else {
+        this.adminService
+          .createRoute(body)
+          .pipe(
+            takeUntilDestroyed(this.destroyRef),
+            tap((newRouteId) => {
+              const newRoute = { id: newRouteId.id, ...body };
 
-            this.store.updateRoutes(updatedRoutes);
-            this.refreshUI(updatedRoutes);
-          }),
-        )
-        .subscribe();
+              const currentRoutes = this.store.routes();
+              const updatedRoutes = [...currentRoutes, newRoute];
+
+              this.store.updateRoutes(updatedRoutes);
+              this.refreshUI(updatedRoutes);
+            }),
+          )
+          .subscribe();
+      }
     }
 
     this.resetForm();
@@ -382,6 +402,31 @@ export class RoutesComponent implements OnInit {
         }),
       )
       .subscribe();
+  }
+
+  onEdit(id: number): void {
+    this.editing = true;
+    this.selectedRouteId = id;
+
+    const selectedRoute = this.updatedRoutes().find((route) => route.id === id);
+
+    if (selectedRoute) {
+      selectedRoute.path.forEach((station, index) => {
+        if (index < this.trainRouteForm.controls.stations.length) {
+          this.trainRouteForm.controls.stations.at(index).setValue({ station });
+        }
+      });
+
+      selectedRoute.carriages.forEach((carriage, index) => {
+        if (index < this.trainRouteForm.controls.carriages.length) {
+          this.trainRouteForm.controls.carriages
+            .at(index)
+            .setValue({ carriage });
+        }
+      });
+
+      this.open.set(true);
+    }
   }
 
   private refreshUI(updatedRoutes: TrainRoute[]): void {
