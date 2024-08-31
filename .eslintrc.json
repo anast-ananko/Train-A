@@ -1,12 +1,7 @@
 {
   "root": true,
-  "ignorePatterns": [
-    "projects/**/*"
-  ],
-  "plugins": [
-    "unused-imports",
-    "simple-import-sort"
-  ],
+  "ignorePatterns": ["projects/**/*"],
+  "plugins": ["unused-imports", "simple-import-sort"],
   "parser": "@typescript-eslint/parser",
   "parserOptions": {
     "project": "./tsconfig.json"
@@ -14,9 +9,7 @@
   "noInlineConfig": true,
   "overrides": [
     {
-      "files": [
-        "*.ts"
-      ],
+      "files": ["*.ts"],
       "extends": [
         "airbnb-base",
         "airbnb-typescript/base",
@@ -28,6 +21,7 @@
       ],
       "rules": {
         "@typescript-eslint/no-explicit-any": "error",
+        "no-constant-condition": 0,
         "linebreak-style": 0,
         "no-console": "off",
         "max-len": [
@@ -51,7 +45,8 @@
           {
             "exceptMethods": [
               "transform",
-              "intercept"
+              "intercept",
+              "calculateTripDuration"
             ],
             "enforceForClassFields": false
           }
@@ -64,10 +59,7 @@
           {
             "allowTypedFunctionExpressions": false,
             "allowIIFEs": true,
-            "allowedNames": [
-              "loadComponent",
-              "loadChildren"
-            ]
+            "allowedNames": ["loadComponent", "loadChildren"]
           }
         ],
         "lines-between-class-members": [
@@ -128,15 +120,13 @@
         "prettier/prettier": [
           "error",
           {
-            "endOfLine": "auto" 
+            "endOfLine": "auto"
           }
         ]
       }
     },
     {
-      "files": [
-        "*.html"
-      ],
+      "files": ["*.html"],
       "extends": [
         "plugin:@angular-eslint/template/recommended",
         "plugin:@angular-eslint/template/accessibility"
@@ -151,12 +141,8 @@
       }
     },
     {
-      "files": [
-        "*.ts"
-      ],
-      "extends": [
-        "plugin:@ngrx/all"
-      ]
+      "files": ["*.ts"],
+      "extends": ["plugin:@ngrx/all"]
     }
   ]
 }

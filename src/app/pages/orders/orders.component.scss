@@ -1,0 +1,238 @@
+@import "./../../../styles.scss";
+
+@mixin title-common {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-sizing: border-box;
+  padding: 0 1rem 0 0;
+  tui-icon {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  & .title-line {
+    width: 1rem;
+    height: 1px;
+    background-color: $medium-grey;
+  }
+}
+
+.wrapper {
+  display: flex;
+  padding: 1.4rem;
+  border: 1px solid $light-grey;
+}
+
+.content {
+  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: center;
+}
+
+.no-orders-title {
+  color: $medium-grey;
+}
+
+button {
+  width: 8rem;
+}
+
+.route-title {
+  width: 100%;
+  border-bottom: 1px solid $light-grey;
+  @include title-common();
+}
+
+.expanded-title {
+  align-self: flex-start;
+  margin-bottom: 1rem;
+  border: 1px solid $light-grey;
+  @include title-common();
+  & tui-icon {
+    color: $medium-grey;
+  }
+}
+
+.departure {
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.ends-connection {
+  display: flex;
+  align-items: center;
+}
+
+.seat-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: $medium-grey;
+}
+
+.line {
+  width: 2rem;
+  height: 2px;
+  background-color: $color-primary-3;
+}
+
+.order {
+  width: clamp(200px, 100%, 1400px);
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.4rem;
+  border: 1px solid $color-primary-3;
+  border-radius: 0.4rem;
+  flex-wrap: wrap;
+
+  &__action-block,
+  &__price-info {
+    display: flex;
+    gap: 1rem;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+}
+
+.order-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.time-detail-block {
+  display: flex;
+  gap: 1rem;
+}
+
+.duration {
+  display: flex;
+  align-items: center;
+}
+
+.ride-details {
+  justify-content: flex-start;
+  flex: 1 0 100%;
+  width: inherit;
+}
+
+.route-btn {
+  color: $color-primary-3;
+}
+
+//ROUTE DETAILS:
+.route-line {
+  margin: 0 1rem 0 1rem;
+  width: 2px;
+  height: 20px;
+  background-color: $light-grey;
+}
+
+.finer-text {
+  font-size: $font-size-medium;
+}
+
+.route-stations {
+  border: 1px solid $light-grey;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.station-block {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+
+  &:hover {
+    background-color: $medium-white;
+  }
+}
+
+.station-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  gap: 4%;
+}
+
+.first-station {
+  align-items: baseline;
+}
+
+.time-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.last-station {
+  align-items: flex-end;
+}
+
+.station-connection {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.circle {
+  color: $light-grey;
+}
+
+.circle-filled {
+  color: $color-primary-4;
+}
+
+.station-name {
+  width: clamp(40px, 15%, 15%);
+  text-align: left;
+}
+
+.stop-info {
+  width: clamp(40px, 50%, 50%);
+  display: flex;
+  justify-content: flex-start;
+  gap: 5%;
+  flex-wrap: wrap;
+
+  & span {
+    display: block;
+    width: max-content;
+    font-size: small;
+  }
+
+  & .stop-time {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: $breakpoint-medium) {
+  .order {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 427px) {
+  .time-block {
+    width: min-content;
+  }
+
+  // .route-line {
+  //   height: 30px;
+  // }
+}

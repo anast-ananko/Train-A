@@ -1,6 +1,7 @@
 import { Routes } from '@angular/router';
 import { ManagerRoleResolver } from './core/guards/manager-role.resolver';
 import { AuthGuard } from './core/guards/auth/auth.guard';
+import { PreventUnauthorizedResolver } from './core/guards/prevent-unauthorized.resolver';
 
 export const routes: Routes = [
   {
@@ -19,7 +20,7 @@ export const routes: Routes = [
     path: 'admin',
     loadComponent: () =>
       import('./pages/admin/admin.component').then((m) => m.AdminComponent),
-    resolve: { managerRoselved: ManagerRoleResolver },
+    resolve: { managerResolved: ManagerRoleResolver },
     children: [
       {
         path: 'stations',
@@ -87,6 +88,7 @@ export const routes: Routes = [
     path: 'orders',
     loadComponent: () =>
       import('./pages/orders/orders.component').then((m) => m.OrdersComponent),
+    resolve: { resolvedData: PreventUnauthorizedResolver },
   },
 
   {
