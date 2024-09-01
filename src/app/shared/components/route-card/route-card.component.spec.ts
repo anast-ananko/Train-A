@@ -8,9 +8,8 @@ describe('RouteCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouteCardComponent]
-    })
-    .compileComponents();
+      imports: [RouteCardComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(RouteCardComponent);
     component = fixture.componentInstance;

@@ -48,6 +48,7 @@
               "node_modules/@taiga-ui/core/styles/taiga-ui-theme.less",
               "node_modules/@taiga-ui/core/styles/taiga-ui-fonts.less",
               "node_modules/leaflet/dist/leaflet.css",
+              "node_modules/leaflet-contextmenu/dist/leaflet.contextmenu.css",
               "src/styles.scss"
             ],
             "scripts": []

@@ -6,11 +6,11 @@ import {
   withHooks,
 } from '@ngrx/signals';
 import { inject } from '@angular/core';
-import { StoreState, UserData } from './store-types';
+import { Station, UserWithOrders } from '../shared/models/order.model';
+import { Status, StoreState, UserData } from './store-types';
 import { StorageService } from '../core/services/storage.service';
 import { Carriage } from '../shared/models/carriage';
 import { TrainRoute } from '../shared/models/trainRoute';
-import { Station } from '../shared/models/station';
 
 const storageKeys = {
   token: 'token-7a52ea2e',
@@ -22,6 +22,7 @@ const initialState: StoreState = {
   stations: [],
   carriages: [],
   routes: [],
+  usersWithOrders: [],
 };
 
 export const Store = signalStore(
@@ -60,6 +61,23 @@ export const Store = signalStore(
       patchState(store, (state) => ({
         ...state,
         routes,
+      }));
+    },
+    updateUsersWithOrders(transformedOrders: UserWithOrders[]): void {
+      patchState(store, (state) => ({
+        ...state,
+        usersWithOrders: transformedOrders,
+      }));
+    },
+    updateOrderStatus(newStatus: Status, orderId: number): void {
+      patchState(store, (state) => ({
+        ...state,
+        usersWithOrders: state.usersWithOrders.map((userWithOrders) => ({
+          ...userWithOrders,
+          orders: userWithOrders.orders.map((order) =>
+            order.id === orderId ? { ...order, status: newStatus } : order,
+          ),
+        })),
       }));
     },
   })),

@@ -1,0 +1,12 @@
+<div class="hint-header" [ngClass]="{ 'hint-empty': !hintContent }">
+  {{ hintFirstSentence }}
+  {{ hintContent ? ":" : "!" }}
+</div>
+@if (hintContent) {
+  <tui-elastic-container class="city-map">
+    {{ getHintText() }}
+    <button tuiLink (click)="toggle()" class="elastic-button">
+      Show {{ showMore ? "less" : "more" }}
+    </button>
+  </tui-elastic-container>
+}

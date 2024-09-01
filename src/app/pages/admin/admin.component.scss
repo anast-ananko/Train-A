@@ -4,7 +4,7 @@
   display: flex;
 
   flex-direction: row;
-  height: 100vh;
+  height: calc(100% - 80px);
 }
 
 .side-bar {
@@ -18,7 +18,8 @@
   & a {
     color: $color-primary-4;
     font-weight: 600;
-    font-size: $font-size-large;
+    font-size: $font-size-xlarge;
+    padding-bottom: 0.34rem;
     border-bottom: 1px solid $light-grey;
 
     &:hover {
@@ -32,9 +33,11 @@
 }
 
 .content {
-  display: flex;
-  justify-content: center;
-  width: clamp(200px, 80%, 1200px);
+  width: calc(100% - clamp(120px, 20%, 200px));
+  height: 100%;
+  // display: flex;
+  // justify-content: center;
+  // width: clamp(200px, 80%, 1200px);
 }
 
 @media (min-width: 320px) and (max-width: $breakpoint-medium) {

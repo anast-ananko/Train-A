@@ -35,6 +35,8 @@
     "@taiga-ui/legacy": "^4.2.0",
     "@types/leaflet": "^1.9.12",
     "leaflet": "^1.9.4",
+    "leaflet-contextmenu": "^1.4.0",
+    "passive-events-support": "^1.1.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.14.3"

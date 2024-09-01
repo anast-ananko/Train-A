@@ -11,7 +11,7 @@ export interface InterceptOptions {
 
 export interface FetchOptions<BodyType = unknown> {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
-  params?: { [key: string]: string | number };
+  params?: { [key: string]: string | number | boolean };
   body?: BodyType;
   headers?: HeadersInit; // { [key: string]: string };
   responseType?: 'json' | 'text' | 'blob' | 'none';
@@ -22,7 +22,7 @@ export interface FetchOptions<BodyType = unknown> {
 }
 
 export interface FetchParams {
-  [key: string]: string | number;
+  [key: string]: string | number | boolean;
 }
 
 export interface FetchResult<T> {

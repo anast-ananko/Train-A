@@ -3,5 +3,5 @@ export interface Station {
   city: string;
   latitude: number;
   longitude: number;
-  connectedTo: { id: number; distance: number }[];
+  connectedTo: [{ id: number; distance: number }];
 }

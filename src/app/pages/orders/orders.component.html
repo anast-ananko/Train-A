@@ -1,1 +1,351 @@
-<p>orders works!</p>
+<div class="wrapper">
+  <!-- <button (click)="onClick()">Test Test</button> -->
+  <div class="content">
+    @if (!usersWithOrders().length || usersWithOrdersAreEmpty) {
+      <h3 class="no-orders-title">There is no orders yet.</h3>
+    }
+    @for (user of usersWithOrders(); track user.id) {
+      @if (store.userData().role === "manager") {
+        @if (user.orders.length) {
+          <div class="user-name-block">
+            <h3>{{ user.name || "User has no  name" }}</h3>
+            <p class="user-data">{{ "(" + user.role + ")" }}</p>
+          </div>
+        }
+      }
+      @if (user.orders.length) {
+        @for (order of user.orders; track order.id) {
+          <div class="order">
+            <div class="route-title">
+              <tui-icon class="route-icon" icon="@tui.material.filled.train" />
+              <div class="expanded-title_start-name">
+                {{ order.pathNames[0] }}
+              </div>
+              <div class="title-line"></div>
+              <div class="expanded-title_end-name">
+                {{ order.pathNames[order.pathNames.length - 1] }}
+              </div>
+            </div>
+            <div class="time-detail-block">
+              <div class="departure">
+                <div class="time">
+                  <b>{{
+                    order.userSegments[0].time[0] | date: "HH:mm" : "UTC"
+                  }}</b>
+                </div>
+                <div class="date">
+                  {{ order.userSegments[0].time[0] | date: "dd,MMMM" }}
+                </div>
+
+                <div class="city">
+                  <b>{{ order.stationStartName }}</b>
+                </div>
+              </div>
+              <div class="duration">
+                <div class="ends-connection">
+                  <tui-icon
+                    class="circle-filled"
+                    icon="@tui.material.filled.location_on"
+                  />
+                  <div class="line"></div>
+                </div>
+                <div class="duration-time">
+                  {{ calculateTripDuration(order.userSegments) }}
+                </div>
+                <div class="ends-connection">
+                  <div class="line"></div>
+                  <tui-icon
+                    class="circle-filled"
+                    icon="@tui.material.filled.location_on"
+                  />
+                </div>
+              </div>
+              <div class="arrival">
+                <div class="time">
+                  <b>{{
+                    order.userSegments[order.userSegments.length - 1].time[1]
+                      | date: "HH:mm" : "UTC"
+                  }}</b>
+                </div>
+                <div class="date">
+                  {{
+                    order.userSegments[order.userSegments.length - 1].time[1]
+                      | date: "d,MMM"
+                  }}
+                </div>
+                <div class="city">
+                  <b>{{ order.stationEndName }}</b>
+                </div>
+              </div>
+            </div>
+
+            <div class="order__price-info">
+              <div class="carriage-type">
+                Carriage type: {{ order.carriageType }}<br />
+              </div>
+              <div class="seat-number">
+                <tui-icon class="seat-icon" icon="@tui.material.filled.chair" />
+                Seat: <b>{{ +order.seatId }}</b>
+              </div>
+              <div class="price">Price: {{ order.price | currency }}</div>
+            </div>
+
+            <div class="order__action-block">
+              <div class="order-status">
+                Order status
+                <div class="order-status_status">
+                  <b>{{ order.status.toUpperCase() }}</b>
+                </div>
+              </div>
+              @if (order.status === "active") {
+                <button
+                  (click)="onCancelClick(order.id, user.name)"
+                  appearance="accent"
+                  tuiButton
+                  size="m"
+                >
+                  Cancel order
+                </button>
+              }
+            </div>
+            <div class="ride-details">
+              <div class="route-endpoints"></div>
+              <button
+                class="route-btn"
+                appearance="outline"
+                iconEnd="@tui.chevron-down"
+                size="s"
+                tuiButton
+                (click)="toggle(order.id)"
+              >
+                Route
+              </button>
+              <tui-expand [expanded]="isExpanded(order.id)">
+                <ng-template tuiExpandContent>
+                  @if (order.schedule.segments.length === 1) {
+                    <div class="expanded-title">
+                      <tui-icon
+                        class="circle-filled"
+                        icon="@tui.material.outlined.train"
+                      />
+                    </div>
+                    <div class="route-legend">
+                      <div>Departure | Arrival</div>
+                      <div>Path</div>
+                      <div>Station</div>
+                      <div>Stop duration</div>
+                    </div>
+                    <div class="station-wrapper first-station">
+                      <div class="finer-text time-block">
+                        {{
+                          order.schedule.segments[0].time[0]
+                            | date: "HH:mm  MM.dd" : "UTC"
+                        }}
+                      </div>
+                      <div class="station-connection">
+                        <tui-icon
+                          class="circle-filled"
+                          icon="@tui.material.filled.my_location"
+                        />
+                        <div class="route-line"></div>
+                      </div>
+                      <div class="station-name">
+                        {{ order.stationStartName }}
+                      </div>
+                      <div class="stop-info">
+                        <div class="stop-time">
+                          <span class="finer-text">Boarding</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="station-wrapper last-station">
+                      <div class="time-block finer-text">
+                        {{
+                          order.schedule.segments[0].time[1]
+                            | date: "HH:mm  MM.dd" : "UTC"
+                        }}
+                      </div>
+                      <div class="station-connection">
+                        <div class="route-line"></div>
+                        <tui-icon
+                          class="circle-filled"
+                          icon="@tui.material.filled.my_location"
+                        />
+                      </div>
+                      <div class="station-name">{{ order.stationEndName }}</div>
+                      <div class="stop-info">
+                        <div class="stop-time">
+                          <div class="finer-text">Destination</div>
+                        </div>
+                      </div>
+                    </div>
+                  } @else {
+                    <div class="route-stations">
+                      <div class="expanded-title">
+                        <tui-icon
+                          class="route-icon"
+                          icon="@tui.material.outlined.train"
+                        />
+                        <div class="expanded-title_start-name">
+                          {{ order.pathNames[0] }}
+                        </div>
+                        <div class="title-line"></div>
+                        <div class="expanded-title_end-name">
+                          {{ order.pathNames[order.pathNames.length - 1] }}
+                        </div>
+                      </div>
+                      @for (
+                        station of order.pathNames;
+                        track station;
+                        let index = $index
+                      ) {
+                        <div class="station-block">
+                          @if (index === 0) {
+                            <div class="station-wrapper first-station">
+                              <div class="finer-text time-block">
+                                {{
+                                  order.schedule.segments[0].time[0]
+                                    | date: "HH:mm  MM.dd" : "UTC"
+                                }}
+                              </div>
+                              <div class="station-connection">
+                                @if (station === order.stationStartName) {
+                                  <tui-icon
+                                    class="circle-filled"
+                                    icon="@tui.material.filled.my_location"
+                                  />
+                                } @else {
+                                  <tui-icon
+                                    class="circle"
+                                    icon="@tui.material.filled.location_searching"
+                                  />
+                                }
+                                <div class="route-line"></div>
+                              </div>
+                              <div class="station-name">
+                                {{ station }}
+                              </div>
+                              <div class="stop-info">
+                                <div class="stop-time">
+                                  @if (station === order.stationStartName) {
+                                    <span class="finer-text">Boarding</span>
+                                  } @else if (
+                                    station === order.stationEndName
+                                  ) {
+                                    <span class="finer-text">Destination</span>
+                                  } @else {
+                                    <span class="finer-text"
+                                      >First station</span
+                                    >
+                                  }
+                                </div>
+                              </div>
+                            </div>
+                          } @else if (
+                            index > 0 && index < order.pathNames.length - 1
+                          ) {
+                            <div class="station-wrapper inter-station">
+                              <div class="time-block">
+                                <div
+                                  class="inter-station___arrival-time finer-text"
+                                >
+                                  {{
+                                    order.schedule.segments[index - 1].time[1]
+                                      | date: "HH:mm  MM.dd" : "UTC"
+                                  }}
+                                </div>
+                                <div
+                                  class="inter-station___departure-time finer-text"
+                                >
+                                  {{
+                                    order.schedule.segments[index].time[0]
+                                      | date: "HH:mm  MM.dd" : "UTC"
+                                  }}
+                                </div>
+                              </div>
+                              <div class="station-connection">
+                                <div class="route-line"></div>
+                                @if (
+                                  order.pathNames.indexOf(station) >=
+                                    order.pathNames.indexOf(
+                                      order.stationStartName
+                                    ) &&
+                                  order.pathNames.indexOf(station) <=
+                                    order.pathNames.indexOf(
+                                      order.stationEndName
+                                    )
+                                ) {
+                                  <tui-icon
+                                    class="circle-filled"
+                                    icon="@tui.material.filled.my_location"
+                                  />
+                                } @else {
+                                  <tui-icon
+                                    class="circle"
+                                    icon="@tui.material.filled.location_searching"
+                                  />
+                                }
+
+                                <div class="route-line"></div>
+                              </div>
+                              <div class="station-name">{{ station }}</div>
+                              <div class="stop-info">
+                                <div class="stop-time finer-text">
+                                  {{ order.stopsTime[index - 1] || "N/A" }}
+                                </div>
+                                @if (station === order.stationStartName) {
+                                  <div class="finer-text">Boarding</div>
+                                } @else if (station === order.stationEndName) {
+                                  <div class="finer-text">Destination</div>
+                                }
+                              </div>
+                            </div>
+                          }
+                          @if (index === order.pathNames.length - 1) {
+                            <div class="station-wrapper last-station">
+                              <div class="time-block finer-text">
+                                {{
+                                  order.schedule.segments[index - 1].time[1]
+                                    | date: "HH:mm  MM.dd" : "UTC"
+                                }}
+                              </div>
+                              <div class="station-connection">
+                                <div class="route-line"></div>
+                                @if (station === order.stationEndName) {
+                                  <tui-icon
+                                    class="circle-filled"
+                                    icon="@tui.material.filled.my_location"
+                                  />
+                                } @else {
+                                  <tui-icon
+                                    icon="@tui.material.filled.location_searching"
+                                    class="circle"
+                                  />
+                                }
+                              </div>
+                              <div class="station-name">{{ station }}</div>
+                              <div class="stop-info">
+                                <div class="stop-time">
+                                  @if (station === order.stationEndName) {
+                                    <div class="finer-text">Destination</div>
+                                  } @else {
+                                    <div class="finer-text">Final station</div>
+                                  }
+                                </div>
+                              </div>
+                            </div>
+                          }
+                        </div>
+                      }
+                    </div>
+                  }
+                </ng-template>
+              </tui-expand>
+            </div>
+          </div>
+        }
+      }
+    }
+  </div>
+</div>

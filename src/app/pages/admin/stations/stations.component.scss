@@ -1,0 +1,172 @@
+@import '../../../../styles.scss';
+
+$data-control-width: 18rem;
+$data-control-scroll-height: 400px;
+$map-width: 42rem;
+$border-radius: 0.54rem;
+
+:host{
+  display: flex;
+  justify-content: center;
+  height: calc(100vh - 80px);
+  padding: 20px;
+  width: 100%;
+  font-size: 20px;
+}
+
+.page-wrapper {
+  display: grid;
+  grid-template-columns: minmax(0, $map-width) $data-control-width;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.page-wrapper .map-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-self: baseline;
+  flex-direction: column;
+  width: 100%;
+}
+.page-wrapper .map-data {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.map {
+  aspect-ratio: 1 / 1;
+  max-width: $map-width;
+  border-radius: $border-radius;
+  box-shadow: $box-shadow;
+}
+
+.map-settings {
+  display: grid;
+  padding-top: 0.4rem;
+  padding-bottom: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(12.8rem, 1fr));
+}
+
+@media (min-width: 920px) {
+  .map-settings {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.4rem;
+  }
+}
+
+.map-settings-labels{
+  font-size: $font-size-medium !important;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.map-data fieldset {
+  width: $data-control-width;
+  padding: 0.5rem 1rem 1.5rem 1rem;
+  border-radius: $border-radius;
+  border: 1px solid $light-grey;
+  box-shadow: $box-shadow;
+}
+
+.controls-wrapper {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.6rem;
+}
+
+.names-controls-wrapper {
+  gap: 0.82rem;
+}
+
+.connected-control-wrapper {
+  width: 100%;
+}
+
+.connected-control-wrapper span {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 1.24rem;
+  height: 1.24rem;
+  border: 1px solid $medium-grey;
+  margin-bottom: 0.3rem;
+  margin-left: 0.3rem;
+  color: $medium-grey;
+  border-radius: 50%;
+}
+
+.connected-control-wrapper span:empty {
+  border-color: $medium-light-grey;
+}
+
+.combo-box {
+  width: 100%;
+}
+
+.connected-controls-scrollbar {
+  max-height: $data-control-scroll-height;
+}
+
+.map-data h3 {
+  padding-left: 0.5rem;
+  padding-bottom: 0.24rem;
+} 
+
+.buttons-wrapper {
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  gap: 0.8rem;
+  padding-top: 1rem;
+}
+
+.form-array-error {
+  font-size: 0.875rem;
+  padding-left: 0.5rem;
+}
+
+.button-submit {
+  background-color: $color-primary-2;
+}
+
+.button-delete {
+  background-color: $color-secondary-b-2;
+}
+
+.button-submit, .button-delete {
+  width: 6.4rem;
+}
+
+@media (max-width: 920px) {
+  :host {
+    height: unset;
+    justify-content: center;
+  }
+  .connected-controls-scrollbar {
+    max-height: none;
+  }
+
+  .controls-wrapper {
+    min-width: 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+  .map-data fieldset {
+    width: 100%;
+  }
+  
+  .page-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0;
+  }
+  
+  .page-wrapper .map-wrapper, .page-wrapper .map-data {
+    justify-content: center;
+  }
+}
