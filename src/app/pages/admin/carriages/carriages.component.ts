@@ -11,7 +11,7 @@ import { TuiInputModule, TuiInputNumberModule } from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiAlertService, TuiButton, TuiDialog, TuiHint } from '@taiga-ui/core';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
-import { tap } from 'rxjs';
+import { catchError, of, tap } from 'rxjs';
 import { AdminService } from '../../../core/services/admin/admin.service';
 import { CarriageManagerComponent } from '../../../shared/components/carriage-manager/carriage-manager.component';
 import { Store } from '../../../store/store';
@@ -99,8 +99,6 @@ export class CarriagesComponent implements OnInit {
           )
           .subscribe();
       } else {
-        this.checkNameAndCode();
-
         this.adminService
           .createCarriage(body)
           .pipe(
@@ -111,6 +109,21 @@ export class CarriagesComponent implements OnInit {
               const updatedCarriages = [newCarriage, ...currentCarriages];
 
               this.store.updateCarriages(updatedCarriages);
+            }),
+            catchError((errorResponse) => {
+              if (errorResponse.status === 400 && errorResponse.error) {
+                const { error } = errorResponse;
+
+                if (error.reason === 'invalidUniqueKey') {
+                  this.showNotification('Carriage already exists');
+                } else {
+                  this.showNotification(
+                    'An unexpected error occurred. Please try again later.',
+                  );
+                }
+              }
+
+              return of(null);
             }),
           )
           .subscribe();
@@ -141,26 +154,14 @@ export class CarriagesComponent implements OnInit {
     }
   }
 
-  protected showNotification(): void {
+  protected showNotification(message: string): void {
     this.alerts
       .open('', {
-        label: 'A carriage with this code/name already exists!',
+        label: message,
+        appearance: 'error',
       })
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe();
-  }
-
-  private checkNameAndCode(): void {
-    const matchName = this.store
-      .carriages()
-      .find((item) => item.name === this.formValues?.name);
-
-    const matchCode = this.store
-      .carriages()
-      .find((item) => item.code === this.formValues?.name);
-
-    if (matchName || matchCode) {
-      this.showNotification();
-    }
   }
 
   private resetForm(): void {
