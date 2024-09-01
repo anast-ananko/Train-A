@@ -1,9 +1,30 @@
 @import "../../../../styles.scss";
 
+.container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  button {
+    padding: 1rem;
+    font-size: $font-size-large;
+    background-color: $color-primary-1;
+    color: $completely-white;
+    border: none;
+    border-radius: 5px;
+    align-self: center;
+
+    &:hover {
+      background-color: $color-primary-0;
+    }
+  }
+}
+
 tui-pagination {
-  margin-top: 2rem;
+  margin-top: 1rem;
   --tui-background-accent-1: #065858;
-  --tui-background-accent-1-hover: #246666;
+  --tui-background-accent-1-hover: #128888;
   --tui-background-accent-1-pressed: #246666;
   --tui-text-action: #246666;
 }
@@ -14,19 +35,32 @@ tui-pagination {
 
 form {
   display: flex;
-  justify-content: space-between;
-  max-width: 600px;
-  margin: 20px auto;
-}
-
-.form-group {
-  display: flex;
   flex-direction: column;
-}
+  justify-content: space-between;
+  margin: 0 auto;
 
-label {
-  font-weight: bold;
-  margin-bottom: 5px;
+  .selectors-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .form-button {
+    margin-bottom: 0;
+    background-color: $color-primary-1;
+    color: $completely-white;
+    font-size: 1.4rem;
+    align-self: center;
+
+    &:hover {
+      background-color: $color-primary-0;
+    }
+  }
 }
 
 tui-select {

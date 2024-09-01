@@ -63,7 +63,7 @@ export class RoutesComponent implements OnInit {
   protected updatedRoutes = signal<UIRoute[]>([]);
   protected paginatedRoutes = signal<UIRoute[]>([]);
 
-  protected open = signal(false);
+  protected open = false;
   editing = false;
   selectedRouteId: number | null = null;
 
@@ -182,6 +182,12 @@ export class RoutesComponent implements OnInit {
     this.carriages.push(this.createCarriageSelect());
   }
 
+  protected showDialog(): void {
+    this.open = true;
+    this.editing = false;
+    this.resetForm();
+  }
+
   private loadRoutes(): void {
     forkJoin({
       routes: this.adminService.getRoutes(),
@@ -245,8 +251,6 @@ export class RoutesComponent implements OnInit {
   }
 
   protected onSave(): void {
-    this.open.set(false);
-
     const { stations, carriages } = this.trainRouteForm.controls;
 
     const stationNames = stations.value
@@ -316,6 +320,7 @@ export class RoutesComponent implements OnInit {
     }
 
     this.resetForm();
+    this.open = false;
   }
 
   protected goToPage(index: number): void {
@@ -327,11 +332,6 @@ export class RoutesComponent implements OnInit {
     const start = this.index * this.pageSize;
     const end = start + this.pageSize;
     this.paginatedRoutes.set(this.updatedRoutes().slice(start, end));
-  }
-
-  protected showForm(): void {
-    this.open.set(true);
-    this.editing = false;
   }
 
   private resetForm(): void {
@@ -432,7 +432,7 @@ export class RoutesComponent implements OnInit {
         }
       });
 
-      this.open.set(true);
+      this.open = true;
     }
   }
 
