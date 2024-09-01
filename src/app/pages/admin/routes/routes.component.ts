@@ -69,7 +69,7 @@ export class RoutesComponent implements OnInit {
 
   carriageNames = signal<string[]>([]);
   stationsCities = signal<string[]>([]);
-  stationStates: { id: string | null; availableCities: string[] }[] = [];
+  stationStates: { index: number; availableCities: string[] }[] = [];
 
   trainRouteForm = this.fb.group({
     stations: this.fb.array([this.createStationSelect()], {
@@ -168,8 +168,7 @@ export class RoutesComponent implements OnInit {
     const availableCities = previousStationCity
       ? this.getConnectedStations(previousStationCity)
       : [...this.stationsCities()];
-
-    this.stationStates.push({ id: null, availableCities });
+    this.stationStates.push({ index, availableCities });
 
     newControl
       .get('station')
@@ -212,7 +211,7 @@ export class RoutesComponent implements OnInit {
           this.stationsCities.set(stations.map((station) => station.city));
           this.stationStates = [
             {
-              id: null,
+              index: 0,
               availableCities: [...this.stationsCities()],
             },
           ];
@@ -339,6 +338,8 @@ export class RoutesComponent implements OnInit {
     this.stations.clear();
     this.carriages.clear();
     this.trainRouteForm.reset();
+
+    this.stationStates = [];
 
     this.addStationSelect();
     this.addCarriageSelect();
