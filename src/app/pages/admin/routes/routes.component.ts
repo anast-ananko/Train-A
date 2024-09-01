@@ -306,6 +306,9 @@ export class RoutesComponent implements OnInit {
               const updatedRoutes = [...currentRoutes, newRoute];
 
               this.store.updateRoutes(updatedRoutes);
+
+              this.updatePagination(updatedRoutes, false);
+
               this.refreshUI(updatedRoutes);
             }),
           )
@@ -397,6 +400,9 @@ export class RoutesComponent implements OnInit {
             );
 
             this.store.updateRoutes(updatedRoutes);
+
+            this.updatePagination(updatedRoutes, true);
+
             this.refreshUI(updatedRoutes);
           }
         }),
@@ -455,5 +461,19 @@ export class RoutesComponent implements OnInit {
     );
 
     this.paginate();
+  }
+
+  private updatePagination(routes: TrainRoute[], isDeleting: boolean): void {
+    const totalItems = routes.length;
+    const totalPages = Math.ceil(totalItems / this.pageSize);
+    this.length.set(totalPages);
+
+    if (isDeleting) {
+      if (this.index >= totalPages) {
+        this.index = totalPages > 0 ? totalPages - 1 : 0;
+      }
+    } else if (totalItems % this.pageSize === 1) {
+      this.index = totalPages - 1;
+    }
   }
 }
