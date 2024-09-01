@@ -1,0 +1,95 @@
+@import "../../../../styles.scss";
+
+.route-card {
+  padding: 1rem;
+  border: 1px solid $medium-light-grey;
+  border-radius: 10px;
+  box-shadow: 0 0 5px $medium-light-grey;
+  margin: 2rem;
+
+  @media (max-width: $breakpoint-small) {
+    margin: 1rem;
+    padding: 0.75rem;
+  }
+
+  .route-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+
+    h4 {
+      margin-right: 1rem;
+      white-space: nowrap;
+    }
+
+    @media (max-width: $breakpoint-small) {
+      flex-direction: column;
+      align-items: center;
+
+      h4 {
+        margin-bottom: 0.75rem;
+      }
+    }
+  }
+
+  button,
+  a {
+    margin-left: 0.75rem;
+    border: 1px solid $medium-light-grey;
+
+    &:hover {
+      background-color: $light-grey;
+    }
+  }
+
+  a {
+    border-radius: 10px;
+    color: $dark-black;
+    display: flex;
+    align-items: center;
+    font-weight: 700;
+
+    tui-icon {
+      margin-right: 0.5rem;
+    }
+  }
+}
+
+.route-header h4 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.route-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.route-actions .btn {
+  cursor: pointer;
+  padding: 4px 8px;
+}
+
+.route-details {
+  font-size: 1.6rem;
+
+  p {
+    &:first-child {
+      margin-bottom: 1rem;
+    }
+  }
+}
+
+.route-details p,
+span,
+strong {
+  margin: 4px 0;
+  font-size: 1.4rem;
+  line-height: 1.6rem;
+}
+
+tui-icon {
+  width: 30px;
+  height: 30px;
+}

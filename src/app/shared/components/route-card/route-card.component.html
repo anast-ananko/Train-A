@@ -1,0 +1,58 @@
+<div tuiCardLarge class="route-card">
+  <div class="route-header">
+    <h4>Route {{ id() }}</h4>
+    <div class="route-actions">
+      <button
+        appearance="destructive"
+        size="s"
+        tuiButton
+        class="btn"
+        (click)="setId()"
+      >
+        <tui-icon icon="@tui.material.filled.edit" /> Update
+      </button>
+      <a
+        [routerLink]="['/admin/routes', id()]"
+        appearance="icon"
+        size="s"
+        tuiLink
+        class="btn assign-ride-btn"
+      >
+        <tui-icon icon="bus"></tui-icon> Assign ride
+      </a>
+      <button
+        appearance="icon"
+        size="s"
+        tuiIconButton
+        class="btn"
+        (click)="onDelete()"
+      >
+        <tui-icon icon="@tui.material.filled.delete" />
+      </button>
+    </div>
+  </div>
+  <div class="route-details">
+    <p>
+      <strong>Cities:</strong>
+      <span>
+        @for (city of path(); track $index) {
+          {{ city }}
+          @if ($index !== path().length - 1) {
+            <span> &nbsp;-&nbsp; </span>
+          }
+        }
+      </span>
+    </p>
+    <p>
+      <strong>Carriage Types:</strong>
+      <span>
+        @for (carriage of carriages(); track $index) {
+          {{ carriage }}
+          @if ($index !== carriages().length - 1) {
+            <span> &nbsp;-&nbsp; </span>
+          }
+        }
+      </span>
+    </p>
+  </div>
+</div>

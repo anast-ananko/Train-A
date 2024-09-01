@@ -1,0 +1,71 @@
+@import "../../../../styles.scss";
+
+.container {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  button {
+    font-size: $font-size-large;
+    background-color: $color-primary-1;
+    color: $completely-white;
+    border: none;
+    border-radius: 10px;
+    align-self: center;
+    padding: 0 2rem;
+    font-size: 1.2rem;
+
+    &:hover {
+      background-color: $color-primary-0;
+    }
+  }
+}
+
+tui-pagination {
+  margin-top: 1rem;
+  --tui-background-accent-1: #065858;
+  --tui-background-accent-1-hover: #128888;
+  --tui-background-accent-1-pressed: #246666;
+  --tui-text-action: #246666;
+}
+
+.routes-list {
+  padding: 1rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0 auto;
+
+  .selectors-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1rem;
+  }
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  .form-button {
+    margin-bottom: 0;
+    background-color: $color-primary-1;
+    color: $completely-white;
+    font-size: 1.2rem;
+    align-self: center;
+    padding: 0 2rem;
+
+    &:hover {
+      background-color: $color-primary-0;
+    }
+  }
+}
+
+tui-select {
+  margin-bottom: 10px;
+  width: 300px;
+}

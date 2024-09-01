@@ -12,7 +12,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiAlertService, TuiButton, TuiDialog, TuiHint } from '@taiga-ui/core';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
 import { tap } from 'rxjs';
-import { CarriagesService } from '../../../core/services/carriages/carriages.service';
+import { AdminService } from '../../../core/services/admin/admin.service';
 import { CarriageManagerComponent } from '../../../shared/components/carriage-manager/carriage-manager.component';
 import { Store } from '../../../store/store';
 
@@ -54,7 +54,7 @@ export class CarriagesComponent implements OnInit {
 
   constructor(
     private readonly fb: FormBuilder,
-    private readonly carriageService: CarriagesService,
+    private readonly adminService: AdminService,
     private readonly destroyRef: DestroyRef,
   ) {}
 
@@ -63,7 +63,7 @@ export class CarriagesComponent implements OnInit {
   }
 
   private loadCarriages(): void {
-    this.carriageService
+    this.adminService
       .getCarriages()
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((carriages) => {
@@ -82,7 +82,7 @@ export class CarriagesComponent implements OnInit {
 
     if (body) {
       if (this.editing && this.selectedCarriageCode) {
-        this.carriageService
+        this.adminService
           .updateCarriage(body, this.selectedCarriageCode)
           .pipe(
             takeUntilDestroyed(this.destroyRef),
@@ -101,7 +101,7 @@ export class CarriagesComponent implements OnInit {
       } else {
         this.checkNameAndCode();
 
-        this.carriageService
+        this.adminService
           .createCarriage(body)
           .pipe(
             takeUntilDestroyed(this.destroyRef),
