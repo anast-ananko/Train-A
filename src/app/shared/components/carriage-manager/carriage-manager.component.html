@@ -2,13 +2,8 @@
   @if (infoBlock()) {
     <div class="carriage-info">
       <div class="carriage-name">{{ name() }}</div>
-      <button
-        appearance="destructive"
-        size="m"
-        tuiIconButton
-        (click)="setCode()"
-      >
-        <tui-icon icon="@tui.material.filled.edit"></tui-icon>
+      <button appearance="destructive" size="s" tuiButton (click)="setCode()">
+        <tui-icon icon="@tui.material.filled.edit" /> Update
       </button>
     </div>
   }
