@@ -23,7 +23,7 @@
       white-space: nowrap;
     }
 
-    @media (max-width: $breakpoint-small) {
+    @media (max-width: 610px) {
       flex-direction: column;
       align-items: center;
 
@@ -64,11 +64,23 @@
 .route-actions {
   display: flex;
   gap: 8px;
+
+  @media (max-width: 420px) {
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 }
 
 .route-actions .btn {
   cursor: pointer;
   padding: 4px 8px;
+
+  @media (max-width: 420px) {
+    padding: 5px;
+    margin-bottom: 5px;
+  }
 }
 
 .route-details {
@@ -92,4 +104,9 @@ strong {
 tui-icon {
   width: 30px;
   height: 30px;
+
+  @media (max-width: $breakpoint-small) {
+    width: 20px;
+    height: 20px;
+  }
 }
