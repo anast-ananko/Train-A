@@ -212,8 +212,8 @@ export class SearchComponent {
   onSubmit(): void {
     const formValue = this.searchForm.value;
 
-    const fromTemp = [73.64626152968768, -8.595388294039594];
-    const toTemp = [73.16609124158211, 172.79673271018657];
+    // const fromTemp = [73.64626152968768, -8.595388294039594];
+    // const toTemp = [73.16609124158211, 172.79673271018657];
     const { travelDate } = formValue;
     const { travelTime } = formValue;
     const dateObj = travelDate
@@ -228,26 +228,26 @@ export class SearchComponent {
 
     const formattedTime = dateObj ? dateObj.toISOString() : undefined;
     const request = {
-      fromLatitude: fromTemp[0],
-      fromLongitude: fromTemp[1],
-      toLatitude: toTemp[0],
-      toLongitude: toTemp[1],
-      // fromLatitude: SearchComponent.getLatitude(
-      //   formValue.fromCity,
-      //   this.osmKomootFromObjs,
-      // ),
-      // fromLongitude: SearchComponent.getLongitude(
-      //   formValue.fromCity,
-      //   this.osmKomootFromObjs,
-      // ),
-      // toLatitude: SearchComponent.getLatitude(
-      //   formValue.toCity,
-      //   this.osmKomootToObjs,
-      // ),
-      // toLongitude: SearchComponent.getLongitude(
-      //   formValue.toCity,
-      //   this.osmKomootToObjs,
-      // ),
+      // fromLatitude: fromTemp[0],
+      // fromLongitude: fromTemp[1],
+      // toLatitude: toTemp[0],
+      // toLongitude: toTemp[1],
+      fromLatitude: SearchComponent.getLatitude(
+        formValue.fromCity,
+        this.osmKomootFromObjs,
+      ),
+      fromLongitude: SearchComponent.getLongitude(
+        formValue.fromCity,
+        this.osmKomootFromObjs,
+      ),
+      toLatitude: SearchComponent.getLatitude(
+        formValue.toCity,
+        this.osmKomootToObjs,
+      ),
+      toLongitude: SearchComponent.getLongitude(
+        formValue.toCity,
+        this.osmKomootToObjs,
+      ),
       time: formattedTime,
     };
 
