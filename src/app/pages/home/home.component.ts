@@ -1,19 +1,14 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { UserService } from '../../core/services/user.service';
+import { SearchComponent } from './search/search.component';
+import { ResultsComponent } from './results/results.component';
 import { HintComponent } from './hint/hint.component';
 
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [HintComponent],
+  imports: [SearchComponent, ResultsComponent, HintComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class HomeComponent {
-  constructor(private readonly userService: UserService) {}
-
-  login(): void {
-    this.userService.login('admin@admin.com', 'my-password');
-  }
-}
+export class HomeComponent {}

@@ -16,7 +16,8 @@
 }
 
 .navigation {
-  font-size: 2rem;
+  max-width: 2000px;
+  font-size: $font-size-xlarge;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -24,37 +25,44 @@
 }
 
 .header-icon{
-  font-size: 3rem;
+  font-size: 2rem;
 }
 
 button {
   background-color: transparent;
   border: none;
   font-size: $font-size-xlarge;
+  // color: $completely-white;
   color: $color-secondary-a-3;
   font-weight: bold;
   &:hover {
+    // color: $light-grey;
     color: $color-secondary-a-1
   }
 }
 
 .dropdown span {
-  font-size: 1.8rem;
+  font-size: $font-size-xlarge;
+  // color: $color-primary-2;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.8rem;
+  // transition: all 0.3s ease-in-out;
+  // &:hover {
+  //   color: $color-primary-3;
+  // }
 }
 
 .dropdown {
   background-color: $light-grey;
-  padding: 2rem;
+  padding: 1.8rem;
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1.4rem;
 }
 
 .dropdown-icon {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   color: $color-primary-2;
   transition: all 0.3s ease-in-out;
 

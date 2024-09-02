@@ -1,0 +1,277 @@
+@import "../../../../../styles.scss";
+
+:host{
+  display: flex;
+  flex-direction: column;
+  width: 1600px;
+  max-width: 98%;
+  gap: 1rem;
+
+}
+
+.ride{
+  display: flex;
+  position: relative;
+  padding: 20px;
+  border: 1px solid $color-primary-4;
+  border-radius: 10px;
+  background-color: $medium-white;
+  width: 100%;
+  box-shadow: $box-shadow;
+
+}
+
+.time-wrapper{
+  flex: 1;
+  display: flex;
+  gap: 10px;
+  font-size: $font-size-large;
+  text-transform: capitalize;
+
+}
+
+.duration {
+  display: flex;
+  height: 1.2rem;
+  align-items: center;
+  justify-content: space-between;
+  width: 250px;
+  gap: 10px;
+}
+
+.separator {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap:2px;
+}
+
+.line {
+  height: 2px;
+  width: 100%;
+  background-color: $color-primary-3;
+}
+
+.location-icon, .train-icon {
+ font-size: $font-size-xxlarge;
+  color: $color-primary-3;
+}
+
+.train-icon.btn{
+  color: $completely-white;
+}
+
+.duration-text{
+  white-space: nowrap;
+}
+
+
+.start, .end {
+  min-width: 100px;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.price-wrapper{
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-decoration: none;
+}
+
+.price{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 10px;
+  // color: $medium-white;
+  background-color: $color-secondary-a-5;
+  border: 1px solid $color-primary-2;
+  font-size: $font-size-large;
+
+  &:hover{
+    background-color: $color-secondary-a-4;
+  }
+}
+
+.available-seats{
+  font-size: $font-size-small;
+  color: $color-primary-2;
+}
+
+.price-text{
+  white-space: nowrap;
+}
+
+.route-button{
+  position: absolute;
+  bottom: 10px;
+  left: 20px;
+  padding: 5px 10px;
+  border-radius: $border-radius;
+  color: $medium-white;
+  background-color: $color-primary-2;
+  border: none;
+  font-size: $font-size-medium;
+  &:hover{
+    background-color: $color-primary-4;
+  }
+}
+
+.route-id{
+  font-size: $font-size-large;
+  font-weight: bold;
+  width: 100%;
+  white-space: nowrap;
+  border-bottom: 2px solid $color-primary-3;
+  padding-bottom: 10px;
+  margin-bottom: 5px;
+  text-transform: capitalize;
+}
+
+.route-details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.station-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 90px;
+}
+
+.arrival-departure-column, .time-column {
+  width: 60px;
+  text-align: right;
+  padding-right: 10px;
+  white-space: nowrap;
+}
+
+.line-column {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 20px;
+}
+
+.circle {
+  width: 15px;
+  height: 15px;
+  background-color: $color-primary-3;
+  border-radius: 50%;
+  border: 3px solid #e0e0e0;
+  z-index: 1;
+}
+
+.vertical-line {
+  flex-grow: 1;
+  width: 2px;
+  height: 30px;
+  background-color: $color-primary-3;
+  margin-top: 5px;
+}
+
+.station-column {
+  white-space: nowrap;
+  // padding-left: 10px;
+}
+
+.station-name {
+  margin: 0;
+  font-weight: bold;
+  text-transform: capitalize;
+
+}
+
+// .trip-link {
+//   text-decoration: none;
+// }
+
+
+@media screen and (max-width: 730px) {
+
+  .ride{
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .price-wrapper{
+    margin: 15px 0 30px 0;
+    justify-content: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .price{
+    font-size: $font-size-medium;
+    flex: flex-grow 1;
+    // width: 30%;
+  }
+
+  .time-wrapper{
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+
+@media screen and (max-width: 600px) {
+  .station-wrapper {
+    gap: 55px;
+  }
+}
+
+@media screen and (max-width: 500px) {
+
+  .ride{
+    flex-direction: column;
+    padding: 10px 8px;
+  }
+
+  .time-wrapper{
+    // font-size: $font-size-xsmall;
+    justify-content: space-between;
+    gap: 2px;
+    // flex-direction: column;
+  }
+
+  .price-wrapper{
+    margin: 10px 0 40px 0;
+
+  }
+  .price{
+    font-size: $font-size-medium;
+    // width: 30%;
+  }
+
+  .duration {
+    font-size: $font-size-small;;
+    min-width: 100px;
+    gap: 2px;
+  }
+
+  .start, .end {
+    min-width: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .station-wrapper {
+    gap: 28px;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .price{
+    width: 100%;
+  }
+}

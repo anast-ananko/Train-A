@@ -1,0 +1,23 @@
+@import "../../../../styles.scss";
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  gap: 1rem;
+}
+
+.no-trains-found{
+  font-size: 30px;
+  height: 100%;
+  color: $color-primary-3;
+  margin: 30px;
+  text-align: center;
+}
+.no-train-icon {
+  font-size: 50px;
+  color: $color-primary-3;
+}
+
+

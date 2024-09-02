@@ -1,0 +1,89 @@
+import { Injectable } from '@angular/core';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { FetchClient } from '../../../../core/services/fetch/fetchClient.service';
+import { FetchResult } from '../../../../core/services/fetch/fetch.model';
+import {
+  SearchRequest,
+  SearchResponse,
+  CarriagesResponse,
+  RideDetailsResponse,
+} from '../search.models';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class SearchService {
+  private readonly searchResultsSubject =
+    new BehaviorSubject<SearchResponse | null>(null);
+
+  private readonly carriagesSubject =
+    new BehaviorSubject<CarriagesResponse | null>(null);
+
+  private readonly rideDetailsSubject =
+    new BehaviorSubject<RideDetailsResponse | null>(null);
+
+  searchResults$: Observable<SearchResponse | null> =
+    this.searchResultsSubject.asObservable();
+
+  carriagesResults$: Observable<CarriagesResponse | null> =
+    this.carriagesSubject.asObservable();
+
+  rideDetails$: Observable<RideDetailsResponse | null> =
+    this.rideDetailsSubject.asObservable();
+
+  constructor(private readonly fetchClient: FetchClient) {}
+
+  async getSearchResults(
+    request: SearchRequest,
+  ): Promise<FetchResult<SearchResponse>> {
+    const result = await this.fetchClient.fetch<SearchResponse>('/api/search', {
+      method: 'GET',
+      params: { ...request },
+    });
+
+    if (result && result.data) {
+      this.searchResultsSubject.next(result.data);
+    } else {
+      this.searchResultsSubject.next(null);
+    }
+
+    return result;
+  }
+
+  async getRideDetails(
+    rideId: number,
+  ): Promise<FetchResult<RideDetailsResponse>> {
+    const result = await this.fetchClient.fetch<RideDetailsResponse>(
+      `/api/search/${rideId}`,
+      {
+        method: 'GET',
+      },
+    );
+
+    if (result && result.data) {
+      this.rideDetailsSubject.next(result.data);
+    } else {
+      this.rideDetailsSubject.next(null);
+    }
+
+    console.log('getRideDetails result:', result);
+    return result;
+  }
+
+  async getCarriages(): Promise<FetchResult<CarriagesResponse>> {
+    const carriages = await this.fetchClient.fetch<CarriagesResponse>(
+      '/api/carriage',
+      {
+        method: 'GET',
+      },
+    );
+
+    if (carriages && carriages.data) {
+      this.carriagesSubject.next(carriages.data);
+    } else {
+      this.carriagesSubject.next(null);
+    }
+
+    return carriages;
+  }
+}

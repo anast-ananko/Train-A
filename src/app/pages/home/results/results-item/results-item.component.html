@@ -1,0 +1,122 @@
+<ng-container *ngFor="let schedule of route?.schedule">
+  <ng-container *ngIf="getSegmentDetails(schedule) as details">
+    <div class="ride">
+      <div class="time-wrapper">
+        <div class="start" *ngIf="details.startTime">
+          <strong>{{ getFormattedTime(details.startTime) }}</strong>
+          <p>{{ getFormattedDate(details.startTime) }}</p>
+          <strong>{{ fromCity }}</strong>
+        </div>
+        <div class="duration" *ngIf="details.startTime && details.endTime">
+          <div class="separator">
+            <tui-icon
+              class="location-icon"
+              icon="@tui.material.filled.location_off"
+            ></tui-icon>
+            <div class="line"></div>
+          </div>
+          <strong class="duration-text">{{
+            getDuration([details.startTime, details.endTime])
+          }}</strong>
+          <div class="separator">
+            <div class="line"></div>
+            <tui-icon
+              class="location-icon"
+              icon="@tui.material.filled.location_on"
+            ></tui-icon>
+          </div>
+        </div>
+        <div class="end" *ngIf="details.endTime">
+          <strong>{{ getFormattedTime(details.endTime) }}</strong>
+          <p>{{ getFormattedDate(details.endTime) }}</p>
+          <strong>{{ toCity }}</strong>
+        </div>
+      </div>
+      <div class="price-wrapper" *ngIf="details.totalPrices as prices">
+        <!-- <a
+          [routerLink]="['/trip', details.rideId]"
+          [queryParams]="{
+            from: fromStationId,
+            to: toStationId,
+            car: price.key,
+          }"
+          (click)="detailService.detailSubject.next(details)"
+          class="price-wrapper"
+        > -->
+        <button
+          (click)="selectCarAndNavigate(details, price.key)"
+          class="price"
+          *ngFor="let price of prices | keyvalue"
+        >
+          <span class="price-text"
+            >{{ price.key }}: {{ price.value | currency }}</span
+          >
+          <ng-container *ngFor="let seat of details.availableSeats">
+            <ng-container *ngIf="seat.carriageName === price.key">
+              <span class="available-seats"
+                >{{ seat.availableSeats }} seats</span
+              >
+            </ng-container>
+          </ng-container>
+        </button>
+        <!-- </a> -->
+      </div>
+      <button class="route-button" (click)="showDialog(template, details)">
+        <tui-icon
+          class="train-icon btn"
+          icon="@tui.material.filled.train"
+        ></tui-icon>
+        Route: {{ route?.id }}
+      </button>
+      <ng-template #template let-data="data" let-observer>
+        <div class="route-details">
+          <div class="header">
+            <div class="route-id">
+              Route {{ route?.id }}
+              <tui-icon
+                class="train-icon"
+                icon="@tui.material.filled.train"
+              ></tui-icon>
+              {{ fromCity }} - {{ toCity }}
+            </div>
+          </div>
+          <div
+            *ngFor="let station of data.stations; let i = index"
+            class="station-wrapper"
+          >
+            <div class="arrival-departure-column">
+              <p *ngIf="station.arrivalTime">Arrival:</p>
+              <p *ngIf="station.departureTime">Departure:</p>
+            </div>
+            <div class="time-column">
+              <p *ngIf="station.arrivalTime">
+                {{ getFormattedTime(station.arrivalTime) }}
+              </p>
+              <p *ngIf="station.departureTime">
+                {{ getFormattedTime(station.departureTime) }}
+              </p>
+            </div>
+            <div class="line-column">
+              <div class="circle"></div>
+              <div
+                *ngIf="i !== data.stations.length - 1"
+                class="vertical-line"
+              ></div>
+            </div>
+            <div class="station-column">
+              <p class="station-name">
+                <strong>{{ station.stationName }}</strong>
+              </p>
+              <p *ngIf="i === 0">first station</p>
+              <p *ngIf="i === data.stations.length - 1">last station</p>
+              <p *ngIf="i !== 0 && i !== data.stations.length - 1">
+                Stopover:
+                {{ getDuration([station.arrivalTime, station.departureTime]) }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </ng-template>
+    </div>
+  </ng-container>
+</ng-container>

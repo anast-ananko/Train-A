@@ -11,7 +11,7 @@ export const routes: Routes = [
   },
 
   {
-    path: 'trip/:id',
+    path: 'trip/:rideId',
     loadComponent: () =>
       import('./pages/trip/trip.component').then((m) => m.TripComponent),
   },

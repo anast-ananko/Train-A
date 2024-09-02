@@ -22,6 +22,7 @@ $color-secondary-a-1: #aa843c;
 $color-secondary-a-2: #93640a;
 $color-secondary-a-3: #f1bb55;
 $color-secondary-a-4: #f1c97e;
+$color-secondary-a-5: #ebdcc2;
 
 $color-secondary-b-0: #e3281f;
 $color-secondary-b-1: #aa413c;
@@ -178,4 +179,9 @@ a {
 
 .map-line-exist, .map-line-new {
   cursor: crosshair;
+}
+
+:root{
+  --tui-background-accent-1: #128888;
+  --tui-background-accent-2: #f15c55;
 }

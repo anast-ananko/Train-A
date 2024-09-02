@@ -1,1 +1,71 @@
-<p>search works!</p>
+<form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
+  <!-- Start City (From) -->
+  <div class="city-inputs-wrapper">
+    <tui-textfield class="search-input-wrapper">
+      <input
+        class="search-input"
+        placeholder="From"
+        tuiTextfield
+        formControlName="fromCity"
+        (input)="onFromCityInput($event)"
+      />
+      <tui-icon data-size="m" tuiTooltip="Select starting city"></tui-icon>
+      <tui-data-list-wrapper
+        *tuiTextfieldDropdown
+        [items]="osmKomootFromNames()"
+      ></tui-data-list-wrapper>
+      <!-- (itemSelected)="onFromCitySelected($event)" -->
+    </tui-textfield>
+
+    <tui-icon
+      class="swap-icon"
+      icon="@tui.material.filled.swap_horizontal_circle"
+      (click)="swapCities()"
+    ></tui-icon>
+
+    <!-- End City (To) -->
+    <tui-textfield class="search-input-wrapper">
+      <input
+        class="search-input"
+        placeholder="To"
+        tuiTextfield
+        formControlName="toCity"
+        (input)="onToCityInput($event)"
+      />
+      <tui-icon data-size="m" tuiTooltip="Select destination city"></tui-icon>
+      <tui-data-list-wrapper
+        *tuiTextfieldDropdown
+        [items]="osmKomootToNames()"
+      ></tui-data-list-wrapper>
+      <!-- (itemSelected)="onToCitySelected($event)" -->
+    </tui-textfield>
+  </div>
+
+  <!-- Date/Time Picker -->
+  <div class="date-wrapper">
+    <tui-input-date
+      class="input-date"
+      formControlName="travelDate"
+      [min]="today"
+    >
+      {{ formattedDate }}
+    </tui-input-date>
+    <tui-input-time
+      class="input-time"
+      *ngIf="searchForm.get('travelDate')?.value"
+      formControlName="travelTime"
+      [items]="timeItems1"
+    >
+      Input time
+    </tui-input-time>
+  </div>
+
+  <!-- <tui-error
+    formControlName="travelDate"
+    [error]="[] | tuiFieldError | async"
+  /> -->
+
+  <button tuiButton type="submit" [disabled]="searchForm.invalid">
+    Search
+  </button>
+</form>

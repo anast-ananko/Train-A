@@ -1,0 +1,40 @@
+@if (dates.length > 0) {
+  <div class="carousel">
+    <button
+      class="arrow left-arrow"
+      (click)="scrollLeft()"
+      [disabled]="isLeftArrowDisabled()"
+    >
+      <tui-icon
+        class="arrow-icon"
+        icon="@tui.material.filled.keyboard_arrow_left"
+      ></tui-icon>
+    </button>
+    <div class="carousel-inner" (window:resize)="adjustVisibleItems()">
+      <div
+        class="carousel-item"
+        *ngFor="let date of dates; let i = index"
+        [class.active]="i >= currentIndex && i < currentIndex + visibleItems"
+      >
+        <button
+          class="date"
+          [class.active]="selectedIndex === i"
+          (click)="selectDate(date, i); toggleActive(i)"
+        >
+          <div>{{ getFormattedDate(date.toISOString()) }}</div>
+          <div>{{ date | date: "EEEE" }}</div>
+        </button>
+      </div>
+    </div>
+    <button
+      class="arrow right-arrow"
+      (click)="scrollRight()"
+      [disabled]="isRightArrowDisabled()"
+    >
+      <tui-icon
+        class="arrow-icon"
+        icon="@tui.material.filled.keyboard_arrow_right"
+      ></tui-icon>
+    </button>
+  </div>
+}
