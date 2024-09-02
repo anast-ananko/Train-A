@@ -8,13 +8,14 @@ import {
   signal,
 } from '@angular/core';
 import {
+  TuiAlertService,
   TuiButton,
   TuiDataList,
   TuiDialog,
   TuiDialogService,
 } from '@taiga-ui/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { forkJoin, map, tap } from 'rxjs';
+import { catchError, forkJoin, map, of, tap } from 'rxjs';
 import {
   TUI_CONFIRM,
   TuiConfirmData,
@@ -56,6 +57,7 @@ import { minArrayLengthValidator } from '../../../shared/helpers/minArrayLengthV
 export class RoutesComponent implements OnInit {
   readonly store = inject(Store);
   private readonly dialogs = inject(TuiDialogService);
+  private readonly alerts = inject(TuiAlertService);
 
   protected length = signal(0);
   protected index = 0;
@@ -407,7 +409,34 @@ export class RoutesComponent implements OnInit {
             this.refreshUI(updatedRoutes);
           }
         }),
+        catchError((errorResponse) => {
+          if (errorResponse.status === 400 && errorResponse.error) {
+            const { error } = errorResponse;
+
+            if (error.reason === 'recordNotFound') {
+              this.showNotification('Route not found');
+            } else if (error.reason === 'recordInUse') {
+              this.showNotification('Route is already used');
+            } else {
+              this.showNotification(
+                'An unexpected error occurred. Please try again later.',
+              );
+            }
+          }
+
+          return of(null);
+        }),
       )
+      .subscribe();
+  }
+
+  protected showNotification(message: string): void {
+    this.alerts
+      .open('', {
+        label: message,
+        appearance: 'error',
+      })
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe();
   }
 
