@@ -26,7 +26,15 @@
     margin: 0 auto $spacing-small;
   }
 
-  @media (max-width: $breakpoint-small) {
+  @media (max-width: $breakpoint-medium) {
+    max-width: 320px;
+    flex-direction: column;
+    padding: 1rem;
+    margin: 0 auto $spacing-small;
+  }
+
+  @media (max-width: 420px) {
+    max-width: 290px;
     padding: 0.5rem;
   }
 }
@@ -68,6 +76,10 @@ button {
     width: 30px;
     height: 30px;
   }
+
+  @media (max-width: $breakpoint-small) {
+    margin-left: 0;
+  }
 }
 
 .carriage-inner {
@@ -78,7 +90,6 @@ button {
 
   @media (max-width: $breakpoint-medium) {
     gap: 1rem;
-    align-items: center;
   }
 }
 
@@ -95,6 +106,7 @@ button {
 .row {
   display: flex;
   flex-direction: column;
+  justify-content: center;
 }
 
 .seat {
