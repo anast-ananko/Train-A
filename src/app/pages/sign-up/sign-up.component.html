@@ -39,10 +39,7 @@
       @if (submitted && signUpForm.controls.password.errors?.["required"]) {
         <tui-error error="Required" />
       }
-      @if (
-        signUpForm.controls.password.touched &&
-        signUpForm.controls.password.errors?.["minlength"]
-      ) {
+      @if (submitted && signUpForm.controls.password.errors?.["minLength"]) {
         <tui-error error="Password must be at least 8 characters long" />
       }
     </div>
