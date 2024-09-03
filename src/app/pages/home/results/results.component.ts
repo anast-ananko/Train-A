@@ -2,10 +2,12 @@ import {
   ChangeDetectionStrategy,
   Component,
   ChangeDetectorRef,
-  // OnInit,
+  DestroyRef,
+  OnInit,
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TuiIcon } from '@taiga-ui/core';
+import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ResultsItemComponent } from './results-item/results-item.component';
 import { SearchService } from '../search/services/search.service';
@@ -13,7 +15,6 @@ import {
   Route,
   SearchResponse,
   CarriagesResponse,
-  // Schedule,
 } from '../search/search.models';
 import { DateFilterComponent } from './date-filter/date-filter.component';
 
@@ -25,7 +26,7 @@ import { DateFilterComponent } from './date-filter/date-filter.component';
   styleUrl: './results.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ResultsComponent {
+export class ResultsComponent implements OnInit {
   routes: Route[] = [];
   filteredRoutes: Route[] = [];
   availableDates: Date[] = [];
@@ -36,6 +37,8 @@ export class ResultsComponent {
   constructor(
     private readonly searchService: SearchService,
     private readonly cdr: ChangeDetectorRef,
+    private readonly destroyRef: DestroyRef,
+    private readonly route: ActivatedRoute,
   ) {
     this.searchService.searchResults$
       .pipe(takeUntilDestroyed())
@@ -51,6 +54,19 @@ export class ResultsComponent {
       .subscribe((carriagesResult) => {
         this.carriagesResponse = carriagesResult;
         this.cdr.markForCheck();
+      });
+  }
+
+  ngOnInit(): void {
+    this.route.queryParams
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((queryParams) => {
+        const { from, to } = queryParams;
+        if (!from && !to) {
+          this.routes = [];
+          this.searchResponse = null;
+          setTimeout(() => this.cdr.markForCheck());
+        }
       });
   }
 

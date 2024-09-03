@@ -205,3 +205,23 @@ a {
   min-height: 100vh;
 }
 
+button[automation-id="tui-input-time__item"] {
+  font-size: $font-size-large !important;
+}
+
+tui-input-date .t-input {
+  color: $dark-grey !important;
+}
+
+tui-input-time input {
+  color: $dark-grey !important;
+}
+
+.t-wrapper .t-icons {
+  z-index: 1000 !important;
+  cursor: pointer !important;
+}
+
+.date-wrapper * ::after {
+  border: none !important;
+}

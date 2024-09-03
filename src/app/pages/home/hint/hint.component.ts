@@ -4,6 +4,7 @@ import {
   OnInit,
   DestroyRef,
   ChangeDetectorRef,
+  output,
 } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -21,7 +22,9 @@ import { SearchHintService } from '../../admin/stations/service/searchHint.servi
 })
 export class HintComponent implements OnInit {
   showMore = false;
-  hintContent = '';
+  showMoreShow = false;
+  hintContent: string[] = [];
+  selected = output<string>();
   readonly hintFirstSentence =
     'Our stations are located in the most famous cities in the world';
 
@@ -35,26 +38,35 @@ export class HintComponent implements OnInit {
     this.searchHintService.hintSubject
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((hintData) => {
-        this.hintContent = hintData.join(', ');
+        this.hintContent = hintData;
+        this.showMoreShow =
+          this.hintContent.length > this.getTrimArray().length;
         this.cdRef.markForCheck();
       });
     this.searchHintService.getHint();
   }
 
-  getHintText(): string {
-    if (this.showMore) {
-      return this.hintContent;
-    }
-    let trimmedText = this.hintContent.slice(0, 240);
+  getHintText(): string[] {
+    if (this.showMore) return this.hintContent;
+    return this.getTrimArray();
+  }
+
+  private getTrimArray(): string[] {
+    const trimmedText = this.hintContent.join(',').slice(0, 200);
     const lastCommaIndex = trimmedText.lastIndexOf(',');
     if (lastCommaIndex !== -1) {
-      trimmedText = trimmedText.slice(0, lastCommaIndex);
+      return trimmedText.slice(0, lastCommaIndex).split(',');
     }
-    return `${trimmedText}...`;
+    return this.hintContent.slice(0, 1);
   }
 
   toggle(): void {
     this.showMore = !this.showMore;
     this.cdRef.markForCheck();
+  }
+
+  emitSelected(event: Event): void {
+    const value = (event.target as HTMLElement).textContent;
+    if (value) this.selected.emit(value.trim());
   }
 }

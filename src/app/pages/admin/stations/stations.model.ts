@@ -30,7 +30,7 @@ export interface NominatimResponse {
   boundingbox: string[];
 }
 
-export interface ArcgisResponse {
+export interface ArcgisAddress {
   address: {
     Match_addr: string;
     LongLabel: string;
@@ -67,6 +67,59 @@ export interface ArcgisResponse {
       latestWkid: number;
     };
   };
+}
+
+export interface ArcgisLocation {
+  spatialReference: {
+    wkid: number;
+    latestWkid: number;
+  };
+  candidates: Array<{
+    address: string;
+    location: {
+      x: number;
+      y: number;
+    };
+    score: number;
+    attributes: {
+      [key: string]: unknown;
+    };
+  }>;
+}
+
+interface FeatureProperties {
+  osm_type: string;
+  osm_id: number;
+  country: string;
+  countrycode: string;
+  osm_key: string;
+  osm_value: string;
+  name: string;
+  type: string;
+  city?: string;
+  town?: string;
+  village?: string;
+}
+
+interface Feature {
+  type: string;
+  properties: FeatureProperties;
+  geometry: Geometry;
+}
+
+interface Geometry {
+  type: string;
+  coordinates: [number, number];
+}
+
+export interface PhotonResponse {
+  features: Feature[];
+}
+
+export interface Suggestion {
+  name: string;
+  lat: number;
+  lng: number;
 }
 
 export interface ApiRailways {

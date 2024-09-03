@@ -51,7 +51,14 @@
               "node_modules/leaflet-contextmenu/dist/leaflet.contextmenu.css",
               "src/styles.scss"
             ],
-            "scripts": []
+            "scripts": [],
+            "allowedCommonJsDependencies": [
+              "leaflet",
+              "leaflet-contextmenu",
+              "lodash",
+              "@miragejs",
+              "js-sha512"
+            ]
           },
           "configurations": {
             "production": {
@@ -63,8 +70,8 @@
                 },
                 {
                   "type": "anyComponentStyle",
-                  "maximumWarning": "4kB",
-                  "maximumError": "8kB"
+                  "maximumWarning": "6kB",
+                  "maximumError": "10kB"
                 }
               ],
               "outputHashing": "all",

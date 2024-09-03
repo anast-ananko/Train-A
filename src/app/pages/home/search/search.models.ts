@@ -3,7 +3,7 @@ export interface SearchRequest {
   fromLongitude: number;
   toLatitude: number;
   toLongitude: number;
-  time?: string;
+  time?: string | number;
 }
 
 interface Geolocation {

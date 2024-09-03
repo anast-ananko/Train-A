@@ -5,7 +5,6 @@ $border-radius-hint: 8px;
 :host{
   font-size: $font-size-large;
   color: $color-secondary-a-4;
-  padding: 0.5rem;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -30,7 +29,25 @@ $border-radius-hint: 8px;
   border-radius: 0 0 $border-radius-hint $border-radius-hint;
 }
 
+.hint-button {
+  display: inline-block;
+  padding-right: 8px;
+}
+
+.hint-button button {
+  background-color: transparent;
+  border: none;
+  color: $color-secondary-a-4;
+  font-size: $font-size-medium;
+  margin-right: -4px;
+}
+
+.hint-button button:hover {
+  color: $color-secondary-a-1;
+}
+
 .elastic-button {
   padding-bottom: 1rem;
-  padding-left: 0.8rem;
+  color:rgb(121, 172, 154);
+  // padding-left: 0.8rem;
 }

@@ -1,3 +1,4 @@
+<app-hint (selected)="placeText($event)" />
 <form class="search-form" [formGroup]="searchForm" (ngSubmit)="onSubmit()">
   <!-- Start City (From) -->
   <div class="city-inputs-wrapper">
@@ -7,14 +8,37 @@
         placeholder="From"
         tuiTextfield
         formControlName="fromCity"
-        (input)="onFromCityInput($event)"
+        (ngModelChange)="calcFilterHintList($event, 'fromCity')"
       />
       <tui-icon data-size="m" tuiTooltip="Select starting city"></tui-icon>
-      <tui-data-list-wrapper
+      <tui-data-list
         *tuiTextfieldDropdown
-        [items]="osmKomootFromNames()"
-      ></tui-data-list-wrapper>
-      <!-- (itemSelected)="onFromCitySelected($event)" -->
+        class="group-list"
+        [ngClass]="{
+          'hide-empty': suggestions.length === 0 && filterHintList.length === 0,
+        }"
+      >
+        <tui-opt-group *ngIf="filterHintList.length > 0">
+          <button
+            class="option-button option-valid-button"
+            *ngFor="let item of filterHintList"
+            tuiOption
+            [value]="item"
+          >
+            {{ item }}
+          </button>
+        </tui-opt-group>
+        <tui-opt-group *ngIf="suggestions.length > 0">
+          <button
+            class="option-button"
+            *ngFor="let item of getHintListFromServer()"
+            tuiOption
+            [value]="item"
+          >
+            {{ item }}
+          </button>
+        </tui-opt-group>
+      </tui-data-list>
     </tui-textfield>
 
     <tui-icon
@@ -30,14 +54,37 @@
         placeholder="To"
         tuiTextfield
         formControlName="toCity"
-        (input)="onToCityInput($event)"
+        (ngModelChange)="calcFilterHintList($event, 'toCity')"
       />
       <tui-icon data-size="m" tuiTooltip="Select destination city"></tui-icon>
-      <tui-data-list-wrapper
+      <tui-data-list
         *tuiTextfieldDropdown
-        [items]="osmKomootToNames()"
-      ></tui-data-list-wrapper>
-      <!-- (itemSelected)="onToCitySelected($event)" -->
+        class="group-list"
+        [ngClass]="{
+          'hide-empty': suggestions.length === 0 && filterHintList.length === 0,
+        }"
+      >
+        <tui-opt-group *ngIf="filterHintList.length > 0">
+          <button
+            class="option-button option-valid-button"
+            *ngFor="let item of filterHintList"
+            tuiOption
+            [value]="item"
+          >
+            {{ item }}
+          </button>
+        </tui-opt-group>
+        <tui-opt-group *ngIf="suggestions.length > 0">
+          <button
+            class="option-button"
+            *ngFor="let item of getHintListFromServer()"
+            tuiOption
+            [value]="item"
+          >
+            {{ item }}
+          </button>
+        </tui-opt-group>
+      </tui-data-list>
     </tui-textfield>
   </div>
 

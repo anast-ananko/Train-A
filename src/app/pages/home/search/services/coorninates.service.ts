@@ -4,7 +4,7 @@ import { Observable, map } from 'rxjs';
 import {
   PhotonResponse,
   parsePhotonResponse,
-  // Suggestion,
+  Suggestion,
 } from './osm.response.parser';
 
 @Injectable({
@@ -15,7 +15,7 @@ export class CoordinatesService {
 
   constructor(private readonly http: HttpClient) {}
 
-  searchCity(query: string): Observable<unknown> {
+  searchCity(query: string): Observable<Suggestion[]> {
     return this.http
       .get<PhotonResponse>(`${this.photonApiUrl}${query}`)
       .pipe(map((response) => parsePhotonResponse(response)));

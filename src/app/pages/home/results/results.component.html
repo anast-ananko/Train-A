@@ -20,13 +20,15 @@
     ></app-results-item>
   }
 } @else {
-  @if (searchResponse) {
-    <div class="no-trains-found">
-      <tui-icon
-        class="no-train-icon"
-        icon="@tui.material.filled.railway_alert"
-      ></tui-icon>
-      No trains found for the selected date.
-    </div>
-  }
+  <div class="no-trains-found">
+    <tui-icon
+      class="no-train-icon"
+      icon="@tui.material.filled.railway_alert"
+    ></tui-icon>
+    {{
+      searchResponse
+        ? "No trains found"
+        : "Unfortunately, our trains do not travel on this route.\nTry a different search term"
+    }}
+  </div>
 }

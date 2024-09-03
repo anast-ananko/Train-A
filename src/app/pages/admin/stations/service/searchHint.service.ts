@@ -6,7 +6,10 @@ import {
   Station,
   ApiStation,
   MatchStationData,
-  ArcgisResponse,
+  ArcgisAddress,
+  ArcgisLocation,
+  PhotonResponse,
+  Suggestion,
 } from '../stations.model';
 import { IndexDBService } from './indexDB.service';
 
@@ -40,11 +43,36 @@ export class SearchHintService {
     return matchName || name;
   }
 
-  private async getCityNameArcgis(
+  getLocation(name?: string): Suggestion | undefined {
+    if (!this.stationHintMap || !name) return undefined;
+    const values = Array.from(this.stationHintMap.values());
+    for (let i = 0; i < this.stationHintMap.size - 1; i++) {
+      const station = values[i];
+      if (station.matchName === name)
+        return {
+          name,
+          lat: station.lat,
+          lng: station.lng,
+        };
+    }
+    const keys = Array.from(this.stationHintMap.keys());
+    for (let i = 0; i < this.stationHintMap.size - 1; i++) {
+      const station = this.stationHintMap.get(keys[i]);
+      if (station && keys[i] === name)
+        return {
+          name,
+          lat: station.lat,
+          lng: station.lng,
+        };
+    }
+    return undefined;
+  }
+
+  async getCityNameArcgis(
     lat: number,
     lon: number,
-  ): Promise<FetchResult<ArcgisResponse>> {
-    return this.fetchClient.fetch<ArcgisResponse>(
+  ): Promise<FetchResult<ArcgisAddress>> {
+    return this.fetchClient.fetch<ArcgisAddress>(
       'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode',
       {
         params: {
@@ -56,6 +84,87 @@ export class SearchHintService {
         },
       },
     );
+  }
+
+  async getLocationArcgis(searchQuery: string): Promise<Suggestion[]> {
+    return this.fetchClient
+      .fetch<ArcgisLocation>(
+        'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates',
+        {
+          params: {
+            f: 'json',
+            SingleLine: searchQuery,
+            outFields: 'Match_addr,Addr_type',
+            maxLocations: 10,
+            outSR: '4326',
+          },
+        },
+      )
+      .then((result) => {
+        if (result.data) {
+          const { data } = result;
+          const uniqueResults = Array.from(
+            new Set(data.candidates.map((candidate) => candidate.address)),
+          )
+            .map((address) =>
+              data.candidates.find(
+                (candidate) => candidate.address === address,
+              ),
+            )
+            .filter(
+              (candidate): candidate is ArcgisLocation['candidates'][0] =>
+                candidate !== undefined,
+            );
+          return uniqueResults
+            .sort((a, b) => (b?.score ?? 0) - (a?.score ?? 0))
+            .map((candidate) => {
+              return {
+                name: candidate.address,
+                lat: candidate.location.y,
+                lng: candidate.location.x,
+              };
+            })
+            .slice(0, 5);
+        }
+        console.error(result.error);
+        return [];
+      });
+  }
+
+  async getLocationPhoton(searchQuery: string): Promise<Suggestion[]> {
+    return this.fetchClient
+      .fetch<PhotonResponse>('https://photon.komoot.io/api', {
+        params: { q: searchQuery },
+      })
+      .then((result) => {
+        const suggestions: Suggestion[] = [];
+        if (result.data) {
+          if (result.data.features) {
+            const uniqueNames = new Set<string>();
+            const numberPattern = /\d/;
+            result.data.features.forEach((feature) => {
+              const { name, type } = feature.properties;
+              const { coordinates } = feature.geometry;
+
+              if (
+                (type === 'city' || type === 'town' || type === 'village') &&
+                !uniqueNames.has(name) &&
+                !numberPattern.test(name)
+              ) {
+                uniqueNames.add(name);
+                suggestions.push({
+                  name,
+                  lat: coordinates[0],
+                  lng: coordinates[1],
+                });
+              }
+            });
+          }
+        } else {
+          console.error(result.error);
+        }
+        return suggestions;
+      });
   }
 
   private async getStations(): Promise<FetchResult<ApiStation[]>> {

@@ -1,20 +1,23 @@
-import { CommonModule, DatePipe } from '@angular/common';
 import {
   ChangeDetectorRef,
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
+  OnInit,
 } from '@angular/core';
+import { CommonModule, DatePipe } from '@angular/common';
+import { from } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Router, ActivatedRoute } from '@angular/router';
 import {
   NonNullableFormBuilder,
-  FormGroup,
+  FormControl,
   ReactiveFormsModule,
   Validators,
   FormsModule,
 } from '@angular/forms';
 import { TuiIcon, TuiTextfield, TuiError } from '@taiga-ui/core';
-
 import {
   TuiChevron,
   TuiDataListWrapper,
@@ -30,15 +33,23 @@ import {
 } from '@taiga-ui/legacy';
 
 import { TuiDay, TuiTime } from '@taiga-ui/cdk';
-// import { TrainSearchResponse, TrainSearchRequest } from './search.models';
-import { CoordinatesService } from './services/coorninates.service';
-import { Suggestion } from './services/osm.response.parser';
+import { HintComponent } from '../hint/hint.component';
 import { SearchService } from './services/search.service';
+import { SearchHintService } from '../../admin/stations/service/searchHint.service';
+import { Suggestion } from '../../admin/stations/stations.model';
+
+interface SearchForm {
+  fromCity: FormControl<string>;
+  toCity: FormControl<string>;
+  travelDate: FormControl<TuiDay | null>;
+  travelTime: FormControl<TuiTime | null>;
+}
 
 @Component({
   selector: 'app-search',
   standalone: true,
   imports: [
+    HintComponent,
     DatePipe,
     CommonModule,
     FormsModule,
@@ -46,6 +57,7 @@ import { SearchService } from './services/search.service';
     TuiInputTimeModule,
     // TuiTextfieldControllerModule,
     ReactiveFormsModule,
+    // TuiButton,
     TuiTextfield,
     TuiIcon,
     TuiChevron,
@@ -60,18 +72,10 @@ import { SearchService } from './services/search.service';
   providers: [DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SearchComponent {
-  searchForm: FormGroup;
-  filteredFromCities: string[] = [];
-  filteredToCities: string[] = [];
-  osmKomootFromObjs: Suggestion[] = [];
-  osmKomootToObjs: Suggestion[] = [];
-  osmKomootFromNames = (): string[] =>
-    this.osmKomootFromObjs.map((item) => item.name);
-
-  osmKomootToNames = (): string[] =>
-    this.osmKomootToObjs.map((item) => item.name);
-
+export class SearchComponent implements OnInit {
+  suggestions: Suggestion[] = [];
+  hintList: string[] = [];
+  filterHintList: string[] = [];
   private readonly nowDate = new Date();
   today = new TuiDay(
     this.nowDate.getFullYear(),
@@ -81,95 +85,140 @@ export class SearchComponent {
 
   protected timeItems1 = tuiCreateTimePeriods();
 
+  searchForm = this.fb.group<SearchForm>({
+    fromCity: this.fb.control('', Validators.required),
+    toCity: this.fb.control('', Validators.required),
+    travelDate: this.fb.control(null),
+    travelTime: this.fb.control(null),
+  });
+
   constructor(
     private readonly fb: NonNullableFormBuilder,
     private readonly datePipe: DatePipe,
-    private readonly coordinatesService: CoordinatesService,
     private readonly cdr: ChangeDetectorRef,
     private readonly searchService: SearchService,
-  ) {
-    this.searchForm = this.fb.group({
-      fromCity: ['', Validators.required],
-      toCity: ['', Validators.required],
-      travelDate: this.fb.control<TuiDay | null>(null, Validators.required),
-      travelTime: this.fb.control<TuiTime | null>(null),
-    });
+    private readonly searchHintService: SearchHintService,
+    private readonly destroyRef: DestroyRef,
+    private readonly route: ActivatedRoute,
+    private readonly router: Router,
+  ) {}
 
-    this.searchForm
-      .get('travelDate')
-      ?.valueChanges.pipe(takeUntilDestroyed())
+  calcFilterHintList(value: string, cName: 'fromCity' | 'toCity'): void {
+    this.filterHintList = this.hintList.filter((city) =>
+      city.toLowerCase().includes(value.toLowerCase()),
+    );
+    if (!value) setTimeout(() => this.searchForm.get(cName)?.markAsUntouched());
+  }
+
+  getHintListFromServer(): string[] {
+    return this.suggestions.map((item) => item.name);
+  }
+
+  placeText(value: string): void {
+    const { fromCity, toCity } = this.searchForm.controls;
+    const emptyControl = [fromCity, toCity].find((val) => !val.value);
+    if (emptyControl) {
+      emptyControl.setValue(value);
+      return;
+    }
+    console.log(emptyControl);
+    toCity.setValue(value);
+  }
+
+  ngOnInit(): void {
+    this.searchHintService.hintSubject
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((hintData) => {
+        this.hintList = hintData;
+      });
+
+    this.searchForm.controls.travelDate.valueChanges
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((selectedDate: TuiDay | null) => {
         this.updateTimeOptions(selectedDate);
         this.resetTravelTime();
       });
 
-    this.initCityAutocomplete();
-  }
+    const setSuggestions = (result: Suggestion[]): void => {
+      try {
+        this.suggestions = result;
+        this.cdr.markForCheck();
+      } catch {
+        // do nothing
+      }
+    };
 
-  // Handle "From" city input with debounce
-  private initCityAutocomplete(): void {
-    this.searchForm
-      .get('fromCity')
-      ?.valueChanges.pipe(
+    this.searchForm.controls.fromCity.valueChanges
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
         debounceTime(300),
         distinctUntilChanged(),
         switchMap((query) =>
-          this.coordinatesService.searchCity(query as string),
+          from(this.searchHintService.getLocationPhoton(query)),
         ),
-        takeUntilDestroyed(),
       )
-      .subscribe((result) => {
-        try {
-          this.osmKomootFromObjs = result as Suggestion[];
-          this.cdr.markForCheck();
-        } catch {
-          // do nothing
-        }
-        console.log(result);
-      });
+      .subscribe((result) => setSuggestions(result));
 
-    // Handle "To" city input with debounce
-    this.searchForm
-      .get('toCity')
-      ?.valueChanges.pipe(
+    this.searchForm.controls.toCity.valueChanges
+      .pipe(
+        takeUntilDestroyed(this.destroyRef),
         debounceTime(300),
         distinctUntilChanged(),
         switchMap((query) =>
-          this.coordinatesService.searchCity(query as string),
+          from(this.searchHintService.getLocationPhoton(query)),
         ),
-        takeUntilDestroyed(),
       )
-      .subscribe((result) => {
-        try {
-          this.osmKomootToObjs = result as Suggestion[];
-          this.cdr.markForCheck();
-        } catch {
-          // do nothing
+      .subscribe((result) => setSuggestions(result));
+
+    this.route.queryParams
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((queryParams) => {
+        const fromCity = queryParams['from'];
+        const toCity = queryParams['to'];
+        if (fromCity && toCity) {
+          this.searchForm.patchValue({
+            fromCity,
+            toCity,
+          });
         }
-        console.log(result);
+        const { date } = queryParams;
+        if (date) {
+          const dateObj = new Date(Number(date));
+          const tuidateObj = new TuiDay(
+            dateObj.getFullYear(),
+            dateObj.getMonth(),
+            dateObj.getDate(),
+          );
+          this.searchForm.controls.travelDate.setValue(tuidateObj);
+          if (queryParams['tm'] === 'true') {
+            const tuitimeObj = new TuiTime(
+              dateObj.getHours(),
+              dateObj.getMinutes(),
+            );
+            this.searchForm.controls.travelTime.setValue(tuitimeObj);
+          } else {
+            this.searchForm.controls.travelTime.setValue(null);
+          }
+        }
+        if (fromCity && toCity) {
+          setTimeout(() => this.onSubmit(), 200);
+        } else {
+          const { controls } = this.searchForm;
+          if (controls.fromCity.value) controls.fromCity.setValue('');
+          if (controls.toCity.value) controls.toCity.setValue('');
+          if (controls.travelDate.value) {
+            controls.travelTime.setValue(null);
+            controls.travelDate.setValue(null);
+          }
+        }
       });
-  }
-
-  onFromCityInput(event: Event): void {
-    const inputElement = event.target as HTMLInputElement;
-    const query = inputElement.value;
-    this.searchForm.patchValue({ fromCity: query });
-  }
-
-  onToCityInput(event: Event): void {
-    const inputElement = event.target as HTMLInputElement;
-    const query = inputElement.value;
-    this.searchForm.patchValue({ toCity: query });
   }
 
   // Swap the values of "From" and "To" cities
   swapCities(): void {
-    const fromCity = this.searchForm.get('fromCity')?.value;
-    const toCity = this.searchForm.get('toCity')?.value;
-
     this.searchForm.patchValue({
-      fromCity: toCity,
-      toCity: fromCity,
+      fromCity: this.searchForm.controls.toCity.value,
+      toCity: this.searchForm.controls.fromCity.value,
     });
   }
 
@@ -212,63 +261,78 @@ export class SearchComponent {
   onSubmit(): void {
     const formValue = this.searchForm.value;
 
-    // const fromTemp = [73.64626152968768, -8.595388294039594];
-    // const toTemp = [73.16609124158211, 172.79673271018657];
-    const { travelDate } = formValue;
-    const { travelTime } = formValue;
-    const dateObj = travelDate
-      ? new Date(
-          travelDate.year,
-          travelDate.month,
-          travelDate.day,
-          travelTime?.hours || 0,
-          travelTime?.minutes || 0,
-        )
-      : undefined;
+    const promises: Promise<Suggestion | undefined>[] = [];
 
-    const formattedTime = dateObj ? dateObj.toISOString() : undefined;
-    const request = {
-      // fromLatitude: fromTemp[0],
-      // fromLongitude: fromTemp[1],
-      // toLatitude: toTemp[0],
-      // toLongitude: toTemp[1],
-      fromLatitude: SearchComponent.getLatitude(
-        formValue.fromCity,
-        this.osmKomootFromObjs,
-      ),
-      fromLongitude: SearchComponent.getLongitude(
-        formValue.fromCity,
-        this.osmKomootFromObjs,
-      ),
-      toLatitude: SearchComponent.getLatitude(
-        formValue.toCity,
-        this.osmKomootToObjs,
-      ),
-      toLongitude: SearchComponent.getLongitude(
-        formValue.toCity,
-        this.osmKomootToObjs,
-      ),
-      time: formattedTime,
+    const pushPromise = (frmValue: string | undefined): void => {
+      const baseCity = this.searchHintService.getLocation(frmValue);
+      if (!baseCity && frmValue) {
+        const fromCityPromise = this.searchHintService
+          .getLocationPhoton(frmValue)
+          .then((res1) => {
+            const [city1] = res1;
+            if (!city1) {
+              return this.searchHintService
+                .getLocationArcgis(frmValue)
+                .then((res2) => {
+                  const [city2] = res2;
+                  return city2;
+                });
+            }
+            return city1;
+          });
+        promises.push(fromCityPromise);
+      } else {
+        promises.push(Promise.resolve(baseCity));
+      }
     };
+    pushPromise(formValue.fromCity);
+    pushPromise(formValue.toCity);
 
-    console.log('>>>>>request', request);
+    Promise.all(promises)
+      .then(([fromCity, toCity]) => {
+        if (fromCity && toCity) {
+          const { travelDate, travelTime } = formValue;
+          const dateObj = travelDate
+            ? new Date(
+                travelDate.year,
+                travelDate.month,
+                travelDate.day,
+                travelTime?.hours || 0,
+                travelTime?.minutes || 0,
+              )
+            : undefined;
 
-    this.searchService.getSearchResults(request).then((result) => {
-      console.log('Search Results:', result);
-    });
+          // const formattedTime = dateObj ? { time: dateObj.toISOString() } : {};
+          const formattedTime = dateObj ? { time: dateObj.getTime() } : {};
 
-    this.searchService.getCarriages().then((carriages) => {
-      console.log('Carriage Results:', carriages);
-    });
-  }
+          const request = {
+            fromLatitude: fromCity.lat,
+            fromLongitude: fromCity.lng,
+            toLatitude: toCity.lat,
+            toLongitude: toCity.lng,
+            ...formattedTime,
+          };
+          // console.log('>>', request);
+          this.searchService.getSearchResults(request).then((result) => {
+            this.router.navigate(['/'], {
+              queryParams: {
+                from: fromCity.name,
+                to: toCity.name,
+                ...(dateObj
+                  ? { date: dateObj.getTime(), tm: !!travelTime?.hours }
+                  : {}),
+              },
+            });
 
-  private static getLatitude(city: string, suggestions: Suggestion[]): number {
-    const suggestion = suggestions.find((item) => item.name === city);
-    return suggestion ? suggestion.coordinates[1] : 0;
-  }
-
-  private static getLongitude(city: string, suggestions: Suggestion[]): number {
-    const suggestion = suggestions.find((item) => item.name === city);
-    return suggestion ? suggestion.coordinates[0] : 0;
+            console.log('Search Results:', result);
+          });
+          this.searchService.getCarriages().then((carriages) => {
+            console.log('Carriage Results:', carriages);
+          });
+        }
+      })
+      .catch((error) => {
+        console.error('Error:', error);
+      });
   }
 }

@@ -2,11 +2,20 @@
   {{ hintFirstSentence }}
   {{ hintContent ? ":" : "!" }}
 </div>
-@if (hintContent) {
+@if (hintContent.length) {
   <tui-elastic-container class="city-map">
-    {{ getHintText() }}
-    <button tuiLink (click)="toggle()" class="elastic-button">
-      Show {{ showMore ? "less" : "more" }}
-    </button>
+    @for (item of getHintText(); track $index) {
+      <span class="hint-button">
+        <button (click)="emitSelected($event)">
+          {{ item }}
+        </button>
+        {{ $last && !showMore ? "..." : !$last ? "," : "\u00A0" }}</span
+      >
+    }
+    @if (showMoreShow) {
+      <button tuiLink (click)="toggle()" class="elastic-button">
+        Show {{ showMore ? "less" : "more" }}
+      </button>
+    }
   </tui-elastic-container>
 }
