@@ -46,7 +46,9 @@
             "exceptMethods": [
               "transform",
               "intercept",
-              "calculateTripDuration"
+              "calculateTripDuration",
+              "getToday",
+              "getSegmentForStation"
             ],
             "enforceForClassFields": false
           }

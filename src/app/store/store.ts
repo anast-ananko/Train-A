@@ -11,6 +11,7 @@ import { Status, StoreState, UserData } from './store-types';
 import { StorageService } from '../core/services/storage.service';
 import { Carriage } from '../shared/models/carriage';
 import { TrainRoute } from '../shared/models/trainRoute';
+import { RideSchedule, Route, Segment } from '../shared/models/ride.model';
 
 const storageKeys = {
   token: 'token-7a52ea2e',
@@ -23,6 +24,12 @@ const initialState: StoreState = {
   carriages: [],
   routes: [],
   usersWithOrders: [],
+  routeDetails: {
+    id: -1,
+    path: [],
+    carriages: [],
+    schedule: [],
+  },
 };
 
 export const Store = signalStore(
@@ -78,6 +85,47 @@ export const Store = signalStore(
             order.id === orderId ? { ...order, status: newStatus } : order,
           ),
         })),
+      }));
+    },
+    updateRouteDetails(ridesSchedule: Route): void {
+      patchState(store, (state) => ({
+        ...state,
+        routeDetails: ridesSchedule,
+      }));
+    },
+    addNewRideToState(newRide: RideSchedule): void {
+      patchState(store, (state) => ({
+        ...state,
+        routeDetails: {
+          ...state.routeDetails,
+          schedule: [...state.routeDetails.schedule, newRide],
+        },
+      }));
+    },
+    updateRide(rideId: number, updatedRideSegments: Segment[]): void {
+      patchState(store, (state) => ({
+        ...state,
+        routeDetails: {
+          ...state.routeDetails,
+          schedule: [...state.routeDetails.schedule].map((ride) => {
+            return {
+              ...ride,
+              segments:
+                ride.rideId === rideId ? updatedRideSegments : ride.segments,
+            };
+          }),
+        },
+      }));
+    },
+    deleteRide(rideId: number): void {
+      patchState(store, (state) => ({
+        ...state,
+        routeDetails: {
+          ...state.routeDetails,
+          schedule: [...state.routeDetails.schedule].filter(
+            (r) => r.rideId !== rideId,
+          ),
+        },
       }));
     },
   })),

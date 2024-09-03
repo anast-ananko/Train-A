@@ -45,7 +45,6 @@ export const routes: Routes = [
             (m) => m.RoutesComponent,
           ),
       },
-
       {
         path: 'routes/:id',
         loadComponent: () =>
@@ -53,7 +52,6 @@ export const routes: Routes = [
             (m) => m.RideComponent,
           ),
       },
-
       { path: '', redirectTo: 'stations', pathMatch: 'full' },
     ],
   },
