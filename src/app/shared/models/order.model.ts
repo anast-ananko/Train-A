@@ -18,6 +18,7 @@ export interface EnrichedOrder extends Order {
   pathNames: string[];
   userSegments: Segments[];
   carriageType: string;
+  carNumber: number;
   price: number;
   stopsTime: string[];
 }

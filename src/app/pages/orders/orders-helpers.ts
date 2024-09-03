@@ -23,7 +23,7 @@ function findCarriageTypeForSeat(
   seatId: number,
   orderCarriages: string[],
   trainCarriages: Carriage[],
-): string {
+): { carriageType: string; carNumber: number } {
   let currentSeatIndex = 0;
 
   for (let i = 0; i < orderCarriages.length; i++) {
@@ -33,12 +33,12 @@ function findCarriageTypeForSeat(
     if (carriage) {
       const totalSeats = calculateTotalSeatsInCarriage(carriage);
       if (seatId <= currentSeatIndex + totalSeats) {
-        return carriage.code;
+        return { carriageType: carriage.name, carNumber: i + 1 };
       }
       currentSeatIndex += totalSeats;
     }
   }
-  return '';
+  return { carriageType: '', carNumber: 0 };
 }
 
 function calculateStopTimes(schedule: Schedule): string[] {
@@ -96,8 +96,11 @@ export function transformOrders(
       trainCarriages,
     );
 
+    const userCarriageName = userCarriageType.carriageType;
+
+    const userCarNumber = userCarriageType.carNumber;
     const ridePrice = slicedSegments.reduce((totalPrice, segment) => {
-      const segmentPrice = segment.price[userCarriageType];
+      const segmentPrice = segment.price[userCarriageName];
       return totalPrice + segmentPrice;
     }, 0);
 
@@ -109,7 +112,8 @@ export function transformOrders(
       stationEndName: stationMap.get(order.stationEnd) || '',
       pathNames: order.path.map((stationId) => stationMap.get(stationId) || ''),
       userSegments: slicedSegments,
-      carriageType: userCarriageType,
+      carriageType: userCarriageName,
+      carNumber: userCarNumber,
       price: ridePrice,
       stopsTime: stopsTimesResult,
     };
