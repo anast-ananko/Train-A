@@ -205,6 +205,6 @@ a {
   min-height: 100vh;
 }
 
-// ::ng-deep tui-root {
-//   height: 100vh;
-// }
+::ng-deep app-root {
+  height: 100% !important;
+}
