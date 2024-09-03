@@ -1,0 +1,39 @@
+@import "./../../../../styles.scss";
+
+.rides-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  height: 100svh;
+}
+
+.ride-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0px 0px 9px 0px $light-grey;
+
+  & button {
+    width: 6rem;
+  }
+}
+
+.create-ride-btn {
+  margin: 0 1rem 1rem 1rem;
+  width: 6rem;
+}
+
+.title {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.back-btn {
+  width: 2rem;
+  background-color: $color-primary-0;
+}

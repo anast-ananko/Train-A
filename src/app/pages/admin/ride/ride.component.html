@@ -1,1 +1,66 @@
-<p>{{ id }}</p>
+<div class="title">
+  <a [routerLink]="['/admin/routes']">
+    <button appearance="primary" size="s" tuiButton class="back-btn">
+      <tui-icon
+        class="route-icon"
+        icon="@tui.material.filled.keyboard_return"
+      /></button
+  ></a>
+  <h2>Route: {{ routeId }}</h2>
+</div>
+<button
+  appearance="accent"
+  size="s"
+  tuiButton
+  class="create-ride-btn"
+  (click)="onCreateClick()"
+>
+  Create Ride
+</button>
+<div class="rides-wrapper">
+  @for (ride of rides(); track ride.rideId) {
+    <div class="ride-wrapper">
+      <h3>Ride: {{ ride.rideId }}</h3>
+      <button
+        class="ride-btn"
+        appearance="outline"
+        iconEnd="@tui.chevron-down"
+        size="s"
+        tuiButton
+        (click)="toggle(ride.rideId)"
+      >
+        Ride Details
+      </button>
+      @if (ride.segments[0].time[0] > getToday()) {
+        <button
+          class="delete-btn"
+          appearance="accent"
+          size="s"
+          tuiButton
+          (click)="onDeleteRideClick(ride.rideId)"
+        >
+          Delete Ride
+        </button>
+      }
+    </div>
+    <tui-expand [expanded]="isExpanded(ride.rideId)">
+      <ng-template tuiExpandContent>
+        @for (station of path(); let i = $index; track station) {
+          <app-station-card
+            [rideId]="ride.rideId"
+            [stationIndex]="i"
+            [stationId]="station"
+            [stationMap]="stationMap"
+            [carriageMap]="carriageMap"
+            [carriages]="routeCarriages()"
+            [segment]="getSegmentForStation(i, ride.segments, path())"
+            [departureTime]="getTimesForStation(i, ride.segments).departure"
+            [arrivalTime]="getTimesForStation(i, ride.segments).arrival"
+            [isFirst]="getTimesForStation(i, ride.segments).isFirst"
+            [isLast]="getTimesForStation(i, ride.segments).isLast"
+          ></app-station-card>
+        }
+      </ng-template>
+    </tui-expand>
+  }
+</div>

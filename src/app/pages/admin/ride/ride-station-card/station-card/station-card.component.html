@@ -1,0 +1,110 @@
+<div class="station-wrapper">
+  <div class="time-block-wrapper">
+    <div>
+      <b>{{ stationName() }}</b>
+    </div>
+
+    <form [formGroup]="stationForm">
+      <div class="time-block">
+        @if (!isFirst()) {
+          <div>
+            Arrival:
+
+            @if (!isEditing.time) {
+              {{ arrivalTime() | date: "HH:mm, MMM,d" : "UTC" }}
+            } @else {
+              <tui-input-date-time
+                formControlName="arrivalTime"
+                timeMode="HH:MM"
+              >
+              </tui-input-date-time>
+            }
+          </div>
+        }
+        @if (!isLast()) {
+          <div>
+            Departure:
+
+            @if (!isEditing.time) {
+              {{ departureTime() | date: "HH:mm, MMM,d" : "UTC" }}
+            } @else {
+              <tui-input-date-time
+                formControlName="departureTime"
+                timeMode="HH:MM"
+              >
+              </tui-input-date-time>
+            }
+          </div>
+        }
+      </div>
+      @if (!isEditing.time) {
+        <button
+          appearance="destructive"
+          size="s"
+          tuiButton
+          class="edit-price-btn"
+          (click)="toggleEdit('time')"
+        >
+          <tui-icon class="route-icon" icon="@tui.material.filled.edit" />
+        </button>
+      } @else {
+        <button
+          appearance="destructive"
+          size="s"
+          tuiButton
+          class="edit-price-btn"
+          (click)="onSaveClick('time')"
+        >
+          <tui-icon class="route-icon" icon="@tui.material.filled.save" />
+        </button>
+      }
+    </form>
+  </div>
+
+  @if (!isLast()) {
+    <div class="price-block">
+      @if (!isEditing.price) {
+        <button
+          appearance="destructive"
+          size="s"
+          tuiButton
+          class="edit-price-btn"
+          (click)="toggleEdit('price')"
+        >
+          <tui-icon class="route-icon" icon="@tui.material.filled.edit" />
+        </button>
+      } @else {
+        <button
+          appearance="destructive"
+          size="s"
+          tuiButton
+          class="edit-price-btn"
+          (click)="onSaveClick('price')"
+        >
+          <tui-icon class="route-icon" icon="@tui.material.filled.save" />
+        </button>
+      }
+      <form [formGroup]="stationForm">
+        <div formArrayName="price" class="type">
+          <b>Price:</b>
+          @for (control of getPrice().controls; let i = $index; track control) {
+            <div [formGroupName]="i">
+              @if (!isEditing.price) {
+                {{ getCarriageName(control.get("key")?.value) }}: ${{
+                  control.get("value")?.value
+                }}
+              } @else {
+                <tui-input-number
+                  formControlName="value"
+                  [tuiTextfieldPrefix]="'USD' | tuiCurrency"
+                >
+                  {{ getCarriageName(control.get("key")?.value) }}
+                </tui-input-number>
+              }
+            </div>
+          }
+        </div>
+      </form>
+    </div>
+  }
+</div>

@@ -1,0 +1,68 @@
+@import "./../../../../../../styles.scss";
+:host {
+  display: flex;
+  gap: 2rem;
+}
+.station-wrapper {
+  display: flex;
+  width: 100%;
+  gap: 10%;
+  padding: 0 1rem;
+  flex-wrap: nowrap;
+}
+
+form {
+  display: flex;
+}
+
+.time-block-wrapper {
+  display: flex;
+  align-items: baseline;
+  gap: 2rem;
+}
+
+.time-block {
+  width: 15rem;
+}
+
+.edit-time-btn,
+.edit-price-btn {
+  width: 2rem;
+}
+
+.edit-price-btn {
+  align-self: flex-end;
+}
+
+.price-block {
+  box-sizing: border-box;
+  padding-top: 3rem;
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.type {
+  width: 10rem;
+}
+
+@media (max-width: 767px) {
+  .station-wrapper {
+    flex-wrap: wrap;
+    flex-direction: column;
+  }
+
+  .time-block {
+    width: unset;
+  }
+  .type {
+    width: unset;
+  }
+
+  .price-block {
+    padding-top: unset;
+  }
+
+  .time-block-wrapper {
+    margin: 10px 0;
+  }
+}
