@@ -49,7 +49,8 @@
           *ngFor="let price of prices | keyvalue"
         >
           <span class="price-text"
-            >{{ price.key }}: {{ price.value | currency }}</span
+            >{{ details.carClassNames[price.key] }}:
+            {{ price.value | currency }}</span
           >
           <ng-container *ngFor="let seat of details.availableSeats">
             <ng-container *ngIf="seat.carriageName === price.key">
@@ -61,7 +62,7 @@
         </button>
         <!-- </a> -->
       </div>
-      <button class="route-button" (click)="showDialog(template, details)">
+      <button class="route-button" (click)="stationsRequest(schedule)">
         <tui-icon
           class="train-icon btn"
           icon="@tui.material.filled.train"

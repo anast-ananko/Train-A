@@ -7,6 +7,7 @@ import {
   SearchResponse,
   CarriagesResponse,
   RideDetailsResponse,
+  StationResponse,
 } from '../search.models';
 
 @Injectable({
@@ -22,6 +23,10 @@ export class SearchService {
   private readonly rideDetailsSubject =
     new BehaviorSubject<RideDetailsResponse | null>(null);
 
+  private readonly stationSubject = new BehaviorSubject<StationResponse | null>(
+    null,
+  );
+
   searchResults$: Observable<SearchResponse | null> =
     this.searchResultsSubject.asObservable();
 
@@ -30,6 +35,9 @@ export class SearchService {
 
   rideDetails$: Observable<RideDetailsResponse | null> =
     this.rideDetailsSubject.asObservable();
+
+  statiosResults$: Observable<StationResponse | null> =
+    this.stationSubject.asObservable();
 
   constructor(private readonly fetchClient: FetchClient) {}
 
@@ -85,5 +93,20 @@ export class SearchService {
     }
 
     return carriages;
+  }
+
+  async getStations(): Promise<FetchResult<StationResponse>> {
+    const result = await this.fetchClient.fetch<StationResponse>(
+      `/api/station`,
+      {
+        method: 'GET',
+      },
+    );
+    if (result && result.data) {
+      this.stationSubject.next(result.data);
+    } else {
+      this.stationSubject.next(null);
+    }
+    return result;
   }
 }

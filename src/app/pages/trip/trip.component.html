@@ -55,7 +55,8 @@
           *ngFor="let price of prices | keyvalue"
         >
           <span class="price-text"
-            >{{ price.key }}: {{ price.value | currency }}</span
+            >{{ segmentDetails.carClassNames[price.key] }}:
+            {{ price.value | currency }}</span
           >
           <ng-container *ngFor="let seat of segmentDetails.availableSeats">
             <ng-container *ngIf="seat.carriageName === price.key">
@@ -67,7 +68,19 @@
         </button>
       </div>
     </div>
-    <app-carriage-diagram />
+    <div *ngFor="let carriage of carriagesResults; let i = index">
+      <app-carriage-diagram
+        [carriage]="carriage"
+        [occupiedSeats]="occupiedSeats"
+        [carriageName]="carriage.code"
+      ></app-carriage-diagram>
+    </div>
+
+    <!-- <app-carriage-diagram
+      [carriage]="carriagesResults[carIndex || 0]"
+      [carriageName]="selectedCar || ''"
+      [occupiedSeats]="segmentDetails.occupiedSeats || []"
+    ></app-carriage-diagram> -->
     <div class="legend">
       <strong>Legend</strong>
       <div class="legend-seat-wrapper">
@@ -91,8 +104,24 @@
         </div>
         <p>Selected</p>
       </div>
+      <div class="buy-wrapper">
+        <div class="total-price-text">
+          {{
+            selectedCar !== null && selectedCar !== undefined
+              ? segmentDetails.carClassNames[selectedCar]
+              : "N/A"
+          }}
+          {{
+            selectedCar
+              ? (segmentDetails.totalPrices[selectedCar] | currency)
+              : "N/A"
+          }}
+        </div>
+        <button class="reserve-button" (click)="reserveSeat()">Reserve</button>
+      </div>
     </div>
   </div>
+
   <ng-template #template let-data="data" let-observer>
     <div class="route-details">
       <div class="header">

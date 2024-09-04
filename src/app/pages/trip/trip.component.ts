@@ -31,6 +31,7 @@ import {
   getFormattedDate,
   getDuration,
 } from '../../shared/helpers/date-utils';
+import { Store } from '../../store/store';
 
 @Component({
   selector: 'app-trip',
@@ -48,17 +49,23 @@ export class TripComponent implements OnInit, OnDestroy {
   toStationId: number | null = null;
   schedule: Schedule | null = null;
   segmentDetails: SegmentDetails | null = null;
+  carClassName: string | null = null;
   fromCity: string = '';
   toCity: string = '';
+  occupiedSeats: number[] = [];
   searchResponse: SearchResponse | null = null;
   carriagesResults: Carriage[] = [];
   routeId: number | null = null;
   selectedCar: string | null = null;
+  carIndex: number | null = null;
 
   private readonly destroy$ = new Subject<void>();
   getFormattedTime = getFormattedTime;
   getFormattedDate = getFormattedDate;
   getDuration = getDuration;
+  carriageNumber: number = 0;
+
+  private readonly store = inject(Store);
 
   constructor(
     private readonly searchService: SearchService,
@@ -70,6 +77,12 @@ export class TripComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
+    this.searchService.getCarriages().then((car) => {
+      if (car.data) {
+        this.carriagesResults = car.data;
+        this.cdr.detectChanges();
+      }
+    });
     this.detailService.detailSubject
       .pipe(takeUntil(this.destroy$))
       .subscribe((details) => {
@@ -88,12 +101,39 @@ export class TripComponent implements OnInit, OnDestroy {
       this.toStationId = to || null;
       this.selectedCar = car;
 
+      this.carIndex = this.findCarIndex(this.selectedCar);
+
+      this.carIndex = this.carriagesResults.findIndex(
+        (c) => c.code === this.selectedCar,
+      );
+
       if (rideId) {
         this.searchService.getRideDetails(rideId);
       } else {
         this.router.navigate(['/404']);
       }
     });
+
+    // this.rideDetails$
+    //   .pipe(takeUntil(this.destroy$))
+    //   .subscribe((rideDetails) => {
+    //     if (rideDetails) {
+    //       this.carriagesResults = this.getOrderedCarriages(
+    //         rideDetails.carriages,
+    //       );
+    //       this.cdr.markForCheck();
+    //     }
+    //   });
+  }
+
+  // getOrderedCarriages(): Carriage[] {
+  //   return this.carriagesResults.sort((a, b) => {
+  //     return this.carriages.indexOf(a.code) - this.carriages.indexOf(b.code);
+  //   });
+  // }
+
+  findCarIndex(selectedCar: string | null): number {
+    return this.carriagesResults.findIndex((c) => c.code === selectedCar);
   }
 
   goBack(): void {
@@ -102,7 +142,12 @@ export class TripComponent implements OnInit, OnDestroy {
 
   onSelectCar(car: string): void {
     this.selectedCar = car;
+    this.carIndex = this.findCarIndex(this.selectedCar);
     this.cdr.markForCheck();
+  }
+
+  reserveSeat(): void {
+    console.log(this.reserveSeat);
   }
 
   ngOnDestroy(): void {

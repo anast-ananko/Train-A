@@ -1,14 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Input,
+  OnChanges,
+} from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core';
 import { Seat, Row } from './carriage-diagram.component.models';
+import { Carriage } from '../../home/search/search.models';
 
-const TOTAL_ROWS_SECOND_CLASS = 16;
-const TOTAL_ROWS_FIRST_CLASS = 14;
-const LEFT_SEATS_SECOND_CLASS = 2;
-const RIGHT_SEATS_SECOND_CLASS = 3;
-const LEFT_SEATS_FIRST_CLASS = 2;
-const RIGHT_SEATS_FIRST_CLASS = 2;
+// const TOTAL_ROWS_SECOND_CLASS = 16;
+// const TOTAL_ROWS_FIRST_CLASS = 14;
+// const LEFT_SEATS_SECOND_CLASS = 2;
+// const RIGHT_SEATS_SECOND_CLASS = 3;
+// const LEFT_SEATS_FIRST_CLASS = 2;
+// const RIGHT_SEATS_FIRST_CLASS = 2;
 const FORWARD_ROWS_END = 6;
 const OPPOSITE_ROWS_START = 6;
 const OPPOSITE_ROWS_END = 10;
@@ -21,30 +27,28 @@ const OPPOSITE_ROWS_END = 10;
   styleUrls: ['./carriage-diagram.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CarriageDiagramComponent {
-  rows: Row[] = [];
-  soldSeats: number[] = [3, 7, 12, 15]; // for example
-  selectedSeats: Seat[] = [];
-  classType: 'first' | 'second' = 'second';
+export class CarriageDiagramComponent implements OnChanges {
+  @Input() carriage: Carriage | null = null;
+  @Input() occupiedSeats: number[] = [];
+  @Input() carriageName: string = '';
+  // @Input() carriageNumber: number = 0;
 
-  constructor() {
-    this.initializeSeats();
+  selectedSeats: Seat[] = [];
+  rows: Row[] = [];
+
+  ngOnChanges(): void {
+    if (this.carriage) {
+      this.initializeSeats();
+    }
   }
 
   initializeSeats(): void {
-    const totalRows =
-      this.classType === 'first'
-        ? TOTAL_ROWS_FIRST_CLASS
-        : TOTAL_ROWS_SECOND_CLASS;
-    const leftSeatsCount =
-      this.classType === 'first'
-        ? LEFT_SEATS_FIRST_CLASS
-        : LEFT_SEATS_SECOND_CLASS;
-    const rightSeatsCount =
-      this.classType === 'first'
-        ? RIGHT_SEATS_FIRST_CLASS
-        : RIGHT_SEATS_SECOND_CLASS;
+    const totalRows = this.carriage!.rows;
+    const leftSeatsCount = this.carriage!.leftSeats;
+    const rightSeatsCount = this.carriage!.rightSeats;
     const seatsPerRow = leftSeatsCount + rightSeatsCount;
+
+    this.rows = [];
 
     for (let i = 0; i < totalRows; i++) {
       const leftSeats: Seat[] = [];
@@ -64,19 +68,21 @@ export class CarriageDiagramComponent {
         leftSeats.push({
           number: seatNumber,
           active: false,
-          sold: this.soldSeats.includes(seatNumber),
+          sold: this.occupiedSeats.includes(seatNumber),
           direction,
         });
       }
+
       for (let j = 0; j < rightSeatsCount; j++) {
         const seatNumber = i * seatsPerRow + j + leftSeatsCount + 1;
         rightSeats.push({
           number: seatNumber,
           active: false,
-          sold: this.soldSeats.includes(seatNumber),
+          sold: this.occupiedSeats.includes(seatNumber),
           direction,
         });
       }
+
       this.rows.push({ left: leftSeats, right: rightSeats });
     }
   }
@@ -88,14 +94,17 @@ export class CarriageDiagramComponent {
   ): void {
     const seat = this.rows[rowIndex][side][seatIndex];
     if (!seat.sold) {
-      seat.active = !seat.active;
-      if (seat.active) {
-        this.selectedSeats.push(seat);
-      } else {
-        this.selectedSeats = this.selectedSeats.filter(
-          (s) => s.number !== seat.number,
-        );
-      }
+      this.rows.forEach((row) => {
+        row.left.forEach((s) => {
+          s.active = false;
+        });
+        row.right.forEach((s) => {
+          s.active = false;
+        });
+      });
+
+      seat.active = true;
+      this.selectedSeats = [seat];
     }
     console.log(this.selectedSeats);
   }

@@ -1,3 +1,5 @@
+import { ApiStation } from '../../admin/stations/stations.model';
+
 export interface SearchRequest {
   fromLatitude: number;
   fromLongitude: number;
@@ -71,7 +73,11 @@ export interface SegmentDetails {
   startTime: string;
   endTime: string;
   totalPrices: { [key: string]: number };
-  availableSeats: { carriageName: string; availableSeats: number }[];
+  availableSeats: {
+    carriageName: string;
+    carClassName: string;
+    availableSeats: number;
+  }[];
   intermediateStations: {
     stationName: string;
     arrivalTime?: string;
@@ -81,4 +87,13 @@ export interface SegmentDetails {
   routeId: number;
   fromCity: string;
   toCity: string;
+  occupiedSeats: number[];
+  carClassNames: { [key: string]: string };
+}
+
+export type StationResponse = ApiStation[];
+
+export interface ConnectedStation {
+  id: number;
+  distance: number;
 }
