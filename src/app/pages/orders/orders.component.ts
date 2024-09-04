@@ -28,6 +28,10 @@ import { Store } from '../../store/store';
 import { FetchClient } from '../../core/services/fetch/fetchClient.service';
 import { OrderService } from '../../core/services/orders/orders.service';
 import { transformOrders } from './orders-helpers';
+import {
+  getFormattedTime,
+  getFormattedDate,
+} from '../../shared/helpers/date-utils';
 
 @Component({
   selector: 'app-orders',
@@ -52,6 +56,9 @@ export class OrdersComponent implements OnInit {
   users: User[] = [];
   usersWithOrders = computed(() => this.store.usersWithOrders());
   usersWithOrdersAreEmpty = false;
+
+  getFormattedTime = getFormattedTime;
+  getFormattedDate = getFormattedDate;
 
   ngOnInit(): void {
     if (this.store.userData().role === 'manager') {
