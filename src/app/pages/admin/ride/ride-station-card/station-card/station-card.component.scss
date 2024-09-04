@@ -21,6 +21,10 @@ form {
   gap: 2rem;
 }
 
+.station-name {
+  width: clamp(1vw, 5rem, 5rem);
+}
+
 .time-block {
   width: 15rem;
 }

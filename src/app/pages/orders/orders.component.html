@@ -29,12 +29,10 @@
             <div class="time-detail-block">
               <div class="departure">
                 <div class="time">
-                  <b>{{
-                    order.userSegments[0].time[0] | date: "HH:mm" : "UTC"
-                  }}</b>
+                  <b>{{ getFormattedTime(order.userSegments[0].time[0]) }}</b>
                 </div>
                 <div class="date">
-                  {{ order.userSegments[0].time[0] | date: "dd,MMMM" }}
+                  {{ getFormattedDate(order.userSegments[0].time[0]) }}
                 </div>
 
                 <div class="city">
@@ -63,14 +61,16 @@
               <div class="arrival">
                 <div class="time">
                   <b>{{
-                    order.userSegments[order.userSegments.length - 1].time[1]
-                      | date: "HH:mm" : "UTC"
+                    getFormattedTime(
+                      order.userSegments[order.userSegments.length - 1].time[1]
+                    )
                   }}</b>
                 </div>
                 <div class="date">
                   {{
-                    order.userSegments[order.userSegments.length - 1].time[1]
-                      | date: "d,MMM"
+                    getFormattedDate(
+                      order.userSegments[order.userSegments.length - 1].time[1]
+                    )
                   }}
                 </div>
                 <div class="city">
@@ -208,8 +208,13 @@
                             <div class="station-wrapper first-station">
                               <div class="finer-text time-block">
                                 {{
-                                  order.schedule.segments[0].time[0]
-                                    | date: "HH:mm  MM.dd" : "UTC"
+                                  getFormattedTime(
+                                    order.schedule.segments[0].time[0]
+                                  ) +
+                                    " " +
+                                    (getFormattedDate(
+                                      order.schedule.segments[0].time[0]
+                                    ) | date: "MM.dd")
                                 }}
                               </div>
                               <div class="station-connection">
@@ -254,16 +259,27 @@
                                   class="inter-station___arrival-time finer-text"
                                 >
                                   {{
-                                    order.schedule.segments[index - 1].time[1]
-                                      | date: "HH:mm  MM.dd" : "UTC"
+                                    getFormattedTime(
+                                      order.schedule.segments[index - 1].time[1]
+                                    ) +
+                                      " " +
+                                      (getFormattedDate(
+                                        order.schedule.segments[index - 1]
+                                          .time[1]
+                                      ) | date: "MM.dd")
                                   }}
                                 </div>
                                 <div
                                   class="inter-station___departure-time finer-text"
                                 >
                                   {{
-                                    order.schedule.segments[index].time[0]
-                                      | date: "HH:mm  MM.dd" : "UTC"
+                                    getFormattedTime(
+                                      order.schedule.segments[index].time[0]
+                                    ) +
+                                      " " +
+                                      (getFormattedDate(
+                                        order.schedule.segments[index].time[0]
+                                      ) | date: "MM.dd")
                                   }}
                                 </div>
                               </div>
@@ -309,8 +325,13 @@
                             <div class="station-wrapper last-station">
                               <div class="time-block finer-text">
                                 {{
-                                  order.schedule.segments[index - 1].time[1]
-                                    | date: "HH:mm  MM.dd" : "UTC"
+                                  getFormattedTime(
+                                    order.schedule.segments[index - 1].time[1]
+                                  ) +
+                                    " " +
+                                    (getFormattedDate(
+                                      order.schedule.segments[index - 1].time[1]
+                                    ) | date: "MM.dd")
                                 }}
                               </div>
                               <div class="station-connection">
