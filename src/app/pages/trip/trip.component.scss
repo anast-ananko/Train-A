@@ -14,7 +14,7 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  height: 100%;
+  min-height: calc(100vh - 5rem);
   max-width: 1800px;
   gap: 20px;
 }
@@ -215,6 +215,7 @@ header{
 }
 
 .legend {
+  margin-top: 10px;
   width: 100%;
   padding: 20px;
   display: flex;
@@ -253,8 +254,40 @@ header{
   color: $completely-white;
 }
 
+.buy-wrapper{
+  // width: 150px;
+  position: fixed;
+  bottom: 50px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  padding: 20px;
+  background-color: $light-grey;
+  border-radius: $border-radius;
+  font-size: $font-size-large;
+}
 
+.total-price-text{
+  font-size: $font-size-large;
+  white-space: nowrap;
+  font-weight: bold;
+  border-bottom: 2px solid $color-primary-3;
+  padding-bottom: 10px;
+}
 
+.reserve-button{
+  padding: 5px 7px;
+  border-radius: $border-radius;
+  color: $medium-white;
+  background-color: $color-primary-2;
+  border: none;
+  font-size: $font-size-large;
+  &:hover{
+    background-color: $color-primary-3;
+  }
+}
 
 
 @media screen and (max-width: 730px) {

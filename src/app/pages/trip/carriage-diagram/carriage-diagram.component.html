@@ -1,51 +1,76 @@
-<div
-  [ngClass]="{
-    'carriage-diagram__wrapper': true,
-    'first-class': classType === 'first',
-    'second-class': classType === 'second',
-  }"
->
-  <div class="left-side">
-    <div
-      *ngFor="let row of rows; let rowIndex = index"
-      [class.extra-margin]="rowIndex >= 6 && rowIndex <= 9"
-      class="row"
-    >
-      <button
-        *ngFor="let seat of row.left; let seatIndex = index"
-        [class.active]="seat.active"
-        [disabled]="seat.sold"
-        (click)="selectSeat(rowIndex, seatIndex, 'left')"
+<div *ngIf="carriage">
+  <h3>{{ carriage.name }}</h3>
+
+  <div class="carriage-diagram__wrapper">
+    <div class="left-side">
+      <div
+        *ngFor="let row of rows; let rowIndex = index"
+        [class.extra-margin]="rowIndex >= 6 && rowIndex <= 9"
+        class="row"
       >
-        <div
-          class="seat-back"
-          [class.backward]="seat.direction === 'backward'"
-        ></div>
-        {{ seat.number }}
-      </button>
+        <button
+          *ngFor="let seat of row.left; let seatIndex = index"
+          [class.active]="seat.active"
+          [disabled]="seat.sold"
+          (click)="selectSeat(rowIndex, seatIndex, 'left')"
+        >
+          <div
+            class="seat-back"
+            [class.backward]="seat.direction === 'backward'"
+          ></div>
+          {{ seat.number }}
+        </button>
+      </div>
     </div>
-  </div>
-  <div class="right-side">
-    <div
-      *ngFor="let row of rows; let rowIndex = index"
-      [class.extra-margin]="rowIndex >= 6 && rowIndex <= 9"
-      class="row"
-    >
-      <button
-        *ngFor="let seat of row.right; let seatIndex = index"
-        [class.active]="seat.active"
-        [disabled]="seat.sold"
-        (click)="selectSeat(rowIndex, seatIndex, 'right')"
+    <div class="right-side">
+      <div
+        *ngFor="let row of rows; let rowIndex = index"
+        [class.extra-margin]="rowIndex >= 6 && rowIndex <= 9"
+        class="row"
       >
-        <div
-          class="seat-back"
-          [class.backward]="seat.direction === 'backward'"
-        ></div>
-        {{ seat.number }}
-      </button>
+        <button
+          *ngFor="let seat of row.right; let seatIndex = index"
+          [class.active]="seat.active"
+          [disabled]="seat.sold"
+          (click)="selectSeat(rowIndex, seatIndex, 'right')"
+        >
+          <div
+            class="seat-back"
+            [class.backward]="seat.direction === 'backward'"
+          ></div>
+          {{ seat.number }}
+        </button>
+      </div>
     </div>
     <div class="wc__wrapper">
       <tui-icon class="wc" icon="@tui.material.filled.wc"></tui-icon>
     </div>
   </div>
+
+  <!-- <div *ngIf="carriage">
+  <h3>{{ carriage.name }}</h3>
+
+  <div class="carriage">
+    <div *ngFor="let row of rows; let rowIndex = index" class="row">
+      <div class="seats-left">
+        <button
+          *ngFor="let seat of row.left; let seatIndex = index"
+          [ngClass]="{ active: seat.active, sold: seat.sold }"
+          (click)="selectSeat(rowIndex, seatIndex, 'left')"
+        >
+          {{ seat.number }}
+        </button>
+      </div>
+      <div class="seats-right">
+        <button
+          *ngFor="let seat of row.right; let seatIndex = index"
+          [ngClass]="{ active: seat.active, sold: seat.sold }"
+          (click)="selectSeat(rowIndex, seatIndex, 'right')"
+        >
+          {{ seat.number }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div> -->
 </div>
