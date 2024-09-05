@@ -34,7 +34,7 @@
                   <b>{{ order.userSegments[0].time[0] | date: "HH:mm" }}</b>
                 </div>
                 <div class="date">
-                  {{ order.userSegments[0].time[0] | date: "dd,MMMM" }}
+                  {{ order.userSegments[0].time[0] | date: "MMMM, dd" }}
                 </div>
 
                 <div class="city">
@@ -70,7 +70,7 @@
                 <div class="date">
                   {{
                     order.userSegments[order.userSegments.length - 1].time[1]
-                      | date: "d,MMM"
+                      | date: "MMMM, dd"
                   }}
                 </div>
                 <div class="city">
