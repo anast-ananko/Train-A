@@ -58,11 +58,14 @@ export function combineTime(control: FormControl): string {
   const [dateObject, timeObject] = control.value;
 
   const { year } = dateObject;
-  const month = String(dateObject.month + 1).padStart(2, '0');
-  const day = String(dateObject.day).padStart(2, '0');
-  const seconds = '00';
-  const milliseconds = '000';
-  const isoString = `${year}-${month}-${day}T${timeObject}:${seconds}.${milliseconds}Z`;
+
+  const { month } = dateObject;
+  const { day } = dateObject;
+
+  const { hours } = timeObject;
+  const { minutes } = timeObject;
+  const date = new Date(year, month, day, hours, minutes);
+  const isoString = date.toISOString();
 
   return isoString;
 }

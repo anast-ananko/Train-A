@@ -11,7 +11,7 @@
             Arrival:
 
             @if (!isEditing.time) {
-              {{ arrivalTime() | date: "HH:mm, MMM,d" : "UTC" }}
+              {{ arrivalTime() | date: "HH:mm, MMM,d" }}
             } @else {
               <tui-input-date-time
                 formControlName="arrivalTime"
@@ -26,7 +26,7 @@
             Departure:
 
             @if (!isEditing.time) {
-              {{ departureTime() | date: "HH:mm, MMM,d" : "UTC" }}
+              {{ departureTime() | date: "HH:mm, MMM,d" }}
             } @else {
               <tui-input-date-time
                 formControlName="departureTime"

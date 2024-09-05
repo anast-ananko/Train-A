@@ -227,9 +227,9 @@ export class StationCardComponent implements OnInit {
   createTimeFormControl(date: Date): FormControl {
     const year = date.getFullYear();
     const month = date.getMonth();
-    const day = date.getUTCDate();
-    const hours = date.getUTCHours();
-    const minutes = date.getUTCMinutes().toString().padStart(2, '0');
+    const day = date.getDate();
+    const hours = date.getHours();
+    const minutes = date.getMinutes().toString().padStart(2, '0');
     // const time = `${hours}:${minutes.toString().padStart(2, '0')}`;
 
     if (this.isFirst() && !this.isLast()) {
