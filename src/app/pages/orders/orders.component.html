@@ -31,9 +31,7 @@
             <div class="time-detail-block">
               <div class="departure">
                 <div class="time">
-                  <b>{{
-                    order.userSegments[0].time[0] | date: "HH:mm" : "UTC"
-                  }}</b>
+                  <b>{{ order.userSegments[0].time[0] | date: "HH:mm" }}</b>
                 </div>
                 <div class="date">
                   {{ order.userSegments[0].time[0] | date: "dd,MMMM" }}
@@ -66,7 +64,7 @@
                 <div class="time">
                   <b>{{
                     order.userSegments[order.userSegments.length - 1].time[1]
-                      | date: "HH:mm" : "UTC"
+                      | date: "HH:mm"
                   }}</b>
                 </div>
                 <div class="date">
@@ -144,7 +142,7 @@
                       <div class="finer-text time-block">
                         {{
                           order.schedule.segments[0].time[0]
-                            | date: "HH:mm  MM.dd" : "UTC"
+                            | date: "HH:mm  MM.dd"
                         }}
                       </div>
                       <div class="station-connection">
@@ -168,7 +166,7 @@
                       <div class="time-block finer-text">
                         {{
                           order.schedule.segments[0].time[1]
-                            | date: "HH:mm  MM.dd" : "UTC"
+                            | date: "HH:mm  MM.dd"
                         }}
                       </div>
                       <div class="station-connection">
@@ -211,7 +209,7 @@
                               <div class="finer-text time-block">
                                 {{
                                   order.schedule.segments[0].time[0]
-                                    | date: "HH:mm  MM.dd" : "UTC"
+                                    | date: "HH:mm  MM.dd"
                                 }}
                               </div>
                               <div class="station-connection">
@@ -257,7 +255,7 @@
                                 >
                                   {{
                                     order.schedule.segments[index - 1].time[1]
-                                      | date: "HH:mm  MM.dd" : "UTC"
+                                      | date: "HH:mm  MM.dd"
                                   }}
                                 </div>
                                 <div
@@ -265,7 +263,7 @@
                                 >
                                   {{
                                     order.schedule.segments[index].time[0]
-                                      | date: "HH:mm  MM.dd" : "UTC"
+                                      | date: "HH:mm  MM.dd"
                                   }}
                                 </div>
                               </div>
@@ -312,7 +310,7 @@
                               <div class="time-block finer-text">
                                 {{
                                   order.schedule.segments[index - 1].time[1]
-                                    | date: "HH:mm  MM.dd" : "UTC"
+                                    | date: "HH:mm  MM.dd"
                                 }}
                               </div>
                               <div class="station-connection">

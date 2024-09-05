@@ -1,3 +1,5 @@
+import { ApiStation } from '../../admin/stations/stations.model';
+
 export interface SearchRequest {
   fromLatitude: number;
   fromLongitude: number;
@@ -97,4 +99,11 @@ export interface SegmentDetails {
 export interface TripResolveData {
   ride: RideDetailsResponse;
   carriages: CarriagesResponse;
+}
+
+export type StationResponse = ApiStation[];
+
+export interface ConnectedStation {
+  id: number;
+  distance: number;
 }

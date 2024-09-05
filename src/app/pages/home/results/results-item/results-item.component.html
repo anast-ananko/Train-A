@@ -62,13 +62,14 @@
         </button>
         <!-- </a> -->
       </div>
-      <button class="route-button" (click)="showDialog(template, details)">
+      <button class="route-button" (click)="stationsRequest(schedule)">
         <tui-icon
           class="train-icon btn"
           icon="@tui.material.filled.train"
         ></tui-icon>
         Route: {{ route?.id }}
       </button>
+      <!-- ------------------------------------------------------------------ -->
       <ng-template #template let-data="data" let-observer>
         <div class="route-details">
           <div class="header">
