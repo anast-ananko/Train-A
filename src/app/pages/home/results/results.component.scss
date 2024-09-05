@@ -22,3 +22,9 @@
   font-size: 40px;
   color: $color-primary-3;
 }
+
+img {
+  width: 70vw;
+  filter: opacity(30%) grayscale(100%);
+  margin-top: 40px;
+}

@@ -1,6 +1,8 @@
-<div *ngIf="carriage">
-  <h3>{{ carriage.name }}</h3>
-
+@if (carriageObj) {
+  <div class="car-label">
+    <h3>{{ carriageObj.name }} ({{ carriageObj.order + 1 }})</h3>
+    <h5>{{ carriageObj.countSeatsAvailable() }} seats</h5>
+  </div>
   <div class="carriage-diagram__wrapper">
     <div class="left-side">
       <div
@@ -10,7 +12,7 @@
       >
         <button
           *ngFor="let seat of row.left; let seatIndex = index"
-          [class.active]="seat.active"
+          [class.active]="seat.active && !clearSeats"
           [disabled]="seat.sold"
           (click)="selectSeat(rowIndex, seatIndex, 'left')"
         >
@@ -30,7 +32,7 @@
       >
         <button
           *ngFor="let seat of row.right; let seatIndex = index"
-          [class.active]="seat.active"
+          [class.active]="seat.active && !clearSeats"
           [disabled]="seat.sold"
           (click)="selectSeat(rowIndex, seatIndex, 'right')"
         >
@@ -46,31 +48,4 @@
       <tui-icon class="wc" icon="@tui.material.filled.wc"></tui-icon>
     </div>
   </div>
-
-  <!-- <div *ngIf="carriage">
-  <h3>{{ carriage.name }}</h3>
-
-  <div class="carriage">
-    <div *ngFor="let row of rows; let rowIndex = index" class="row">
-      <div class="seats-left">
-        <button
-          *ngFor="let seat of row.left; let seatIndex = index"
-          [ngClass]="{ active: seat.active, sold: seat.sold }"
-          (click)="selectSeat(rowIndex, seatIndex, 'left')"
-        >
-          {{ seat.number }}
-        </button>
-      </div>
-      <div class="seats-right">
-        <button
-          *ngFor="let seat of row.right; let seatIndex = index"
-          [ngClass]="{ active: seat.active, sold: seat.sold }"
-          (click)="selectSeat(rowIndex, seatIndex, 'right')"
-        >
-          {{ seat.number }}
-        </button>
-      </div>
-    </div>
-  </div>
-</div> -->
-</div>
+}

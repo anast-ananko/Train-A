@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { ManagerRoleResolver } from './core/guards/manager-role.resolver';
 import { AuthGuard } from './core/guards/auth/auth.guard';
 import { PreventUnauthorizedResolver } from './core/guards/prevent-unauthorized.resolver';
+import { TripResolver } from './core/guards/trip.resolver';
 
 export const routes: Routes = [
   {
@@ -12,6 +13,7 @@ export const routes: Routes = [
 
   {
     path: 'trip/:rideId',
+    resolve: { trip: TripResolver },
     loadComponent: () =>
       import('./pages/trip/trip.component').then((m) => m.TripComponent),
   },

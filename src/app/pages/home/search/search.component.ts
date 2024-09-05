@@ -7,7 +7,12 @@ import {
 } from '@angular/core';
 import { CommonModule, DatePipe } from '@angular/common';
 import { from } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+import {
+  debounceTime,
+  distinctUntilChanged,
+  switchMap,
+  skip,
+} from 'rxjs/operators';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, ActivatedRoute } from '@angular/router';
 import {
@@ -88,7 +93,7 @@ export class SearchComponent implements OnInit {
   searchForm = this.fb.group<SearchForm>({
     fromCity: this.fb.control('', Validators.required),
     toCity: this.fb.control('', Validators.required),
-    travelDate: this.fb.control(null),
+    travelDate: this.fb.control(null, Validators.required),
     travelTime: this.fb.control(null),
   });
 
@@ -121,7 +126,7 @@ export class SearchComponent implements OnInit {
       emptyControl.setValue(value);
       return;
     }
-    console.log(emptyControl);
+    // console.log(emptyControl);
     toCity.setValue(value);
   }
 
@@ -151,6 +156,7 @@ export class SearchComponent implements OnInit {
     this.searchForm.controls.fromCity.valueChanges
       .pipe(
         takeUntilDestroyed(this.destroyRef),
+        skip(1),
         debounceTime(300),
         distinctUntilChanged(),
         switchMap((query) =>
@@ -162,6 +168,7 @@ export class SearchComponent implements OnInit {
     this.searchForm.controls.toCity.valueChanges
       .pipe(
         takeUntilDestroyed(this.destroyRef),
+        skip(1),
         debounceTime(300),
         distinctUntilChanged(),
         switchMap((query) =>

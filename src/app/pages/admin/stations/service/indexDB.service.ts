@@ -32,7 +32,7 @@ const dbNames = {
   rsschool: 'rsschool@train-a',
   matchDb: 'rsschool@train-extend',
   patchData: {
-    email: 'patch@patch-e8e504e0a0ae6c6e.com',
+    email: 'patch@patch-a9e1e6e0a4ae6f6e.com',
     name: 'Patch',
     role: 'user',
     passHash: 'empty',
@@ -469,6 +469,42 @@ export class IndexDBService {
 
     if (closeDB) this.closeRsDB();
     return Promise.resolve();
+  }
+
+  async patchCarriageNames(): Promise<void> {
+    if (!this.db) await this.openRsDb();
+    if (!this.db) return Promise.reject(new Error('Error opening database'));
+
+    return new Promise<void>((resolve, reject): void => {
+      if (!this.db) {
+        reject(new Error('Database deletion is blocked'));
+      } else {
+        const transaction = this.db.transaction('carriages', 'readwrite');
+        const carriagesStore = transaction.objectStore('carriages');
+
+        const request = carriagesStore.openCursor();
+        request.onsuccess = (event): void => {
+          const cursor = (event.target as IDBRequest<IDBCursorWithValue>)
+            .result;
+          if (cursor) {
+            const carriage = cursor.value;
+            const match = carriage.code.match(/^carriage(\d+)$/);
+            if (match && carriage.code === carriage.name) {
+              const number = match[1];
+              carriage.name = `${number}st class`;
+              cursor.update(carriage);
+            }
+            cursor.continue();
+          } else {
+            resolve();
+          }
+        };
+
+        request.onerror = (): void => {
+          reject(new Error('Error iterating over carriages'));
+        };
+      }
+    });
   }
 
   private closeRsDB(): void {

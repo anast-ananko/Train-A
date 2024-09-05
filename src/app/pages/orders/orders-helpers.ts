@@ -19,7 +19,7 @@ function calculateTotalSeatsInCarriage(carriage: Carriage): number {
   return carriage.rows * (carriage.leftSeats + carriage.rightSeats);
 }
 
-function findCarriageTypeForSeat(
+export function findCarriageTypeForSeat(
   seatId: number,
   orderCarriages: string[],
   trainCarriages: Carriage[],
