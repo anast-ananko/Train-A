@@ -129,11 +129,14 @@ export interface ApiRailways {
   id: number;
 }
 
-export interface ApiStation {
+export interface MinStation {
   id: number;
   city: string;
   latitude: number;
   longitude: number;
+}
+
+export interface ApiStation extends MinStation {
   connectedTo: ConnectedStation[];
 }
 

@@ -14,7 +14,8 @@ import { SearchService } from '../search/services/search.service';
 import {
   Route,
   SearchResponse,
-  CarriagesResponse,
+  // CarriagesResponse,
+  Carriage,
 } from '../search/search.models';
 import { DateFilterComponent } from './date-filter/date-filter.component';
 
@@ -31,8 +32,8 @@ export class ResultsComponent implements OnInit {
   filteredRoutes: Route[] = [];
   availableDates: Date[] = [];
   selectedDate: Date | null = null;
-  searchResponse: SearchResponse | null = null;
-  carriagesResponse: CarriagesResponse | null = null;
+  searchResponse?: SearchResponse | null;
+  carriagesResponse: Carriage[] | null = null;
 
   constructor(
     private readonly searchService: SearchService,

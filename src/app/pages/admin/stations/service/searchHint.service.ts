@@ -5,6 +5,7 @@ import { FetchResult } from '../../../../core/services/fetch/fetch.model';
 import {
   Station,
   ApiStation,
+  MinStation,
   MatchStationData,
   ArcgisAddress,
   ArcgisLocation,
@@ -24,6 +25,17 @@ const LOAD_CONFIG = {
 export class SearchHintService {
   private stationHintMap: Map<string, MatchStationData> | null = null;
   readonly hintSubject = new BehaviorSubject<string[]>([]);
+  private stationsMin: MinStation[] | null = null;
+  private readonly tempMinStation = (id: number): MinStation => {
+    return {
+      id,
+      city: `city${id}`,
+      latitude: 0,
+      longitude: 0,
+    };
+  };
+  // private isRsDbValid: boolean = false;
+  // readonly stationsSubject = new BehaviorSubject<ApiStation[]>([]);
 
   constructor(
     private readonly fetchClient: FetchClient,
@@ -35,6 +47,28 @@ export class SearchHintService {
     return Array.from(this.stationHintMap.values())
       .filter((data) => data.matchName !== undefined)
       .map((val) => val.matchName) as string[];
+  }
+
+  getMinStation(id: number): MinStation {
+    if (this.stationsMin) {
+      const stat = this.stationsMin.find((minStation) => minStation.id === id);
+      return stat || this.tempMinStation(id);
+    }
+    if (this.stationHintMap) {
+      const keys = Array.from(this.stationHintMap.keys());
+      this.stationsMin = Array.from(this.stationHintMap.values()).map(
+        (data, index) => {
+          return {
+            id: data.station,
+            city: keys[index],
+            longitude: data.lng,
+            latitude: data.lat,
+          };
+        },
+      );
+      return this.getMinStation(id);
+    }
+    return this.tempMinStation(id);
   }
 
   matchName(name: string): string {
@@ -87,6 +121,7 @@ export class SearchHintService {
   }
 
   async getLocationArcgis(searchQuery: string): Promise<Suggestion[]> {
+    if (!searchQuery) return Promise.resolve([]);
     return this.fetchClient
       .fetch<ArcgisLocation>(
         'https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates',
@@ -132,9 +167,11 @@ export class SearchHintService {
   }
 
   async getLocationPhoton(searchQuery: string): Promise<Suggestion[]> {
+    if (!searchQuery) return Promise.resolve([]);
     return this.fetchClient
       .fetch<PhotonResponse>('https://photon.komoot.io/api', {
         params: { q: searchQuery },
+        // timeout: 10000,
       })
       .then((result) => {
         const suggestions: Suggestion[] = [];
@@ -160,7 +197,7 @@ export class SearchHintService {
               }
             });
           }
-        } else {
+        } else if (result.error) {
           console.error(result.error);
         }
         return suggestions;
@@ -182,12 +219,16 @@ export class SearchHintService {
       if (isRsDbValid) return Promise.resolve(this.stationHintMap);
     }
 
+    await this.indexDBService.patchCarriageNames();
+
     if (!this.stationHintMap) this.stationHintMap = new Map();
 
     const stationsResult = await this.getStations();
     const stations = stationsResult.data;
     if (!stations || stationsResult.error)
       return Promise.reject(stationsResult.error);
+    this.stationsMin = stations;
+    this.hintSubject.next(this.getHintArray()); // for only for trip subs
 
     const delay = (ms: number): unknown =>
       new Promise((resolve): void => {

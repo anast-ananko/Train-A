@@ -1,19 +1,20 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { FetchClient } from '../../../../core/services/fetch/fetchClient.service';
 import { FetchResult } from '../../../../core/services/fetch/fetch.model';
+import { Store } from '../../../../store/store';
 import {
   SearchRequest,
   SearchResponse,
   CarriagesResponse,
   RideDetailsResponse,
-  StationResponse,
 } from '../search.models';
 
 @Injectable({
   providedIn: 'root',
 })
 export class SearchService {
+  private readonly store = inject(Store);
   private readonly searchResultsSubject =
     new BehaviorSubject<SearchResponse | null>(null);
 
@@ -23,10 +24,6 @@ export class SearchService {
   private readonly rideDetailsSubject =
     new BehaviorSubject<RideDetailsResponse | null>(null);
 
-  private readonly stationSubject = new BehaviorSubject<StationResponse | null>(
-    null,
-  );
-
   searchResults$: Observable<SearchResponse | null> =
     this.searchResultsSubject.asObservable();
 
@@ -35,9 +32,6 @@ export class SearchService {
 
   rideDetails$: Observable<RideDetailsResponse | null> =
     this.rideDetailsSubject.asObservable();
-
-  statiosResults$: Observable<StationResponse | null> =
-    this.stationSubject.asObservable();
 
   constructor(private readonly fetchClient: FetchClient) {}
 
@@ -87,26 +81,12 @@ export class SearchService {
     );
 
     if (carriages && carriages.data) {
+      this.store.updateCarriages(carriages.data);
       this.carriagesSubject.next(carriages.data);
     } else {
       this.carriagesSubject.next(null);
     }
 
     return carriages;
-  }
-
-  async getStations(): Promise<FetchResult<StationResponse>> {
-    const result = await this.fetchClient.fetch<StationResponse>(
-      `/api/station`,
-      {
-        method: 'GET',
-      },
-    );
-    if (result && result.data) {
-      this.stationSubject.next(result.data);
-    } else {
-      this.stationSubject.next(null);
-    }
-    return result;
   }
 }

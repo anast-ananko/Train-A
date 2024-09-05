@@ -4,10 +4,12 @@ import {
   Component,
   Input,
   OnChanges,
+  EventEmitter,
+  Output,
 } from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core';
 import { Seat, Row } from './carriage-diagram.component.models';
-import { Carriage } from '../../home/search/search.models';
+import { CarriageObj } from '../carriage.object';
 
 // const TOTAL_ROWS_SECOND_CLASS = 16;
 // const TOTAL_ROWS_FIRST_CLASS = 14;
@@ -28,24 +30,21 @@ const OPPOSITE_ROWS_END = 10;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CarriageDiagramComponent implements OnChanges {
-  @Input() carriage: Carriage | null = null;
-  @Input() occupiedSeats: number[] = [];
-  @Input() carriageName: string = '';
-  // @Input() carriageNumber: number = 0;
-
+  @Input() carriageObj!: CarriageObj;
+  @Input() clearSeats!: boolean;
+  @Output() selectedSeat = new EventEmitter<CarriageObj | undefined>();
   selectedSeats: Seat[] = [];
   rows: Row[] = [];
+  private disablrInit = false;
 
   ngOnChanges(): void {
-    if (this.carriage) {
-      this.initializeSeats();
-    }
+    if (this.carriageObj && !this.disablrInit) this.initializeSeats();
   }
 
   initializeSeats(): void {
-    const totalRows = this.carriage!.rows;
-    const leftSeatsCount = this.carriage!.leftSeats;
-    const rightSeatsCount = this.carriage!.rightSeats;
+    const totalRows = this.carriageObj!.rows;
+    const leftSeatsCount = this.carriageObj!.leftSeats;
+    const rightSeatsCount = this.carriageObj!.rightSeats;
     const seatsPerRow = leftSeatsCount + rightSeatsCount;
 
     this.rows = [];
@@ -68,7 +67,7 @@ export class CarriageDiagramComponent implements OnChanges {
         leftSeats.push({
           number: seatNumber,
           active: false,
-          sold: this.occupiedSeats.includes(seatNumber),
+          sold: this.carriageObj.getSeatsOccupiedNumbers().includes(seatNumber),
           direction,
         });
       }
@@ -78,7 +77,7 @@ export class CarriageDiagramComponent implements OnChanges {
         rightSeats.push({
           number: seatNumber,
           active: false,
-          sold: this.occupiedSeats.includes(seatNumber),
+          sold: this.carriageObj.getSeatsOccupiedNumbers().includes(seatNumber),
           direction,
         });
       }
@@ -93,7 +92,10 @@ export class CarriageDiagramComponent implements OnChanges {
     side: 'left' | 'right',
   ): void {
     const seat = this.rows[rowIndex][side][seatIndex];
+    this.disablrInit = true;
+    this.clearSeats = false;
     if (!seat.sold) {
+      const { active } = seat;
       this.rows.forEach((row) => {
         row.left.forEach((s) => {
           s.active = false;
@@ -103,9 +105,18 @@ export class CarriageDiagramComponent implements OnChanges {
         });
       });
 
-      seat.active = true;
-      this.selectedSeats = [seat];
+      seat.active = !active;
+      this.selectedSeats = seat.active ? [seat] : [];
     }
-    console.log(this.selectedSeats);
+    if (seat.active) {
+      this.carriageObj.selectedSeat = this.selectedSeats[0].number;
+      this.selectedSeat.emit(this.carriageObj);
+    } else {
+      this.selectedSeat.emit(undefined);
+    }
+    setTimeout(() => {
+      this.disablrInit = false;
+    }, 200);
+    // console.log(this.selectedSeats);
   }
 }

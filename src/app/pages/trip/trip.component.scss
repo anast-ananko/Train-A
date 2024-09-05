@@ -6,7 +6,7 @@
   align-items: center;
   // justify-content: center;
   width: 100%;
-  min-height: calc(100vh - 5rem);
+  // min-height: calc(100vh - 5rem);
 }
 
 .route-wrapper{
@@ -14,8 +14,10 @@
   flex-direction: column;
   align-items: center;
   width: 100%;
-  min-height: calc(100vh - 5rem);
-  max-width: 1800px;
+  padding-top: 20px;
+  padding-bottom: 30px;
+  // min-height: calc(100vh - 5rem);
+  // max-width: 1800px;
   gap: 20px;
 }
 
@@ -55,6 +57,7 @@ header{
   align-items: center;
   gap: 20px;
   font-size: $font-size-large;
+  color: $medium-black;
 }
 
 .time-wrapper{
@@ -66,7 +69,6 @@ header{
   text-transform: capitalize;
 
 }
-
 
 .train-icon {
  font-size: $font-size-xxlarge;
@@ -80,10 +82,10 @@ header{
 .price-wrapper{
   display: flex;
   flex-wrap: wrap;
-  padding: 5px 20px;
+  padding: 15px 20px;
   // cursor: pointer;
   // flex-direction: column;
-  gap: 2px;
+  gap: 4px;
   text-decoration: none;
 }
 
@@ -125,9 +127,15 @@ header{
   background-color: $color-primary-2;
   border: none;
   font-size: $font-size-medium;
+  box-shadow: $box-shadow;
   &:hover{
     background-color: $color-primary-4;
   }
+}
+
+
+.route-button {
+  min-width: 120px;
 }
 
 .route-id{
@@ -215,7 +223,8 @@ header{
 }
 
 .legend {
-  margin-top: 10px;
+  margin-top: 18px;
+  margin-left: 24px;
   width: 100%;
   padding: 20px;
   display: flex;
@@ -255,29 +264,56 @@ header{
 }
 
 .buy-wrapper{
-  // width: 150px;
   position: fixed;
-  bottom: 50px;
-  right: 20px;
+  bottom: 72px;
+  right: 38px;
   display: flex;
   flex-direction: column;
   gap: 10px;
   align-items: center;
   padding: 20px;
   background-color: $light-grey;
-  border-radius: $border-radius;
+  border-radius: 8px;
   font-size: $font-size-large;
+  box-shadow: $box-shadow;
+  border: 1px solid rgb(255, 255, 255);
 }
 
-.total-price-text{
+.clear-seat {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  border: none;
+  background-color: transparent;
+  color: $medium-grey;
+}
+
+.clear-seat tui-icon {
+  font-size: 1.2rem !important;
+}
+
+.clear-seat:hover {
+  color: $text-color;
+}
+
+.total-price-text {
   font-size: $font-size-large;
   white-space: nowrap;
   font-weight: bold;
   border-bottom: 2px solid $color-primary-3;
   padding-bottom: 10px;
+  min-width: 120px;
+  user-select: none;
 }
 
-.reserve-button{
+.total-price-text h5 {
+  color: $color-primary-1;
+  margin-bottom: 0.25rem;
+  margin-top: 0.25rem;
+  min-height: 1.4rem;
+}
+
+.reserve-button {
   padding: 5px 7px;
   border-radius: $border-radius;
   color: $medium-white;
@@ -288,7 +324,14 @@ header{
     background-color: $color-primary-3;
   }
 }
+.reserve-button:disabled {
+  background-color: $medium-light-grey;
+  pointer-events: none;
+}
 
+.hidden {
+  visibility: hidden;
+}
 
 @media screen and (max-width: 730px) {
 

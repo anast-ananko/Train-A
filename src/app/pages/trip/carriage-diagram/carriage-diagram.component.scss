@@ -19,6 +19,20 @@ h3 {
   gap: 30px;
 }
 
+.car-label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.car-label h5 {
+  text-align: center;
+  border-radius: 12px;
+  line-height: 1.8rem;
+  min-width: 4rem;
+  background-color: $color-primary-3;
+}
 // .carriage-diagram__wrapper.first-class {
 //   gap: 52px;
 //   padding: 10px 0 10px 80px;

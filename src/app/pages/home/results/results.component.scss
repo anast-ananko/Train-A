@@ -6,12 +6,10 @@
   align-items: center;
   width: 100%;
   gap: 1rem;
-  padding-bottom: 20px;
 }
 
-.no-trains-found {
+.no-trains-found{
   font-size: 30px;
-  line-height: 40px;
   height: 100%;
   color: $color-primary-3;
   margin: 30px;
@@ -19,6 +17,12 @@
   white-space: pre-line;
 }
 .no-train-icon {
-  font-size: 40px;
+  font-size: 50px;
   color: $color-primary-3;
+}
+
+img {
+  width: 70vw;
+  filter: opacity(30%) grayscale(100%);
+  margin-top: 40px;
 }

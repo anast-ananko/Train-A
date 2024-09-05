@@ -1,10 +1,4 @@
-import {
-  Schedule,
-  Route,
-  Carriage,
-  SegmentDetails,
-  StationResponse,
-} from '../search.models';
+import { Schedule, Route, Carriage, SegmentDetails } from '../search.models';
 
 export function findStationIndices(
   route: Route,
@@ -96,15 +90,9 @@ export function getIntermediateStations(
   toIndex: number,
   fromCity: string,
   toCity: string,
-  stations: StationResponse,
 ): { stationName: string; arrivalTime?: string; departureTime?: string }[] {
   const firstSegment = schedule.segments[fromIndex];
   const lastSegment = schedule.segments[toIndex - 1];
-
-  const getStationNameById = (id: number): string => {
-    const station = stations.find((st) => st.id === id);
-    return station ? station.city : `City ${id}`;
-  };
 
   return [
     {
@@ -114,11 +102,11 @@ export function getIntermediateStations(
     ...schedule.segments
       .slice(fromIndex, toIndex - 1)
       .map((segment, index, array) => ({
-        stationName: getStationNameById(route.path[fromIndex + index + 1]),
+        stationName: `City ${route.path[fromIndex + index + 1]}`,
         arrivalTime: segment.time[1],
         departureTime: array[index + 1]
           ? array[index + 1].time[0]
-          : lastSegment.time[0],
+          : segment.time[1],
       })),
     {
       stationName: toCity,
@@ -135,7 +123,6 @@ export function getSegmentDetails(
   carriagesResults: Carriage[],
   fromCity: string,
   toCity: string,
-  stations: StationResponse,
 ): SegmentDetails | null {
   if (!route || !route.path || !schedule.segments) {
     return null;
@@ -158,6 +145,14 @@ export function getSegmentDetails(
     fromIndex,
     toIndex,
   );
+  const intermediateStations = getIntermediateStations(
+    route,
+    schedule,
+    fromIndex,
+    toIndex,
+    fromCity,
+    toCity,
+  );
 
   const carClassNames = Object.keys(totalPrices).reduce(
     (acc, key) => {
@@ -168,15 +163,6 @@ export function getSegmentDetails(
     {} as { [key: string]: string },
   );
 
-  const intermediateStations = getIntermediateStations(
-    route,
-    schedule,
-    fromIndex,
-    toIndex,
-    fromCity,
-    toCity,
-    stations,
-  );
   return {
     startTime,
     endTime,
@@ -191,3 +177,101 @@ export function getSegmentDetails(
     carClassNames,
   };
 }
+
+// import { Injectable } from '@angular/core';
+// import { Schedule, Route, Carriage, SegmentDetails } from '../search.models';
+
+// @Injectable({
+//   providedIn: 'root',
+// })
+// export class SegmentDetailsService {
+//   static getSegmentDetails(
+//     route: Route | null,
+//     schedule: Schedule,
+//     fromStationId: number,
+//     toStationId: number,
+//     carriagesResults: Carriage[],
+//     fromCity: string,
+//     toCity: string,
+//   ): SegmentDetails | null {
+//     if (!route || !route.path || !schedule.segments) {
+//       return null;
+//     }
+
+//     const fromIndex = route.path.indexOf(fromStationId);
+//     const toIndex = route.path.indexOf(toStationId);
+
+//     if (fromIndex === -1 || toIndex === -1 || fromIndex >= toIndex) {
+//       return null;
+//     }
+
+//     const firstSegment = schedule.segments[fromIndex];
+//     const lastSegment = schedule.segments[toIndex - 1];
+
+//     if (firstSegment && lastSegment) {
+//       const startTime = firstSegment.time[0];
+//       const endTime = lastSegment.time[1];
+
+//       const totalPrices = Object.keys(firstSegment.price).reduce(
+//         (acc, carriageType) => {
+//           acc[carriageType] = schedule.segments
+//             .slice(fromIndex, toIndex)
+//             .reduce((total, segment) => {
+//               return total + (segment.price[carriageType] || 0);
+//             }, 0);
+//           return acc;
+//         },
+//         {} as { [key: string]: number },
+//       );
+
+//       const availableSeats = carriagesResults.map((carriage) => {
+//         const totalSeats =
+//           carriage.rows * (carriage.leftSeats + carriage.rightSeats);
+//         const occupiedSeatsSet = new Set<number>();
+
+//         schedule.segments.slice(fromIndex, toIndex).forEach((segment) => {
+//           segment.occupiedSeats.forEach((seat) => {
+//             occupiedSeatsSet.add(seat);
+//           });
+//         });
+
+//         const occupiedSeats = occupiedSeatsSet.size;
+//         return {
+//           carriageName: carriage.name,
+//           availableSeats: totalSeats - occupiedSeats,
+//         };
+//       });
+
+//       const intermediateStations = [
+//         {
+//           stationName: fromCity,
+//           departureTime: startTime,
+//         },
+//         ...schedule.segments
+//           .slice(fromIndex, toIndex - 1)
+//           .map((segment, index, array) => ({
+//             stationName: `City ${route?.path[fromIndex + index + 1]}`,
+//             arrivalTime: segment.time[1],
+//             departureTime: array[index + 1]
+//               ? array[index + 1].time[0]
+//               : segment.time[1],
+//           })),
+//         {
+//           stationName: toCity,
+//           arrivalTime: endTime,
+//         },
+//       ];
+
+//       return {
+//         startTime,
+//         endTime,
+//         totalPrices,
+//         availableSeats,
+//         rideId: schedule.rideId,
+//         intermediateStations,
+//       };
+//     }
+
+//     return null;
+//   }
+// }

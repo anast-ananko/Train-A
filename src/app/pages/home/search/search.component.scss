@@ -83,6 +83,7 @@ button {
   &:disabled {
     background-color: $color-primary-1;
     color: $medium-light-grey;
+    pointer-events: none;
   }
 
 }
@@ -110,8 +111,6 @@ tui-icon {
   min-width: 10.4rem;
   color: $text-color;
 }
-
-
 
 .input-time {
   min-width: 8.4rem;

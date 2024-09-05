@@ -1,174 +1,167 @@
-@if (segmentDetails) {
-  <div class="route-wrapper">
-    <header class="header">
-      <div class="ride-wrapper">
-        <button class="go-back">
-          <tui-icon
-            class="back-btn"
-            icon="@tui.material.filled.arrow_back_ios_new"
-            (click)="goBack()"
-          >
-          </tui-icon>
-        </button>
-        <div class="ride-id">Ride {{ segmentDetails.rideId }}</div>
-      </div>
-      <div class="from-to">
-        <div class="from">
-          <div class="city">
-            {{ segmentDetails.fromCity }}
-          </div>
-          <div class="time-wrapper">
-            <strong>{{ getFormattedDate(segmentDetails.startTime) }}</strong>
-            <p>{{ getFormattedTime(segmentDetails.startTime) }}</p>
-          </div>
-        </div>
-        <tui-icon class="arow-to" icon="@tui.material.filled.trending_flat">
-        </tui-icon>
-        <div class="to">
-          <div class="city">
-            {{ segmentDetails.toCity }}
-          </div>
-          <div class="time-wrapper">
-            <strong>{{ getFormattedDate(segmentDetails.endTime) }}</strong>
-            <p>{{ getFormattedTime(segmentDetails.endTime) }}</p>
-          </div>
-        </div>
-      </div>
-      <button
-        class="route-button"
-        (click)="showDialog(template, segmentDetails)"
+<!-- ---------------------------*** HEADER ***----------------------------------------- -->
+<header class="header">
+  <div class="ride-wrapper">
+    <button class="go-back">
+      <tui-icon
+        class="back-btn"
+        icon="@tui.material.filled.arrow_back_ios_new"
+        (click)="goBack()"
       >
-        <tui-icon
-          class="train-icon btn"
-          icon="@tui.material.filled.train"
-        ></tui-icon>
-        Route: {{ segmentDetails.routeId }}
-      </button>
-    </header>
-
-    <div *ngIf="segmentDetails.totalPrices as prices">
-      <div class="price-wrapper">
-        <button
-          [class.active]="price.key === selectedCar"
-          (click)="onSelectCar(price.key)"
-          class="price"
-          *ngFor="let price of prices | keyvalue"
-        >
-          <span class="price-text"
-            >{{ segmentDetails.carClassNames[price.key] }}:
-            {{ price.value | currency }}</span
-          >
-          <ng-container *ngFor="let seat of segmentDetails.availableSeats">
-            <ng-container *ngIf="seat.carriageName === price.key">
-              <span class="available-seats"
-                >{{ seat.availableSeats }} seats</span
-              >
-            </ng-container>
-          </ng-container>
-        </button>
+      </tui-icon>
+    </button>
+    <div class="ride-id">Ride {{ tripData.rideId }}</div>
+  </div>
+  <div class="from-to">
+    <div class="from">
+      <div class="city">
+        {{ tripData.stationFrom.city }}
+      </div>
+      <div class="time-wrapper">
+        <strong>{{ getFormattedDate(tripData.startTime) }}</strong>
+        <p>{{ getFormattedTime(tripData.startTime) }}</p>
       </div>
     </div>
-    <div *ngFor="let carriage of carriagesResults; let i = index">
-      <app-carriage-diagram
-        [carriage]="carriage"
-        [occupiedSeats]="occupiedSeats"
-        [carriageName]="carriage.code"
-      ></app-carriage-diagram>
-    </div>
-
-    <!-- <app-carriage-diagram
-      [carriage]="carriagesResults[carIndex || 0]"
-      [carriageName]="selectedCar || ''"
-      [occupiedSeats]="segmentDetails.occupiedSeats || []"
-    ></app-carriage-diagram> -->
-    <div class="legend">
-      <strong>Legend</strong>
-      <div class="legend-seat-wrapper">
-        <div class="legend-seat reserved">
-          7
-          <div class="seat-back"></div>
-        </div>
-        <p>Reserved</p>
+    <tui-icon class="arow-to" icon="@tui.material.filled.trending_flat">
+    </tui-icon>
+    <div class="to">
+      <div class="city">
+        {{ tripData.stationTo.city }}
       </div>
-      <div class="legend-seat-wrapper">
-        <div class="legend-seat available">
-          7
-          <div class="seat-back"></div>
-        </div>
-        <p>Available</p>
-      </div>
-      <div class="legend-seat-wrapper">
-        <div class="legend-seat selected">
-          7
-          <div class="seat-back"></div>
-        </div>
-        <p>Selected</p>
-      </div>
-      <div class="buy-wrapper">
-        <div class="total-price-text">
-          {{
-            selectedCar !== null && selectedCar !== undefined
-              ? segmentDetails.carClassNames[selectedCar]
-              : "N/A"
-          }}
-          {{
-            selectedCar
-              ? (segmentDetails.totalPrices[selectedCar] | currency)
-              : "N/A"
-          }}
-        </div>
-        <button class="reserve-button" (click)="reserveSeat()">Reserve</button>
+      <div class="time-wrapper">
+        <strong>{{ getFormattedDate(tripData.endTime) }}</strong>
+        <p>{{ getFormattedTime(tripData.endTime) }}</p>
       </div>
     </div>
   </div>
+  <button class="route-button" (click)="showDialog(template)">
+    <tui-icon
+      class="train-icon btn"
+      icon="@tui.material.filled.train"
+    ></tui-icon>
+    Route: {{ trip.ride.routeId }}
+  </button>
+</header>
+<!-- ---------------------------*** PRICE ***----------------------------------------- -->
+<div class="price-wrapper">
+  @for (uniq of train.getUniqueCarriages(); track $index) {
+    <button
+      class="price"
+      (click)="applyTrainFilter(uniq.code)"
+      [class.active]="uniq.code === tripData.activeCarriageCode"
+    >
+      {{ uniq.name }}: {{ uniq.price | currency }}
+      <span class="available-seats">{{ uniq.availableSeats }} seats</span>
+    </button>
+  }
+</div>
+<!-- ---------------------------*** ROUTE ***----------------------------------------- -->
+<div class="route-wrapper">
+  @for (car of getCarriagesByFilter(); track $index) {
+    <app-carriage-diagram
+      [carriageObj]="car"
+      (selectedSeat)="setSelectedSeat($event)"
+      [clearSeats]="reservedData.carriage !== car"
+    ></app-carriage-diagram>
+  }
 
-  <ng-template #template let-data="data" let-observer>
-    <div class="route-details">
-      <div class="header">
-        <div class="route-id">
-          Route {{ segmentDetails.routeId }}
-          <tui-icon
-            class="train-icon"
-            icon="@tui.material.filled.train"
-          ></tui-icon>
-          {{ segmentDetails.fromCity }} - {{ segmentDetails.toCity }}
-        </div>
+  <div class="legend">
+    <strong>Legend</strong>
+    <div class="legend-seat-wrapper">
+      <div class="legend-seat reserved">
+        7
+        <div class="seat-back"></div>
       </div>
-      <div
-        *ngFor="let station of data.stations; let i = index"
-        class="station-wrapper"
+      <p>Reserved</p>
+    </div>
+    <div class="legend-seat-wrapper">
+      <div class="legend-seat available">
+        7
+        <div class="seat-back"></div>
+      </div>
+      <p>Available</p>
+    </div>
+    <div class="legend-seat-wrapper">
+      <div class="legend-seat selected">
+        7
+        <div class="seat-back"></div>
+      </div>
+      <p>Selected</p>
+    </div>
+    <div class="buy-wrapper">
+      <button
+        class="clear-seat"
+        *ngIf="reservedData.selectedSeat"
+        (click)="setSelectedSeat(undefined)"
       >
-        <div class="arrival-departure-column">
-          <p *ngIf="station.arrivalTime">Arrival:</p>
-          <p *ngIf="station.departureTime">Departure:</p>
-        </div>
-        <div class="time-column">
-          <p *ngIf="station.arrivalTime">
-            {{ getFormattedTime(station.arrivalTime) }}
-          </p>
-          <p *ngIf="station.departureTime">
-            {{ getFormattedTime(station.departureTime) }}
-          </p>
-        </div>
-        <div class="line-column">
-          <div class="circle"></div>
-          <div
-            *ngIf="i !== data.stations.length - 1"
-            class="vertical-line"
-          ></div>
-        </div>
-        <div class="station-column">
-          <p class="station-name">
-            <strong>{{ station.stationName }}</strong>
-          </p>
-          <p *ngIf="i === 0">first station</p>
-          <p *ngIf="i === data.stations.length - 1">last station</p>
-          <p *ngIf="i !== 0 && i !== data.stations.length - 1">
-            Stopover:
-            {{ getDuration([station.arrivalTime, station.departureTime]) }}
-          </p>
-        </div>
+        <tui-icon class="clear-icon" icon="@tui.material.filled.close" />
+      </button>
+      <div class="total-price-text">
+        <h5 [ngClass]="{ hidden: !reservedData.selectedSeat }">
+          @if (reservedData.carriage) {
+            {{ reservedData.carriage.name }}
+            ({{ reservedData.carriage.order + 1 }}), Seat
+            {{ reservedData.selectedSeat }}
+          }
+        </h5>
+        {{ tripData.totalPrices[this.tripData.activeCarriageCode] | currency }}
+      </div>
+      <button
+        class="reserve-button"
+        (click)="reserveSeat()"
+        [disabled]="!reservedData.selectedSeat"
+      >
+        Reserve
+      </button>
+    </div>
+  </div>
+</div>
+<!-- ---------------------------*** DIALOG ***----------------------------------------- -->
+<ng-template #template let-data="data" let-observer>
+  <div class="route-details">
+    <div class="header">
+      <div class="route-id">
+        Route {{ trip.ride.routeId }}
+        <tui-icon
+          class="train-icon"
+          icon="@tui.material.filled.train"
+        ></tui-icon>
+        {{ tripData.stationFrom.city }} - {{ tripData.stationTo.city }}
       </div>
     </div>
-  </ng-template>
-}
+    <div
+      *ngFor="let station of data.stations; let i = index"
+      class="station-wrapper"
+    >
+      <div class="arrival-departure-column">
+        <p *ngIf="station.arrivalTime">Arrival:</p>
+        <p *ngIf="station.departureTime">Departure:</p>
+      </div>
+      <div class="time-column">
+        <p *ngIf="station.arrivalTime">
+          {{ getFormattedTime(station.arrivalTime) }}
+        </p>
+        <p *ngIf="station.departureTime">
+          {{ getFormattedTime(station.departureTime) }}
+        </p>
+      </div>
+      <div class="line-column">
+        <div class="circle"></div>
+        <div
+          *ngIf="i !== data?.stations?.length - 1"
+          class="vertical-line"
+        ></div>
+      </div>
+      <div class="station-column">
+        <p class="station-name">
+          <strong>{{ station.stationName }}</strong>
+        </p>
+        <p *ngIf="i === 0">first station</p>
+        <p *ngIf="i === data.stations.length - 1">last station</p>
+        <p *ngIf="i !== 0 && i !== data.stations.length - 1">
+          Stopover:
+          {{ getDuration([station.arrivalTime, station.departureTime]) }}
+        </p>
+      </div>
+    </div>
+  </div>
+</ng-template>
