@@ -50,7 +50,7 @@
         >
           <span class="price-text"
             >{{ details.carClassNames[price.key] }}:
-            {{ price.value | currency }}</span
+            {{ price.value / 10 | currency }}</span
           >
           <ng-container *ngFor="let seat of details.availableSeats">
             <ng-container *ngIf="seat.carriageName === price.key">

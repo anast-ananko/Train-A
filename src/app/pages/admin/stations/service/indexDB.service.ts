@@ -1,5 +1,10 @@
 import { Injectable } from '@angular/core';
-import { Station, MatchStationData, ApiRailways } from '../stations.model';
+import {
+  Station,
+  MatchStationData,
+  ApiRailways,
+  UserOrder,
+} from '../stations.model';
 import { arrayDeleteItem } from '../leaflet/leaflet.extend';
 
 function degreesToRadians(degrees: number): number {
@@ -63,12 +68,17 @@ export class IndexDBService {
 
   private async openMatchDb(): Promise<void> {
     return new Promise<void>((resolve, reject): void => {
-      const openRequest = indexedDB.open(dbNames.matchDb, 1);
+      const openRequest = indexedDB.open(dbNames.matchDb, 2);
 
       openRequest.onupgradeneeded = (): void => {
         const db = openRequest.result;
         if (!db.objectStoreNames.contains('matchStations')) {
           db.createObjectStore('matchStations', {
+            keyPath: 'id',
+          });
+        }
+        if (!db.objectStoreNames.contains('orders')) {
+          db.createObjectStore('orders', {
             keyPath: 'id',
           });
         }
@@ -257,6 +267,130 @@ export class IndexDBService {
         reject(deleteTransaction.error);
       };
     });
+  }
+
+  async writeOrder(
+    userId: string,
+    data: UserOrder,
+    closeDB = true,
+  ): Promise<void> {
+    if (!this.matchDb) await this.openMatchDb();
+    if (!this.matchDb)
+      return Promise.reject(new Error('Error opening database'));
+
+    return new Promise<void>((resolve, reject): void => {
+      const transaction = this.matchDb!.transaction('orders', 'readwrite');
+      const store = transaction.objectStore('orders');
+      const request = store.get(userId);
+
+      request.onsuccess = (): void => {
+        const existingData = request.result;
+        if (existingData) {
+          const orders = existingData.value;
+          const index = orders.findIndex(
+            (order: UserOrder) => order.rideId === data.rideId,
+          );
+          if (index !== -1) {
+            orders[index] = data;
+          } else {
+            orders.push(data);
+          }
+          store.put({ id: userId, value: orders });
+        } else {
+          store.add({ id: userId, value: [data] });
+        }
+      };
+
+      request.onerror = (): void => {
+        if (closeDB) this.closeMatchDB();
+        reject(request.error);
+      };
+
+      transaction.oncomplete = (): void => {
+        if (closeDB) this.closeMatchDB();
+        resolve();
+      };
+      transaction.onerror = (): void => {
+        if (closeDB) this.closeMatchDB();
+        reject(transaction.error);
+      };
+    });
+  }
+
+  async readOrder(userId: string, closeDB = true): Promise<UserOrder[]> {
+    if (!this.matchDb) await this.openMatchDb();
+    if (!this.matchDb)
+      return Promise.reject(new Error('Error opening database'));
+
+    return new Promise<UserOrder[]>((resolve, reject): void => {
+      const transaction = this.matchDb!.transaction('orders', 'readonly');
+      const store = transaction.objectStore('orders');
+      const request = store.get(userId);
+
+      request.onsuccess = (): void => {
+        const existingData = request.result;
+        if (closeDB) this.closeMatchDB();
+        if (existingData) {
+          resolve(existingData.value);
+        } else {
+          resolve([]);
+        }
+      };
+
+      request.onerror = (): void => {
+        if (closeDB) this.closeMatchDB();
+        reject(request.error);
+      };
+
+      transaction.oncomplete = (): void => {
+        if (closeDB) this.closeMatchDB();
+      };
+      transaction.onerror = (): void => {
+        if (closeDB) this.closeMatchDB();
+        reject(transaction.error);
+      };
+    });
+  }
+
+  async readAllOrders(
+    closeDB = true,
+  ): Promise<{ [userId: string]: UserOrder[] }> {
+    if (!this.matchDb) await this.openMatchDb();
+    if (!this.matchDb)
+      return Promise.reject(new Error('Error opening database'));
+
+    return new Promise<{ [userId: string]: UserOrder[] }>(
+      (resolve, reject): void => {
+        const transaction = this.matchDb!.transaction('orders', 'readonly');
+        const store = transaction.objectStore('orders');
+        const request = store.getAll();
+
+        request.onsuccess = (): void => {
+          const allData = request.result;
+          const result: { [userId: string]: UserOrder[] } = {};
+
+          allData.forEach((entry: { id: string; value: UserOrder[] }) => {
+            result[entry.id] = entry.value;
+          });
+
+          if (closeDB) this.closeMatchDB();
+          resolve(result);
+        };
+
+        request.onerror = (): void => {
+          if (closeDB) this.closeMatchDB();
+          reject(request.error);
+        };
+
+        transaction.oncomplete = (): void => {
+          if (closeDB) this.closeMatchDB();
+        };
+        transaction.onerror = (): void => {
+          if (closeDB) this.closeMatchDB();
+          reject(transaction.error);
+        };
+      },
+    );
   }
 
   async setMatchNames(

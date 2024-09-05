@@ -1,12 +1,8 @@
 <!-- ---------------------------*** HEADER ***----------------------------------------- -->
 <header class="header">
   <div class="ride-wrapper">
-    <button class="go-back">
-      <tui-icon
-        class="back-btn"
-        icon="@tui.material.filled.arrow_back_ios_new"
-        (click)="goBack()"
-      >
+    <button class="go-back" (click)="goBack()">
+      <tui-icon class="back-btn" icon="@tui.material.filled.arrow_back_ios_new">
       </tui-icon>
     </button>
     <div class="ride-id">Ride {{ tripData.rideId }}</div>
@@ -49,7 +45,7 @@
       (click)="applyTrainFilter(uniq.code)"
       [class.active]="uniq.code === tripData.activeCarriageCode"
     >
-      {{ uniq.name }}: {{ uniq.price | currency }}
+      {{ uniq.name }}: {{ uniq.price / 10 | currency }}
       <span class="available-seats">{{ uniq.availableSeats }} seats</span>
     </button>
   }
@@ -103,7 +99,9 @@
             {{ reservedData.selectedSeat }}
           }
         </h5>
-        {{ tripData.totalPrices[this.tripData.activeCarriageCode] | currency }}
+        {{
+          tripData.totalPrices[this.tripData.activeCarriageCode] / 10 | currency
+        }}
       </div>
       <button
         class="reserve-button"

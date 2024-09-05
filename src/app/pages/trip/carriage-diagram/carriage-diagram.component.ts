@@ -49,8 +49,6 @@ export class CarriageDiagramComponent implements OnChanges {
 
     this.rows = [];
 
-    this.rows = [];
-
     for (let i = 0; i < totalRows; i++) {
       const leftSeats: Seat[] = [];
       const rightSeats: Seat[] = [];

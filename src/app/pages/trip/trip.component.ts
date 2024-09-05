@@ -8,8 +8,8 @@ import {
   ChangeDetectorRef,
   DestroyRef,
 } from '@angular/core';
-import { CommonModule, Location } from '@angular/common';
-import { ActivatedRoute } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { ActivatedRoute, Router } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import {
   TuiIcon,
@@ -32,9 +32,11 @@ import {
   calculateTotalPrices,
 } from '../home/search/services/segment-details.utils';
 import { SearchHintService } from '../admin/stations/service/searchHint.service';
-import { MinStation } from '../admin/stations/stations.model';
+import { MinStation, UserOrder } from '../admin/stations/stations.model';
 import { FetchClient } from '../../core/services/fetch/fetchClient.service';
 import { UserService } from '../../core/services/user.service';
+import { NavigationStateService } from '../../core/services/navigation-state.service';
+import { IndexDBService } from '../admin/stations/service/indexDB.service';
 
 interface TripData {
   rideId: number;
@@ -87,12 +89,14 @@ export class TripComponent implements OnInit {
 
   constructor(
     private readonly route: ActivatedRoute,
+    private readonly router: Router,
     private readonly cdRef: ChangeDetectorRef,
-    private readonly location: Location,
     private readonly searchHintService: SearchHintService,
     private readonly destroyRef: DestroyRef,
     private readonly fetchClient: FetchClient,
     private readonly userService: UserService,
+    private readonly navigationService: NavigationStateService,
+    private readonly indexDBService: IndexDBService,
   ) {}
 
   ngOnInit(): void {
@@ -255,7 +259,12 @@ export class TripComponent implements OnInit {
   }
 
   goBack(): void {
-    this.location.back();
+    const previousUrl = this.navigationService.goBack();
+    if (previousUrl) {
+      this.router.navigateByUrl(previousUrl);
+    } else {
+      this.router.navigate(['/']);
+    }
   }
 
   setSelectedSeat(car: CarriageObj | undefined): void {
@@ -281,6 +290,14 @@ export class TripComponent implements OnInit {
   }
 
   reserveSeat(): void {
+    const order: UserOrder = {
+      rideId: this.trip.ride.rideId,
+      price: this.train.carTypes[this.reservedData.carriage?.code || '-'].price,
+      status: 'active',
+    };
+    const key = this.userService.me().email || '-';
+    this.indexDBService.writeOrder(key, order);
+
     if (this.isLogin() && !this.disableReserve) {
       const { selectedSeat, carriage } = this.reservedData;
       if (!selectedSeat || !carriage) return;
@@ -307,6 +324,14 @@ export class TripComponent implements OnInit {
             console.error('Error:', result.error);
           }
           this.setSelectedSeat(undefined);
+
+          // const order: UserOrder = {
+          //   rideId: this.trip.ride.rideId,
+          //   price: this.train.carTypes[carriage.code].price,
+          //   status: 'active',
+          // };
+          // const key = this.userService.me().email || '-';
+          // this.indexDBService.writeOrder(key, order);
           this.cdRef.markForCheck();
         });
     } else if (this.disableReserve) {

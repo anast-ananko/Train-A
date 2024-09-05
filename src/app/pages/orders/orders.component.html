@@ -9,7 +9,9 @@
         @if (user.orders.length) {
           <div class="user-name-block">
             <h3>{{ user.name || "User has no  name" }}</h3>
-            <p class="user-data">{{ "(" + user.role + ")" }}</p>
+            <p class="user-data">
+              {{ user.email }} {{ "(" + user.role + ")" }}
+            </p>
           </div>
         }
       }
@@ -90,7 +92,7 @@
                 <tui-icon class="seat-icon" icon="@tui.material.filled.chair" />
                 Seat: <b>{{ +order.seatId }}</b>
               </div>
-              <div class="price">Price: {{ order.price | currency }}</div>
+              <div class="price">Price: {{ order.price / 10 | currency }}</div>
             </div>
 
             <div class="order__action-block">

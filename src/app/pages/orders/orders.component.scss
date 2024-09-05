@@ -18,6 +18,12 @@
   }
 }
 
+.user-name {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+}
+
 .wrapper {
   display: flex;
   padding: 1.4rem;

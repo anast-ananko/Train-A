@@ -6,6 +6,7 @@
   align-items: center;
   width: 100%;
   gap: 1rem;
+  margin-bottom: 32px;
 }
 
 .no-trains-found{
@@ -22,7 +23,8 @@
 }
 
 img {
-  width: 70vw;
+  width: 90vw;
+  aspect-ratio: 3.88;
   filter: opacity(30%) grayscale(100%);
   margin-top: 40px;
 }

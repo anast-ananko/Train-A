@@ -28,6 +28,8 @@ import { Store } from '../../store/store';
 import { FetchClient } from '../../core/services/fetch/fetchClient.service';
 import { OrderService } from '../../core/services/orders/orders.service';
 import { transformOrders } from './orders-helpers';
+import { IndexDBService } from '../admin/stations/service/indexDB.service';
+import { UserOrder } from '../admin/stations/stations.model';
 
 @Component({
   selector: 'app-orders',
@@ -43,6 +45,7 @@ export class OrdersComponent implements OnInit {
   protected expanded = false;
   expandedOrder: { [key: number]: boolean } = {};
 
+  private readonly indexDBService = inject(IndexDBService);
   readonly fetchClient = inject(FetchClient);
   readonly orderService = inject(OrderService);
   readonly store = inject(Store);
@@ -52,8 +55,11 @@ export class OrdersComponent implements OnInit {
   users: User[] = [];
   usersWithOrders = computed(() => this.store.usersWithOrders());
   usersWithOrdersAreEmpty = false;
+  private meOrders: UserOrder[] = [];
+  private allOrders: { [userId: string]: UserOrder[] } = {};
 
   ngOnInit(): void {
+    const meEmail = this.store.userData().email || '-';
     if (this.store.userData().role === 'manager') {
       Promise.all([
         this.orderService.getUsers().then((users) => users.data || []),
@@ -63,12 +69,25 @@ export class OrdersComponent implements OnInit {
         this.orderService
           .fetchCarriages()
           .then((response) => response.data || []),
+        this.indexDBService.readAllOrders().then((data) => {
+          this.allOrders = data;
+        }),
       ])
         .then(([users, ordersFromApi, carriages]) => {
           this.users = users;
           return this.enrichOrders(ordersFromApi, carriages);
         })
         .then((enrichedOrders: EnrichedOrder[]) => {
+          enrichedOrders.forEach((enrich) => {
+            const usrName = this.users.find((u) => u.id === enrich.userId);
+            if (usrName) {
+              const ordrs = this.allOrders[usrName.email];
+              if (ordrs) {
+                const ord = ordrs.find((v) => v.rideId === enrich.rideId);
+                if (ord) enrich.price = ord.price;
+              }
+            }
+          });
           this.store.updateUsersWithOrders(
             this.users.map((user) => ({
               ...user,
@@ -95,11 +114,20 @@ export class OrdersComponent implements OnInit {
         this.orderService
           .fetchCarriages()
           .then((response) => response.data || []),
+        this.indexDBService.readOrder(meEmail).then((data) => {
+          this.meOrders = data;
+        }),
       ])
         .then(([ordersFromApi, carriages]) => {
           return this.enrichOrders(ordersFromApi, carriages);
         })
         .then((enrichedOrders: EnrichedOrder[]) => {
+          enrichedOrders.forEach((enrich) => {
+            if (!enrich.price) {
+              const ord = this.meOrders.find((v) => v.rideId === enrich.rideId);
+              if (ord) enrich.price = ord.price;
+            }
+          });
           this.store.updateUsersWithOrders(
             enrichedOrders.length
               ? [

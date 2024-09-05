@@ -9,7 +9,7 @@
 
 }
 
-.ride{
+.ride {
   display: flex;
   position: relative;
   padding: 20px;
@@ -18,7 +18,7 @@
   background-color: $medium-white;
   width: 100%;
   box-shadow: $box-shadow;
-
+  min-height: 164px;
 }
 
 .time-wrapper{
@@ -79,6 +79,7 @@
   flex-direction: column;
   gap: 2px;
   text-decoration: none;
+  min-width: 172px;
 }
 
 .price{

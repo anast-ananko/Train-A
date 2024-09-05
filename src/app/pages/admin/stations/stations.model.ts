@@ -175,3 +175,9 @@ export interface MatchStationData {
   lat: number;
   lng: number;
 }
+
+export interface UserOrder {
+  rideId: number;
+  price: number;
+  status: 'active' | 'rejected';
+}

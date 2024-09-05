@@ -5,7 +5,7 @@ import {
   DestroyRef,
   OnInit,
 } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, NgOptimizedImage } from '@angular/common';
 import { TuiIcon } from '@taiga-ui/core';
 import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -22,7 +22,13 @@ import { DateFilterComponent } from './date-filter/date-filter.component';
 @Component({
   selector: 'app-results',
   standalone: true,
-  imports: [ResultsItemComponent, CommonModule, DateFilterComponent, TuiIcon],
+  imports: [
+    ResultsItemComponent,
+    CommonModule,
+    DateFilterComponent,
+    TuiIcon,
+    NgOptimizedImage,
+  ],
   templateUrl: './results.component.html',
   styleUrl: './results.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
