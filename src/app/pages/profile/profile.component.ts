@@ -118,8 +118,7 @@ export class ProfileComponent {
   }
 
   onSaveUpdatedPassword(): void {
-    const newPasswordValue =
-      this.passwordForm.controls.passwordEdit.value.trim();
+    const newPasswordValue = this.passwordForm.controls.passwordEdit.value;
     this.userService
       .updatePassword(newPasswordValue)
       .then(() => console.log('Password was successfully updated'));
