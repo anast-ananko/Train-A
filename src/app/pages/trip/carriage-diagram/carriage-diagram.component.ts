@@ -35,10 +35,10 @@ export class CarriageDiagramComponent implements OnChanges {
   @Output() selectedSeat = new EventEmitter<CarriageObj | undefined>();
   selectedSeats: Seat[] = [];
   rows: Row[] = [];
-  private disablrInit = false;
+  private disableInit = false;
 
   ngOnChanges(): void {
-    if (this.carriageObj && !this.disablrInit) this.initializeSeats();
+    if (this.carriageObj && !this.disableInit) this.initializeSeats();
   }
 
   initializeSeats(): void {
@@ -92,7 +92,7 @@ export class CarriageDiagramComponent implements OnChanges {
     side: 'left' | 'right',
   ): void {
     const seat = this.rows[rowIndex][side][seatIndex];
-    this.disablrInit = true;
+    this.disableInit = true;
     this.clearSeats = false;
     if (!seat.sold) {
       const { active } = seat;
@@ -115,7 +115,7 @@ export class CarriageDiagramComponent implements OnChanges {
       this.selectedSeat.emit(undefined);
     }
     setTimeout(() => {
-      this.disablrInit = false;
+      this.disableInit = false;
     }, 200);
     // console.log(this.selectedSeats);
   }

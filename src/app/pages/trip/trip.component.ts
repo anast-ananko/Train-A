@@ -62,6 +62,23 @@ interface ApiOrders {
   routeId: number;
   rideId: number;
   seatId: number;
+  path: number[];
+  carriages: string[];
+  stationStart: number;
+  stationEnd: number;
+  schedule: Schedule;
+  status: 'active' | 'rejected';
+}
+
+interface ScheduleSegment {
+  time: string[];
+  price: {
+    [key: string]: number;
+  };
+}
+
+interface Schedule {
+  segments: ScheduleSegment[];
 }
 
 @Component({
@@ -281,7 +298,9 @@ export class TripComponent implements OnInit {
     if (this.isLogin()) {
       this.fetchClient.fetch<ApiOrders[]>('/api/order').then((result) => {
         if (result.data) {
+          console.log('INIT RESERVED');
           this.disableReserve = result.data
+            .filter((data) => data.status === 'active')
             .map((data) => data.rideId)
             .includes(this.trip.ride.rideId);
         }
@@ -290,14 +309,6 @@ export class TripComponent implements OnInit {
   }
 
   reserveSeat(): void {
-    const order: UserOrder = {
-      rideId: this.trip.ride.rideId,
-      price: this.train.carTypes[this.reservedData.carriage?.code || '-'].price,
-      status: 'active',
-    };
-    const key = this.userService.me().email || '-';
-    this.indexDBService.writeOrder(key, order);
-
     if (this.isLogin() && !this.disableReserve) {
       const { selectedSeat, carriage } = this.reservedData;
       if (!selectedSeat || !carriage) return;
@@ -324,15 +335,16 @@ export class TripComponent implements OnInit {
             console.error('Error:', result.error);
           }
           this.setSelectedSeat(undefined);
+          carriage.setOccupiedSeats([carriage.convertNumber(selectedSeat)]);
 
-          // const order: UserOrder = {
-          //   rideId: this.trip.ride.rideId,
-          //   price: this.train.carTypes[carriage.code].price,
-          //   status: 'active',
-          // };
-          // const key = this.userService.me().email || '-';
-          // this.indexDBService.writeOrder(key, order);
-          this.cdRef.markForCheck();
+          const order: UserOrder = {
+            rideId: this.trip.ride.rideId,
+            price: this.train.carTypes[carriage.code].price,
+            status: 'active',
+          };
+          const key = this.userService.me().email || '-';
+          this.indexDBService.writeOrder(key, order);
+          this.cdRef.detectChanges();
         });
     } else if (this.disableReserve) {
       this.showNotification(

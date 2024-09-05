@@ -38,43 +38,63 @@ export class ResultsComponent implements OnInit {
   filteredRoutes: Route[] = [];
   availableDates: Date[] = [];
   selectedDate: Date | null = null;
-  searchResponse?: SearchResponse | null;
+  searchResponse: SearchResponse | null | false = false;
   carriagesResponse: Carriage[] | null = null;
+  noErrors = true;
 
   constructor(
     private readonly searchService: SearchService,
     private readonly cdr: ChangeDetectorRef,
     private readonly destroyRef: DestroyRef,
     private readonly route: ActivatedRoute,
-  ) {
-    this.searchService.searchResults$
-      .pipe(takeUntilDestroyed())
+  ) {}
+
+  ngOnInit(): void {
+    this.searchService.errors$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((value) => {
+        // console.log('noErrors = ', value);
+        this.noErrors = value;
+        if (!value) this.reset();
+      });
+
+    this.searchService.resultSearch$
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((searchResult) => {
-        this.searchResponse = searchResult;
-        this.routes = searchResult?.routes || [];
-        this.setAvailableDates();
-        this.cdr.markForCheck();
+        this.noErrors = true;
+        if (searchResult) {
+          this.selectedDate = searchResult.date;
+          this.searchResponse = searchResult.responce;
+          this.routes = this.searchResponse.routes.slice();
+          this.onDateSelected(searchResult.date);
+          this.setAvailableDates();
+          setTimeout(() => this.cdr.markForCheck());
+        } else {
+          this.reset();
+        }
       });
 
     this.searchService.carriagesResults$
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((carriagesResult) => {
         this.carriagesResponse = carriagesResult;
-        this.cdr.markForCheck();
+        // this.cdr.markForCheck();
       });
-  }
 
-  ngOnInit(): void {
     this.route.queryParams
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((queryParams) => {
-        const { from, to } = queryParams;
-        if (!from && !to) {
-          this.routes = [];
-          this.searchResponse = null;
-          setTimeout(() => this.cdr.markForCheck());
-        }
+        const { from, to, date } = queryParams;
+        if (!from && !to && !date) this.reset();
       });
+  }
+
+  reset(): void {
+    this.searchResponse = null;
+    this.selectedDate = null;
+    this.routes = [];
+    setTimeout(() => this.cdr.markForCheck());
+    // this.noErrors = true;
   }
 
   setAvailableDates(): void {
@@ -83,27 +103,29 @@ export class ResultsComponent implements OnInit {
 
     this.routes.forEach((route) => {
       route.schedule.forEach((schedule) => {
-        const fromStationId = this.searchResponse?.from?.stationId;
+        if (this.searchResponse) {
+          const fromStationId = this.searchResponse.from.stationId;
 
-        const fromIndex = route.path.indexOf(fromStationId!);
+          const fromIndex = route.path.indexOf(fromStationId!);
 
-        if (fromIndex !== -1) {
-          const firstSegment = schedule.segments[fromIndex];
-          if (firstSegment) {
-            const localDate = new Date(firstSegment.time[0]);
-            // console.log('Local Date:', localDate);
+          if (fromIndex !== -1) {
+            const firstSegment = schedule.segments[fromIndex];
+            if (firstSegment) {
+              const localDate = new Date(firstSegment.time[0]);
+              // console.log('Local Date:', localDate);
 
-            const dateWithoutTimeNumber = new Date(
-              localDate.getFullYear(),
-              localDate.getMonth(),
-              localDate.getDate(),
-            ).getTime();
-            // console.log('Date Without Time Number:', dateWithoutTimeNumber);
+              const dateWithoutTimeNumber = new Date(
+                localDate.getFullYear(),
+                localDate.getMonth(),
+                localDate.getDate(),
+              ).getTime();
+              // console.log('Date Without Time Number:', dateWithoutTimeNumber);
 
-            if (!uniqueDateNumbers.has(dateWithoutTimeNumber)) {
-              uniqueDateNumbers.add(dateWithoutTimeNumber);
-              uniqueDatesWithTime.push(localDate);
-              // console.log('Unique Dates:', uniqueDateNumbers);
+              if (!uniqueDateNumbers.has(dateWithoutTimeNumber)) {
+                uniqueDateNumbers.add(dateWithoutTimeNumber);
+                uniqueDatesWithTime.push(localDate);
+                // console.log('Unique Dates:', uniqueDateNumbers);
+              }
             }
           }
         }
@@ -120,17 +142,16 @@ export class ResultsComponent implements OnInit {
   }
 
   onDateSelected(selectedDate: Date): void {
-    // console.log('Selected Date:', selectedDate.toISOString());
     const selectedDateNumber = new Date(
       selectedDate.getFullYear(),
       selectedDate.getMonth(),
       selectedDate.getDate(),
     ).getTime();
 
-    const fromStationId = this.searchResponse?.from?.stationId;
-    this.filteredRoutes = this.routes
-      .map((route) => {
-        const fromIndex = route.path.indexOf(fromStationId!);
+    if (this.searchResponse) {
+      const fromStationId = this.searchResponse.from.stationId;
+      this.filteredRoutes = this.routes.map((route) => {
+        const fromIndex = route.path.indexOf(fromStationId);
 
         if (fromIndex > -1) {
           const filteredSchedules = route.schedule.filter((schedule) => {
@@ -150,29 +171,9 @@ export class ResultsComponent implements OnInit {
           return { ...route, schedule: filteredSchedules };
         }
         return route;
-      })
-      .filter((route) => route.schedule.length > 0);
-
-    console.log('Filtered Routes:', this.filteredRoutes.length);
+      });
+      // .filter((route) => route.schedule.length > 0);
+    }
     this.cdr.markForCheck();
   }
-
-  // saveSearchResults(): void {
-  //   const searchResults = {
-  //     routes: this.routes,
-  //     searchResponse: this.searchResponse,
-  //     availableDates: this.availableDates,
-  //   };
-  //   localStorage.setItem('searchResults', JSON.stringify(searchResults));
-  // }
-
-  // loadSearchResults(): void {
-  //   const savedResults = localStorage.getItem('searchResults');
-  //   if (savedResults) {
-  //     const searchResults = JSON.parse(savedResults);
-  //     this.routes = searchResults.routes;
-  //     this.searchResponse = searchResults.searchResponse;
-  //     this.availableDates = searchResults.availableDates;
-  //   }
-  // }
 }

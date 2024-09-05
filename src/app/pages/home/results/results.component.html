@@ -1,39 +1,65 @@
 @if (
-  routes.length &&
-  searchResponse?.from?.stationId &&
-  searchResponse?.to?.stationId
+  searchResponse && searchResponse.from.stationId && searchResponse.to.stationId
 ) {
-  <app-date-filter
-    [dates]="availableDates"
-    (dateSelected)="onDateSelected($event)"
-  ></app-date-filter>
-
-  @if (filteredRoutes.length > 0) {
-    <app-results-item
-      *ngFor="let route of filteredRoutes"
-      [route]="route"
-      [fromCity]="searchResponse?.from?.city ?? ''"
-      [toCity]="searchResponse?.to?.city ?? ''"
-      [fromStationId]="searchResponse?.from?.stationId ?? null"
-      [toStationId]="searchResponse?.to?.stationId ?? null"
-      [carriagesResults]="carriagesResponse || []"
-    ></app-results-item>
+  @if (searchResponse.from.stationId === searchResponse.to.stationId) {
+    <div class="no-trains-found">
+      <tui-icon
+        class="no-train-icon"
+        icon="@tui.material.filled.error"
+      ></tui-icon>
+      {{
+        "You don't need to go anywhere. The departure station is the same as the destination station."
+      }}
+    </div>
+  } @else {
+    @if (filteredRoutes.length > 0 && noErrors) {
+      <app-date-filter
+        [dates]="availableDates"
+        (dateSelected)="onDateSelected($event)"
+      ></app-date-filter>
+      @for (route of filteredRoutes; track $index) {
+        @if (route.schedule.length > 0) {
+          <app-results-item
+            [route]="route"
+            [fromCity]="searchResponse.from.city"
+            [toCity]="searchResponse.to.city"
+            [fromStationId]="searchResponse.from.stationId"
+            [toStationId]="searchResponse.to.stationId"
+            [carriagesResults]="carriagesResponse || []"
+          ></app-results-item>
+        }
+      }
+      <!-- <app-results-item
+        *ngFor="let route of filteredRoutes"
+        [route]="route"
+        [fromCity]="searchResponse.from.city"
+        [toCity]="searchResponse.to.city"
+        [fromStationId]="searchResponse.from.stationId"
+        [toStationId]="searchResponse.to.stationId"
+        [carriagesResults]="carriagesResponse || []"
+      ></app-results-item> -->
+    } @else {
+      <div class="no-trains-found">
+        <tui-icon
+          class="no-train-icon"
+          icon="@tui.material.filled.railway_alert"
+        ></tui-icon>
+        {{ "No trains found" }}
+      </div>
+    }
   }
 } @else {
   <div class="no-trains-found">
-    @if (searchResponse === undefined) {
+    @if (noErrors) {
+      <img src="train.png" alt="train" />
+    } @else {
       <tui-icon
         class="no-train-icon"
         icon="@tui.material.filled.railway_alert"
       ></tui-icon>
       {{
-        searchResponse
-          ? "No trains found"
-          : "Unfortunately, our trains do not travel on this route.\nTry a different search term"
+        "Unfortunately, our trains do not travel on this route.\nTry a different search term"
       }}
-    } @else {
-      <!-- <tui-icon class="train-icon" icon="@tui.material.filled.train"></tui-icon> -->
-      <img src="train.png" alt="train" />
     }
   </div>
 }

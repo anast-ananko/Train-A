@@ -11,6 +11,11 @@ import {
   StationResponse,
 } from '../search.models';
 
+export interface SearchResultsData {
+  responce: SearchResponse;
+  date: Date;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -29,6 +34,11 @@ export class SearchService {
     null,
   );
 
+  private readonly noErrorsSubject = new BehaviorSubject<boolean>(true);
+
+  resultsSubject = new BehaviorSubject<SearchResultsData | null>(null);
+  resultSearch$ = this.resultsSubject.asObservable();
+
   searchResults$: Observable<SearchResponse | null> =
     this.searchResultsSubject.asObservable();
 
@@ -40,6 +50,8 @@ export class SearchService {
 
   statiosResults$: Observable<StationResponse | null> =
     this.stationSubject.asObservable();
+
+  errors$: Observable<boolean> = this.noErrorsSubject.asObservable();
 
   constructor(private readonly fetchClient: FetchClient) {}
 
@@ -54,10 +66,19 @@ export class SearchService {
     if (result && result.data) {
       this.searchResultsSubject.next(result.data);
     } else {
-      this.searchResultsSubject.next(null);
+      // this.searchResultsSubject.next(false);
     }
 
     return result;
+  }
+
+  setSearchResult(data: SearchResultsData | null): void {
+    this.resultsSubject.next(data);
+  }
+
+  setError(): void {
+    // console.log('SET ERROR');
+    this.noErrorsSubject.next(false);
   }
 
   async getRideDetails(

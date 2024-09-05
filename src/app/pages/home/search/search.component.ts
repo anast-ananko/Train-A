@@ -177,48 +177,54 @@ export class SearchComponent implements OnInit {
       )
       .subscribe((result) => setSuggestions(result));
 
-    this.route.queryParams
-      .pipe(takeUntilDestroyed(this.destroyRef))
-      .subscribe((queryParams) => {
-        const fromCity = queryParams['from'];
-        const toCity = queryParams['to'];
-        if (fromCity && toCity) {
-          this.searchForm.patchValue({
-            fromCity,
-            toCity,
-          });
-        }
-        const { date } = queryParams;
-        if (date) {
-          const dateObj = new Date(Number(date));
-          const tuidateObj = new TuiDay(
-            dateObj.getFullYear(),
-            dateObj.getMonth(),
-            dateObj.getDate(),
-          );
-          this.searchForm.controls.travelDate.setValue(tuidateObj);
-          if (queryParams['tm'] === 'true') {
-            const tuitimeObj = new TuiTime(
-              dateObj.getHours(),
-              dateObj.getMinutes(),
-            );
-            this.searchForm.controls.travelTime.setValue(tuitimeObj);
-          } else {
-            this.searchForm.controls.travelTime.setValue(null);
-          }
-        }
-        if (fromCity && toCity) {
-          setTimeout(() => this.onSubmit(), 200);
-        } else {
-          const { controls } = this.searchForm;
-          if (controls.fromCity.value) controls.fromCity.setValue('');
-          if (controls.toCity.value) controls.toCity.setValue('');
-          if (controls.travelDate.value) {
-            controls.travelTime.setValue(null);
-            controls.travelDate.setValue(null);
-          }
-        }
+    this.autoSubmit();
+    // this.route.queryParams
+    //   .pipe(takeUntilDestroyed(this.destroyRef))
+    //   .subscribe((queryParams) => {
+
+    //   });
+  }
+
+  autoSubmit(): void {
+    const { queryParams } = this.route.snapshot;
+    const fromCity = queryParams['from'];
+    const toCity = queryParams['to'];
+    if (fromCity && toCity) {
+      this.searchForm.patchValue({
+        fromCity,
+        toCity,
       });
+    }
+    const { date } = queryParams;
+    if (date) {
+      const dateObj = new Date(Number(date));
+      const tuidateObj = new TuiDay(
+        dateObj.getFullYear(),
+        dateObj.getMonth(),
+        dateObj.getDate(),
+      );
+      this.searchForm.controls.travelDate.setValue(tuidateObj);
+      if (queryParams['tm'] === 'true') {
+        const tuitimeObj = new TuiTime(
+          dateObj.getHours(),
+          dateObj.getMinutes(),
+        );
+        this.searchForm.controls.travelTime.setValue(tuitimeObj);
+      } else {
+        this.searchForm.controls.travelTime.setValue(null);
+      }
+    }
+    if (fromCity && toCity) {
+      setTimeout(() => this.onSubmit(), 100);
+    } else {
+      const { controls } = this.searchForm;
+      if (controls.fromCity.value) controls.fromCity.setValue('');
+      if (controls.toCity.value) controls.toCity.setValue('');
+      if (controls.travelDate.value) {
+        controls.travelTime.setValue(null);
+        controls.travelDate.setValue(null);
+      }
+    }
   }
 
   // Swap the values of "From" and "To" cities
@@ -266,80 +272,98 @@ export class SearchComponent implements OnInit {
   }
 
   onSubmit(): void {
+    // this.searchService.clearSearchResults();
+    this.searchService.setSearchResult(null);
     const formValue = this.searchForm.value;
+    this.cdr.markForCheck();
+    setTimeout(() => {
+      const promises: Promise<Suggestion | undefined>[] = [];
 
-    const promises: Promise<Suggestion | undefined>[] = [];
-
-    const pushPromise = (frmValue: string | undefined): void => {
-      const baseCity = this.searchHintService.getLocation(frmValue);
-      if (!baseCity && frmValue) {
-        const fromCityPromise = this.searchHintService
-          .getLocationPhoton(frmValue)
-          .then((res1) => {
-            const [city1] = res1;
-            if (!city1) {
-              return this.searchHintService
-                .getLocationArcgis(frmValue)
-                .then((res2) => {
-                  const [city2] = res2;
-                  return city2;
-                });
-            }
-            return city1;
-          });
-        promises.push(fromCityPromise);
-      } else {
-        promises.push(Promise.resolve(baseCity));
-      }
-    };
-    pushPromise(formValue.fromCity);
-    pushPromise(formValue.toCity);
-
-    Promise.all(promises)
-      .then(([fromCity, toCity]) => {
-        if (fromCity && toCity) {
-          const { travelDate, travelTime } = formValue;
-          const dateObj = travelDate
-            ? new Date(
-                travelDate.year,
-                travelDate.month,
-                travelDate.day,
-                travelTime?.hours || 0,
-                travelTime?.minutes || 0,
-              )
-            : undefined;
-
-          // const formattedTime = dateObj ? { time: dateObj.toISOString() } : {};
-          const formattedTime = dateObj ? { time: dateObj.getTime() } : {};
-
-          const request = {
-            fromLatitude: fromCity.lat,
-            fromLongitude: fromCity.lng,
-            toLatitude: toCity.lat,
-            toLongitude: toCity.lng,
-            ...formattedTime,
-          };
-          // console.log('>>', request);
-          this.searchService.getSearchResults(request).then((result) => {
-            this.router.navigate(['/'], {
-              queryParams: {
-                from: fromCity.name,
-                to: toCity.name,
-                ...(dateObj
-                  ? { date: dateObj.getTime(), tm: !!travelTime?.hours }
-                  : {}),
-              },
+      const pushPromise = (frmValue: string | undefined): void => {
+        const baseCity = this.searchHintService.getLocation(frmValue);
+        if (!baseCity && frmValue) {
+          const fromCityPromise = this.searchHintService
+            .getLocationArcgis(frmValue)
+            .then((res1) => {
+              const [city1] = res1;
+              // if (!city1) {
+              //   return this.searchHintService
+              //     .getLocationArcgis(frmValue)
+              //     .then((res2) => {
+              //       const [city2] = res2;
+              //       return city2;
+              //     });
+              // }
+              return city1;
             });
-
-            console.log('Search Results:', result);
-          });
-          this.searchService.getCarriages().then((carriages) => {
-            console.log('Carriage Results:', carriages);
-          });
+          promises.push(fromCityPromise);
+        } else {
+          promises.push(Promise.resolve(baseCity));
         }
-      })
-      .catch((error) => {
-        console.error('Error:', error);
-      });
+      };
+      pushPromise(formValue.fromCity);
+      pushPromise(formValue.toCity);
+
+      Promise.all(promises)
+        .then(([fromCity, toCity]) => {
+          if (fromCity && toCity) {
+            const { travelDate, travelTime } = formValue;
+            const dateObj = travelDate
+              ? new Date(
+                  travelDate.year,
+                  travelDate.month,
+                  travelDate.day,
+                  travelTime?.hours || new Date().getHours(),
+                  travelTime?.minutes || new Date().getMinutes(),
+                )
+              : undefined;
+
+            // const formattedTime = dateObj
+            //   ? { time: dateObj.toUTCString() }
+            //   : {};
+
+            const formattedTime = dateObj ? { time: dateObj.getTime() } : {};
+
+            const request = {
+              fromLatitude: fromCity.lat,
+              fromLongitude: fromCity.lng,
+              toLatitude: toCity.lat,
+              toLongitude: toCity.lng,
+              ...formattedTime,
+            };
+            // console.log('>>', request);
+            this.searchService.getSearchResults(request).then((result) => {
+              if (result.data) {
+                this.router.navigate(['/'], {
+                  queryParams: {
+                    from: fromCity.name,
+                    to: toCity.name,
+                    ...(dateObj
+                      ? { date: dateObj.getTime(), tm: !!travelTime?.hours }
+                      : {}),
+                  },
+                });
+                console.log('Search Results:', result);
+                this.searchService.setSearchResult({
+                  responce: result.data,
+                  date: dateObj || new Date(),
+                });
+              } else {
+                this.searchService.setError();
+              }
+            });
+            this.searchService.getCarriages().then((carriages) => {
+              console.log('Carriage Results:', carriages);
+            });
+          } else {
+            console.log('Nothing Results');
+            this.searchService.setError();
+          }
+        })
+        .catch((error) => {
+          console.error('Error:', error);
+          this.searchService.setError();
+        });
+    });
   }
 }
