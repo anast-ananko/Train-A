@@ -121,6 +121,10 @@ header{
   white-space: nowrap;
 }
 
+.route-button {
+  min-width: 120px;
+}
+
 .route-button, .go-back{
   padding: 5px 7px;
   border-radius: $border-radius;
@@ -132,11 +136,6 @@ header{
   &:hover{
     background-color: $color-primary-4;
   }
-}
-
-
-.route-button {
-  min-width: 120px;
 }
 
 .route-id{
@@ -335,7 +334,6 @@ header{
 }
 
 @media screen and (max-width: 730px) {
-
   .ride{
     flex-direction: column;
     align-items: center;
@@ -395,12 +393,19 @@ header{
 }
 
 @media screen and (max-width: 480px) {
+  .route-button {
+    min-width: auto;
+  }
   .station-wrapper {
     gap: 28px;
   }
 }
 
 @media screen and (max-width: 430px) {
+  .route-button {
+    padding-left: 3px;
+    padding-right: 3px;
+  }
   .price{
     width: 100%;
   }

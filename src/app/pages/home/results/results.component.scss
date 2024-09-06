@@ -10,7 +10,8 @@
 }
 
 .no-trains-found{
-  font-size: 30px;
+  font-size: 1.89rem;
+  line-height: 2.8rem;
   height: 100%;
   color: $color-primary-3;
   margin: 30px;
@@ -18,7 +19,7 @@
   white-space: pre-line;
 }
 .no-train-icon {
-  font-size: 50px;
+  font-size: 2.8rem;
   color: $color-primary-3;
 }
 
@@ -28,3 +29,25 @@ img {
   filter: opacity(30%) grayscale(100%);
   margin-top: 40px;
 }
+
+
+@media (max-width: 500px) {
+  .no-trains-found{
+    font-size: 1.6rem;
+    line-height: 2.15rem;
+  }
+  .no-train-icon {
+    font-size: 2.15rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .no-trains-found{
+    font-size: 1.4rem;
+    line-height: 1.8rem;
+  }
+  .no-train-icon {
+    font-size: 1.8rem;
+  }
+}
+
