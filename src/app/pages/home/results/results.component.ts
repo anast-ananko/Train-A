@@ -53,7 +53,6 @@ export class ResultsComponent implements OnInit {
     this.searchService.errors$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((value) => {
-        // console.log('noErrors = ', value);
         this.noErrors = value;
         if (!value) this.reset();
       });
@@ -147,7 +146,6 @@ export class ResultsComponent implements OnInit {
       selectedDate.getMonth(),
       selectedDate.getDate(),
     ).getTime();
-
     if (this.searchResponse) {
       const fromStationId = this.searchResponse.from.stationId;
       this.filteredRoutes = this.routes.map((route) => {

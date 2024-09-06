@@ -1,4 +1,4 @@
-<ng-container *ngFor="let schedule of route?.schedule">
+@for (schedule of route?.schedule; track $index; let trainIndex = $index) {
   <ng-container *ngIf="getSegmentDetails(schedule) as details">
     <div class="ride">
       <div class="time-wrapper">
@@ -32,43 +32,28 @@
           <strong>{{ toCity }}</strong>
         </div>
       </div>
-      <div class="price-wrapper" *ngIf="details.totalPrices as prices">
-        <!-- <a
-          [routerLink]="['/trip', details.rideId]"
-          [queryParams]="{
-            from: fromStationId,
-            to: toStationId,
-            car: price.key,
-          }"
-          (click)="detailService.detailSubject.next(details)"
-          class="price-wrapper"
-        > -->
-        <button
-          (click)="selectCarAndNavigate(details, price.key)"
-          class="price"
-          *ngFor="let price of prices | keyvalue"
-        >
-          <span class="price-text"
-            >{{ details.carClassNames[price.key] }}:
-            {{ price.value / 10 | currency }}</span
-          >
-          <ng-container *ngFor="let seat of details.availableSeats">
-            <ng-container *ngIf="seat.carriageName === price.key">
-              <span class="available-seats"
-                >{{ seat.availableSeats }} seats</span
-              >
-            </ng-container>
-          </ng-container>
-        </button>
-        <!-- </a> -->
+      <!-- --------------------------- -->
+      <div class="price-wrapper">
+        @for (car of trainStatistic($index); track car.code) {
+          <button class="price" (click)="navigateToTrip(car.code, trainIndex)">
+            <span class="price-text"
+              >{{ car.name }}: {{ car.price / 10 | currency }}</span
+            >
+            <span class="available-seats">{{ car.availableSeats }} seats</span>
+          </button>
+        }
       </div>
-      <button class="route-button" (click)="stationsRequest(schedule)">
-        <tui-icon
-          class="train-icon btn"
-          icon="@tui.material.filled.train"
-        ></tui-icon>
-        Route: {{ route?.id }}
-      </button>
+      <!-- --------------------------- -->
+      <div class="route-button-wrapper">
+        <button class="route-button" (click)="stationsRequest(schedule)">
+          <tui-icon
+            class="train-icon btn"
+            icon="@tui.material.filled.train"
+          ></tui-icon>
+          Route: {{ route?.id }}
+        </button>
+        #{{ trainRideId($index) }}
+      </div>
       <!-- ------------------------------------------------------------------ -->
       <ng-template #template let-data="data" let-observer>
         <div class="route-details">
@@ -121,4 +106,4 @@
       </ng-template>
     </div>
   </ng-container>
-</ng-container>
+}

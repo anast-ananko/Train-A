@@ -20,6 +20,7 @@
       @for (route of filteredRoutes; track $index) {
         @if (route.schedule.length > 0) {
           <app-results-item
+            [scheduleIndex]="$index"
             [route]="route"
             [fromCity]="searchResponse.from.city"
             [toCity]="searchResponse.to.city"
@@ -29,15 +30,6 @@
           ></app-results-item>
         }
       }
-      <!-- <app-results-item
-        *ngFor="let route of filteredRoutes"
-        [route]="route"
-        [fromCity]="searchResponse.from.city"
-        [toCity]="searchResponse.to.city"
-        [fromStationId]="searchResponse.from.stationId"
-        [toStationId]="searchResponse.to.stationId"
-        [carriagesResults]="carriagesResponse || []"
-      ></app-results-item> -->
     } @else {
       <div class="no-trains-found">
         <tui-icon

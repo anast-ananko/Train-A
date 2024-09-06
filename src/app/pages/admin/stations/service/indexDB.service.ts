@@ -625,7 +625,15 @@ export class IndexDBService {
             const match = carriage.code.match(/^carriage(\d+)$/);
             if (match && carriage.code === carriage.name) {
               const number = match[1];
-              carriage.name = `${number}st class`;
+              if (number === '1') {
+                carriage.name = `${number}st class`;
+              } else if (number === '2') {
+                carriage.name = `${number}nd class`;
+              } else if (number === '3') {
+                carriage.name = `${number}rd class`;
+              } else {
+                carriage.name = `${number}th class`;
+              }
               cursor.update(carriage);
             }
             cursor.continue();

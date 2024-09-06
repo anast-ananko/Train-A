@@ -108,10 +108,15 @@
   white-space: nowrap;
 }
 
-.route-button{
+.route-button-wrapper {
   position: absolute;
   bottom: 10px;
   left: 20px;
+  color: $medium-light-grey;
+}
+
+.route-button{
+  margin-right: 4px;
   padding: 5px 10px;
   border-radius: $border-radius;
   color: $medium-white;

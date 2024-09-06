@@ -5,6 +5,7 @@ import {
   inject,
   ViewChild,
   TemplateRef,
+  OnInit,
 } from '@angular/core';
 
 import { CommonModule } from '@angular/common';
@@ -27,7 +28,7 @@ import {
 } from '../../../../shared/helpers/date-utils';
 import { getSegmentDetails } from '../../search/services/segment-details.utils';
 import { SearchService } from '../../search/services/search.service';
-// import { TrainObj } from '../../../trip/carriage.object';
+import { TrainObj, UniqueCarriage } from '../../../trip/carriage.object';
 
 @Component({
   selector: 'app-results-item',
@@ -37,10 +38,11 @@ import { SearchService } from '../../search/services/search.service';
   styleUrl: './results-item.component.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ResultsItemComponent {
+export class ResultsItemComponent implements OnInit {
   private readonly dialogs = inject(TuiDialogService);
+  private readonly trains: TrainObj[] = [];
   @ViewChild('template', { static: false }) template!: TemplateRef<unknown>;
-
+  @Input() scheduleIndex: number | null = null;
   @Input() route: Route | null = null;
   @Input() fromCity: string = '';
   @Input() toCity: string = '';
@@ -62,6 +64,46 @@ export class ResultsItemComponent {
     readonly router: Router,
   ) {}
 
+  ngOnInit(): void {
+    this.calcTrains();
+  }
+
+  calcTrains(): void {
+    if (!this.route || !this.fromStationId || !this.toStationId) return;
+
+    const fromIndexInPath = this.route.path.indexOf(this.fromStationId);
+    const toIndexInPath = this.route.path.indexOf(this.toStationId);
+
+    this.route.schedule.forEach((schedule) => {
+      const train = new TrainObj(this.route!.carriages, this.carriagesResults);
+      train.rideId = schedule.rideId;
+      const activeSegments = schedule.segments.slice(
+        fromIndexInPath,
+        toIndexInPath,
+      );
+      const occupiedSeatsTotal = [
+        ...new Set(activeSegments.flatMap((segment) => segment.occupiedSeats)),
+      ];
+      train.carriages.forEach((carObj) =>
+        carObj.setOccupiedSeats(occupiedSeatsTotal),
+      );
+      activeSegments.forEach((segment) => {
+        Object.keys(segment.price).forEach((key) => {
+          train.carTypes[key].price += segment.price[key];
+        });
+      });
+      this.trains.push(train);
+    });
+  }
+
+  trainStatistic(index: number): UniqueCarriage[] {
+    return this.trains[index].getUniqueCarriages();
+  }
+
+  trainRideId(index: number): number | undefined {
+    return this.trains[index]?.rideId;
+  }
+
   getSegmentDetails(schedule: Schedule): SegmentDetails | null {
     return getSegmentDetails(
       this.route,
@@ -75,14 +117,12 @@ export class ResultsItemComponent {
     );
   }
 
-  selectCarAndNavigate(details: SegmentDetails, priceKey: string): void {
-    this.car = priceKey;
-    this.detailService.detailSubject.next(details);
-    this.router.navigate(['/trip', details.rideId], {
+  navigateToTrip(carCode: string, index: number): void {
+    this.router.navigate(['/trip', this.trainRideId(index)], {
       queryParams: {
         from: this.fromStationId,
         to: this.toStationId,
-        car: priceKey,
+        car: carCode,
       },
     });
   }
@@ -95,7 +135,6 @@ export class ResultsItemComponent {
         console.error(result.error);
       }
       const segmentDetails = this.getSegmentDetails(schedule);
-      console.log('>>>>>>>segmentDetails: ', segmentDetails);
       if (segmentDetails) {
         setTimeout(() => {
           this.showDialog(this.template, segmentDetails);

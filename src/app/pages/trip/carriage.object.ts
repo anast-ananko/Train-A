@@ -1,11 +1,12 @@
 import { Carriage, CarriageWithPrice } from '../home/search/search.models';
 
-interface UniqueCarriage {
+export interface UniqueCarriage {
   code: string;
   name: string;
   count: number;
   availableSeats: number;
   price: number;
+  rideId?: number;
 }
 
 export class CarriageObj {
@@ -78,6 +79,7 @@ export class CarriageObj {
 export class TrainObj {
   carriages: CarriageObj[] = [];
   carTypes: { [key: string]: CarriageWithPrice } = {};
+  rideId?: number;
 
   constructor(carCodes: string[], carTypes: Carriage[]) {
     let previous: CarriageObj | null = null;
@@ -139,6 +141,7 @@ export class TrainObj {
         count: carriageMap[code].countInTrain,
         availableSeats: carriageMap[code].availableSeats,
         price: this.carTypes[code].price,
+        rideId: this.rideId,
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
   }
