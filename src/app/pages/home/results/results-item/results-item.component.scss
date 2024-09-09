@@ -1,12 +1,11 @@
 @import "../../../../../styles.scss";
 
-:host{
+:host {
   display: flex;
   flex-direction: column;
   width: 1600px;
   max-width: 98%;
   gap: 1rem;
-
 }
 
 .ride {
@@ -21,13 +20,12 @@
   min-height: 164px;
 }
 
-.time-wrapper{
+.time-wrapper {
   flex: 1;
   display: flex;
   gap: 10px;
   font-size: $font-size-large;
   text-transform: capitalize;
-
 }
 
 .duration {
@@ -43,7 +41,7 @@
   width: 100%;
   display: flex;
   align-items: center;
-  gap:2px;
+  gap: 2px;
 }
 
 .line {
@@ -52,21 +50,22 @@
   background-color: $color-primary-3;
 }
 
-.location-icon, .train-icon {
- font-size: $font-size-xxlarge;
+.location-icon,
+.train-icon {
+  font-size: $font-size-xxlarge;
   color: $color-primary-3;
 }
 
-.train-icon.btn{
+.train-icon.btn {
   color: $completely-white;
 }
 
-.duration-text{
+.duration-text {
   white-space: nowrap;
 }
 
-
-.start, .end {
+.start,
+.end {
   min-width: 100px;
   white-space: nowrap;
   display: flex;
@@ -74,7 +73,7 @@
   gap: 10px;
 }
 
-.price-wrapper{
+.price-wrapper {
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -82,29 +81,28 @@
   min-width: 172px;
 }
 
-.price{
+.price {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 4px;
   padding: 5px 10px;
   border-radius: 10px;
-  // color: $medium-white;
   background-color: $color-secondary-a-5;
   border: 1px solid $color-primary-2;
   font-size: $font-size-large;
 
-  &:hover{
+  &:hover {
     background-color: $color-secondary-a-4;
   }
 }
 
-.available-seats{
+.available-seats {
   font-size: $font-size-small;
   color: $color-primary-2;
 }
 
-.price-text{
+.price-text {
   white-space: nowrap;
 }
 
@@ -115,7 +113,7 @@
   color: $medium-light-grey;
 }
 
-.route-button{
+.route-button {
   margin-right: 4px;
   padding: 5px 10px;
   border-radius: $border-radius;
@@ -123,12 +121,13 @@
   background-color: $color-primary-2;
   border: none;
   font-size: $font-size-medium;
-  &:hover{
+
+  &:hover {
     background-color: $color-primary-4;
   }
 }
 
-.route-id{
+.route-id {
   font-size: $font-size-large;
   font-weight: bold;
   width: 100%;
@@ -151,7 +150,8 @@
   gap: 90px;
 }
 
-.arrival-departure-column, .time-column {
+.arrival-departure-column,
+.time-column {
   width: 60px;
   text-align: right;
   padding-right: 10px;
@@ -185,47 +185,38 @@
 
 .station-column {
   white-space: nowrap;
-  // padding-left: 10px;
 }
 
 .station-name {
   margin: 0;
   font-weight: bold;
   text-transform: capitalize;
-
 }
 
-// .trip-link {
-//   text-decoration: none;
-// }
-
-
 @media screen and (max-width: 730px) {
-
-  .ride{
+  .ride {
     flex-direction: column;
     align-items: center;
   }
 
-  .price-wrapper{
+  .price-wrapper {
     margin: 15px 0 30px 0;
     justify-content: center;
     flex-direction: row;
     flex-wrap: wrap;
     gap: 10px;
   }
-  .price{
+
+  .price {
     font-size: $font-size-medium;
     flex: flex-grow 1;
-    // width: 30%;
   }
 
-  .time-wrapper{
+  .time-wrapper {
     width: 100%;
     justify-content: space-between;
   }
 }
-
 
 @media screen and (max-width: 600px) {
   .station-wrapper {
@@ -234,35 +225,31 @@
 }
 
 @media screen and (max-width: 500px) {
-
-  .ride{
+  .ride {
     flex-direction: column;
     padding: 10px 8px;
   }
 
-  .time-wrapper{
-    // font-size: $font-size-xsmall;
+  .time-wrapper {
     justify-content: space-between;
     gap: 2px;
-    // flex-direction: column;
   }
 
-  .price-wrapper{
+  .price-wrapper {
     margin: 10px 0 40px 0;
-
   }
-  .price{
+  .price {
     font-size: $font-size-medium;
-    // width: 30%;
   }
 
   .duration {
-    font-size: $font-size-small;;
+    font-size: $font-size-small;
     min-width: 100px;
     gap: 2px;
   }
 
-  .start, .end {
+  .start,
+  .end {
     min-width: auto;
     display: flex;
     flex-direction: column;
@@ -277,7 +264,7 @@
 }
 
 @media screen and (max-width: 430px) {
-  .price{
+  .price {
     width: 100%;
   }
 }

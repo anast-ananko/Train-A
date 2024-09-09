@@ -17,12 +17,6 @@ export class AuthFetchInterceptor implements FetchInterceptor {
     const token = this.store.token();
 
     if (isLocalApi && token) {
-      // if (!options.headers) {
-      //   options.headers = new Headers();
-      // }
-
-      // (options.headers as Headers).append('Authorization', `Bearer ${token}`);
-
       if (!options.headers) {
         options.headers = {};
       }

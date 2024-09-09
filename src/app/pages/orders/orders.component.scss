@@ -6,6 +6,7 @@
   gap: 1rem;
   box-sizing: border-box;
   padding: 0 1rem 0 0;
+
   tui-icon {
     width: 2rem;
     height: 2rem;
@@ -57,6 +58,7 @@ button {
   margin-bottom: 1rem;
   border: 1px solid $light-grey;
   @include title-common();
+
   & tui-icon {
     color: $medium-grey;
   }
@@ -68,6 +70,7 @@ button {
   flex-wrap: wrap;
   align-items: center;
 }
+
 .ends-connection {
   display: flex;
   align-items: center;
@@ -237,8 +240,4 @@ button {
   .time-block {
     width: min-content;
   }
-
-  // .route-line {
-  //   height: 30px;
-  // }
 }

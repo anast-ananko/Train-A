@@ -1,5 +1,4 @@
 import { Injectable, inject } from '@angular/core';
-// import { StorageService } from './storage.service';
 import { Router } from '@angular/router';
 import { Store } from '../../store/store';
 import { FetchClient } from './fetch/fetchClient.service';
@@ -114,7 +113,7 @@ export class UserService {
     if (!this.store.token()) return this.missingTokenError();
     return new Promise<ApiResult<UserData>>((resolve): void => {
       this.fetchClient.fetch<UserData>('/api/profile').then((result) => {
-        if (result.error && this.store.token()) this.store.updateToken(); // delete invalid token
+        if (result.error && this.store.token()) this.store.updateToken();
         if (result.data) {
           this.store.updateUserData(result.data);
           resolve({ data: result.data });
@@ -163,7 +162,6 @@ export class UserService {
   }
 
   getStations(): void {
-    // WIP
     this.fetchClient
       .fetch<{ stations: string }>('/api/station')
       .then((result) => {

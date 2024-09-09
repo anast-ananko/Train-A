@@ -273,8 +273,6 @@ export class StationsComponent implements OnInit {
     this.loadStantions();
     this.searchHintService.getHint();
     passiveSupport({
-      // debug: true,
-      // events: ['touchstart', 'touchmove', 'wheel'],
       listeners: [
         {
           element:

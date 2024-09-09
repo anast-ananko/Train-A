@@ -7,12 +7,10 @@ import {
   TemplateRef,
   OnInit,
 } from '@angular/core';
-
 import { CommonModule } from '@angular/common';
 import { TuiIcon, TuiDialogContext, TuiDialogService } from '@taiga-ui/core';
 import type { PolymorpheusContent } from '@taiga-ui/polymorpheus';
 import { Router } from '@angular/router';
-// import { RouterLink } from '@angular/router';
 import { DetailService } from '../../search/services/detail.service';
 import {
   Route,

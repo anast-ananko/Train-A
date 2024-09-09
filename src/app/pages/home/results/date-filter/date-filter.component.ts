@@ -5,7 +5,6 @@ import {
   Output,
   EventEmitter,
   ChangeDetectorRef,
-  // OnInit,
   OnChanges,
 } from '@angular/core';
 
@@ -62,7 +61,6 @@ export class DateFilterComponent implements OnChanges {
   }
 
   selectDate(date: Date, index = 0): void {
-    // console.log('Date Selected in DateFilterComponent:', date);
     this.dateSelected.emit(date);
     this.selectedIndex = index;
   }

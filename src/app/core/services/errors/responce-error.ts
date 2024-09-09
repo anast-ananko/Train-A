@@ -76,12 +76,6 @@ export class ResponseError extends Error {
       ...body,
     };
   }
-
-  // used in json serialization:
-  private toJSON(): Record<string, unknown> {
-    const { bodyUnknown, ...rest } = this;
-    return rest;
-  }
 }
 
 export function handleError(error: unknown): ResponseError | unknown {
