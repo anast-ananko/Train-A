@@ -272,6 +272,14 @@ export class StationsComponent implements OnInit {
   ngOnInit(): void {
     this.loadStantions();
     this.searchHintService.getHint();
+    /*
+     * Below the lines to analyze the
+     * passiveSupport settings check
+     */
+
+    // debug: true,
+    // events: ['touchstart', 'touchmove', 'wheel'],
+
     passiveSupport({
       listeners: [
         {

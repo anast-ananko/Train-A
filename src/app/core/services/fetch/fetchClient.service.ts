@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { handleError, ResponseError } from '../errors/responce-error';
 import { FetchInterceptorService } from './fetchInterceptor.service';
 import { FetchOptions, FetchParams, FetchResult } from './fetch.model';
+// import { SHA256 } from 'crypto-js';
 
 @Injectable({
   providedIn: 'root',
@@ -79,7 +80,7 @@ export class FetchClient {
       let cachedResponse: Response | undefined;
       let cacheKey: string | undefined;
       if (useCache) {
-        cacheKey = intercept.url;
+        cacheKey = intercept.url; // SHA256(intercept.url).toString();
         cachedResponse = this.cache.get(cacheKey);
       }
 

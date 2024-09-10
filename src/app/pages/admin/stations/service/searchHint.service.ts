@@ -296,7 +296,7 @@ export class SearchHintService {
       let stationName: string | undefined;
       if (address.City) {
         const city = address.City;
-        if (city) stationName = city;
+        if (city) stationName = city; // address.Region
         if (stationName) {
           stationData.matchName = stationName;
           this.hintSubject.next(this.getHintArray());
