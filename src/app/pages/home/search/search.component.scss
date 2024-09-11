@@ -1,12 +1,11 @@
 @import "../../../../styles.scss";
 
-:host{
+:host {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
   padding: 0.64rem;
-  // min-height: calc(100vh - 5rem);
 }
 
 .hide-empty {
@@ -26,14 +25,12 @@
 .option-valid-button {
   color: $color-primary-2 !important;
 }
+
 .option-button:hover {
   background-color: rgba(0, 0, 0, 0.12) !important;
 }
 
-
 .search-form {
-  // margin: 3rem 0;
-  // background-color: $medium-white;
   margin-top: 0.64rem;
   background-color: $color-secondary-a-5;
   border: 1px solid $color-primary-4;
@@ -44,20 +41,17 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  // width: 1600px;
   width: 100%;
-  // max-width: 98%;
 }
 
-.city-inputs-wrapper{
+.city-inputs-wrapper {
   width: 100%;
   display: flex;
   align-items: center;
   gap: 0.2rem;
 }
 
-.search-input-wrapper{
-  // position: relative;
+.search-input-wrapper {
   width: 100%;
 }
 
@@ -69,13 +63,12 @@
   padding: 1rem;
 }
 
-
 button {
   padding: 0.2rem 1.5rem;
   font-size: $font-size-large;
   background-color: $color-primary-2;
   color: $completely-white;
-  // color: $color-secondary-a-5;
+
   &:hover:not(:disabled) {
     background-color: $color-primary-1;
   }
@@ -85,7 +78,6 @@ button {
     color: $medium-light-grey;
     pointer-events: none;
   }
-
 }
 
 tui-icon {
@@ -95,14 +87,14 @@ tui-icon {
   filter: drop-shadow(0 0 8px white);
 }
 
-.swap-icon{
+.swap-icon {
   width: 2.2rem;
   height: 2.2rem;
   color: $color-primary-2;
   margin: 0;
   cursor: pointer;
 
-  &:hover{
+  &:hover {
     color: $color-primary-1;
   }
 }
@@ -115,23 +107,21 @@ tui-icon {
 .input-time {
   min-width: 8.4rem;
   color: $text-color;
-
 }
 
 .date-wrapper {
   position: relative;
   display: flex;
-  // flex-direction: column;
   font-size: $font-size-large;
   gap: 0.5rem;
 }
-
 
 @media screen and (max-width: 870px) {
   .search-form {
     gap: 0.5rem;
     flex-wrap: wrap;
   }
+
   button {
     margin-left: auto;
   }
@@ -140,18 +130,14 @@ tui-icon {
 @media screen and (max-width: 500px) {
   .search-form {
     gap: 0.7rem;
-    // flex-direction: column;
   }
+
   button {
     font-size: $font-size-large;
     width: 100%;
   }
-  // tui-input-date{
-  //   width: 100%;
-  //   font-size: $font-size-medium;
-  //  }
 
-   .city-inputs-wrapper{
+  .city-inputs-wrapper {
     flex-direction: column;
   }
 }

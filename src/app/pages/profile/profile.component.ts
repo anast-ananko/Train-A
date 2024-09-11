@@ -22,7 +22,6 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-
 import { TuiConfirmService } from '@taiga-ui/kit';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
 import { Store } from '../../store/store';

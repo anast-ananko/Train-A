@@ -31,11 +31,7 @@ import {
   TuiFieldErrorPipe,
   tuiCreateTimePeriods,
 } from '@taiga-ui/kit';
-import {
-  TuiInputDateModule,
-  // TuiTextfieldControllerModule,
-  TuiInputTimeModule,
-} from '@taiga-ui/legacy';
+import { TuiInputDateModule, TuiInputTimeModule } from '@taiga-ui/legacy';
 
 import { TuiDay, TuiTime } from '@taiga-ui/cdk';
 import { HintComponent } from '../hint/hint.component';
@@ -60,9 +56,7 @@ interface SearchForm {
     FormsModule,
     TuiInputDateModule,
     TuiInputTimeModule,
-    // TuiTextfieldControllerModule,
     ReactiveFormsModule,
-    // TuiButton,
     TuiTextfield,
     TuiIcon,
     TuiChevron,
@@ -126,7 +120,6 @@ export class SearchComponent implements OnInit {
       emptyControl.setValue(value);
       return;
     }
-    // console.log(emptyControl);
     toCity.setValue(value);
   }
 
@@ -178,11 +171,6 @@ export class SearchComponent implements OnInit {
       .subscribe((result) => setSuggestions(result));
 
     this.autoSubmit();
-    // this.route.queryParams
-    //   .pipe(takeUntilDestroyed(this.destroyRef))
-    //   .subscribe((queryParams) => {
-
-    //   });
   }
 
   autoSubmit(): void {
@@ -272,7 +260,6 @@ export class SearchComponent implements OnInit {
   }
 
   onSubmit(): void {
-    // this.searchService.clearSearchResults();
     this.searchService.setSearchResult(null);
     const formValue = this.searchForm.value;
     this.cdr.markForCheck();
@@ -286,14 +273,7 @@ export class SearchComponent implements OnInit {
             .getLocationArcgis(frmValue)
             .then((res1) => {
               const [city1] = res1;
-              // if (!city1) {
-              //   return this.searchHintService
-              //     .getLocationArcgis(frmValue)
-              //     .then((res2) => {
-              //       const [city2] = res2;
-              //       return city2;
-              //     });
-              // }
+
               return city1;
             });
           promises.push(fromCityPromise);
@@ -318,10 +298,6 @@ export class SearchComponent implements OnInit {
                 )
               : undefined;
 
-            // const formattedTime = dateObj
-            //   ? { time: dateObj.toUTCString() }
-            //   : {};
-
             const formattedTime = dateObj ? { time: dateObj.getTime() } : {};
 
             const request = {
@@ -331,7 +307,7 @@ export class SearchComponent implements OnInit {
               toLongitude: toCity.lng,
               ...formattedTime,
             };
-            // console.log('>>', request);
+
             this.searchService.getSearchResults(request).then((result) => {
               if (result.data) {
                 this.router.navigate(['/'], {

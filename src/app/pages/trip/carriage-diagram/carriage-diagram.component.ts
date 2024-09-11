@@ -11,12 +11,6 @@ import { TuiIcon } from '@taiga-ui/core';
 import { Seat, Row } from './carriage-diagram.component.models';
 import { CarriageObj } from '../carriage.object';
 
-// const TOTAL_ROWS_SECOND_CLASS = 16;
-// const TOTAL_ROWS_FIRST_CLASS = 14;
-// const LEFT_SEATS_SECOND_CLASS = 2;
-// const RIGHT_SEATS_SECOND_CLASS = 3;
-// const LEFT_SEATS_FIRST_CLASS = 2;
-// const RIGHT_SEATS_FIRST_CLASS = 2;
 const FORWARD_ROWS_END = 6;
 const OPPOSITE_ROWS_START = 6;
 const OPPOSITE_ROWS_END = 10;
@@ -117,6 +111,5 @@ export class CarriageDiagramComponent implements OnChanges {
     setTimeout(() => {
       this.disableInit = false;
     }, 200);
-    // console.log(this.selectedSeats);
   }
 }

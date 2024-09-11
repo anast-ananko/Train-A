@@ -34,8 +34,6 @@ export class SearchHintService {
       longitude: 0,
     };
   };
-  // private isRsDbValid: boolean = false;
-  // readonly stationsSubject = new BehaviorSubject<ApiStation[]>([]);
 
   constructor(
     private readonly fetchClient: FetchClient,
@@ -171,7 +169,6 @@ export class SearchHintService {
     return this.fetchClient
       .fetch<PhotonResponse>('https://photon.komoot.io/api', {
         params: { q: searchQuery },
-        // timeout: 10000,
       })
       .then((result) => {
         const suggestions: Suggestion[] = [];
@@ -299,7 +296,7 @@ export class SearchHintService {
       let stationName: string | undefined;
       if (address.City) {
         const city = address.City;
-        if (city) stationName = city; // address.Region ||
+        if (city) stationName = city; // address.Region
         if (stationName) {
           stationData.matchName = stationName;
           this.hintSubject.next(this.getHintArray());

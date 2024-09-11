@@ -221,36 +221,4 @@ export class OrdersComponent implements OnInit {
     const stations = response.data || [];
     return transformOrders(orders, stations, carriages);
   }
-
-  // onClick(): void {
-  //   //  ----- STATIONS--------
-  //   // this.fetchClient
-  //   //   .fetch('/api/station')
-  //   //   .then((response) => console.log('STATIONS', response));
-  //   //  ----- CARRIAGES--------
-  //   // this.orderService
-  //   //   .fetchCarriages()
-  //   //   .then((response) => console.log(response.data));
-  //   //  ----- ROUTES--------
-  //   // this.fetchClient
-  //   //   .fetch('/api/route')
-  //   //   .then((response) => console.log('ROUTES', response.data));
-  //   // this.fetchClient
-  //   //   .fetch('/api/route/1')
-  //   //   .then((response) => console.log(response.data));
-  //   // .................................//
-  //   // const body = {
-  //   //   rideId: 1,
-  //   //   seat: 25,
-  //   //   stationStart: 28,
-  //   //   stationEnd: 24,
-  //   // };
-  //   // this.fetchClient
-  //   //   .fetch('/api/order', {
-  //   //     method: 'POST',
-  //   //     body: body,
-  //   //   })
-  //   //   .then((response) => response.data)
-  //   //   .then((data) => console.log(data));
-  // }
 }

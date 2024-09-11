@@ -17,6 +17,12 @@ export class AuthFetchInterceptor implements FetchInterceptor {
     const token = this.store.token();
 
     if (isLocalApi && token) {
+      /*
+       * When api will support case-insensitive
+       * syntax headers below code remove
+       * commented code leave
+       */
+
       // if (!options.headers) {
       //   options.headers = new Headers();
       // }

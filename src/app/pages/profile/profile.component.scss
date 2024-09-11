@@ -16,7 +16,6 @@
   padding: 1rem 1rem;
   width: 100%;
   padding: 1rem;
-
   box-shadow: $box-shadow;
   border-radius: $border-radius;
 
@@ -80,6 +79,7 @@ tui-icon {
     height: 2rem;
     align-self: baseline;
   }
+
   ::-webkit-scrollbar {
     width: 1rem;
     height: 0.2rem;
@@ -92,7 +92,6 @@ tui-icon {
 
   ::-webkit-scrollbar-thumb {
     border-radius: 2px;
-
     background-color: $light-grey;
   }
 

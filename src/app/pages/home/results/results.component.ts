@@ -11,12 +11,7 @@ import { ActivatedRoute } from '@angular/router';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ResultsItemComponent } from './results-item/results-item.component';
 import { SearchService } from '../search/services/search.service';
-import {
-  Route,
-  SearchResponse,
-  // CarriagesResponse,
-  Carriage,
-} from '../search/search.models';
+import { Route, SearchResponse, Carriage } from '../search/search.models';
 import { DateFilterComponent } from './date-filter/date-filter.component';
 
 @Component({
@@ -77,7 +72,6 @@ export class ResultsComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((carriagesResult) => {
         this.carriagesResponse = carriagesResult;
-        // this.cdr.markForCheck();
       });
 
     this.route.queryParams
@@ -93,7 +87,6 @@ export class ResultsComponent implements OnInit {
     this.selectedDate = null;
     this.routes = [];
     setTimeout(() => this.cdr.markForCheck());
-    // this.noErrors = true;
   }
 
   setAvailableDates(): void {
@@ -111,19 +104,16 @@ export class ResultsComponent implements OnInit {
             const firstSegment = schedule.segments[fromIndex];
             if (firstSegment) {
               const localDate = new Date(firstSegment.time[0]);
-              // console.log('Local Date:', localDate);
 
               const dateWithoutTimeNumber = new Date(
                 localDate.getFullYear(),
                 localDate.getMonth(),
                 localDate.getDate(),
               ).getTime();
-              // console.log('Date Without Time Number:', dateWithoutTimeNumber);
 
               if (!uniqueDateNumbers.has(dateWithoutTimeNumber)) {
                 uniqueDateNumbers.add(dateWithoutTimeNumber);
                 uniqueDatesWithTime.push(localDate);
-                // console.log('Unique Dates:', uniqueDateNumbers);
               }
             }
           }
@@ -170,7 +160,6 @@ export class ResultsComponent implements OnInit {
         }
         return route;
       });
-      // .filter((route) => route.schedule.length > 0);
     }
     this.cdr.markForCheck();
   }

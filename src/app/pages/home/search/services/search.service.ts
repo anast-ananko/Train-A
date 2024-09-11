@@ -65,8 +65,6 @@ export class SearchService {
 
     if (result && result.data) {
       this.searchResultsSubject.next(result.data);
-    } else {
-      // this.searchResultsSubject.next(false);
     }
 
     return result;
@@ -77,7 +75,6 @@ export class SearchService {
   }
 
   setError(): void {
-    // console.log('SET ERROR');
     this.noErrorsSubject.next(false);
   }
 

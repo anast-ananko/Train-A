@@ -13,7 +13,6 @@ h3 {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  // height: 180px;
   min-width: 500px;
   min-height: 150px;
   gap: 30px;
@@ -26,6 +25,7 @@ h3 {
   gap: 0.5rem;
   margin-bottom: 0.5rem;
 }
+
 .car-label h5 {
   text-align: center;
   border-radius: 12px;
@@ -33,14 +33,6 @@ h3 {
   min-width: 4rem;
   background-color: $color-primary-3;
 }
-// .carriage-diagram__wrapper.first-class {
-//   gap: 52px;
-//   padding: 10px 0 10px 80px;
-// }
-
-// .carriage-diagram__wrapper.second-class {
-//   gap: 30px;
-// }
 
 .left-side, .right-side {
   display: flex;
@@ -49,16 +41,6 @@ h3 {
   flex: 1;
   gap: 10px;
 }
-
-// .carriage-diagram__wrapper.first-class .left-side,
-// .carriage-diagram__wrapper.first-class .right-side {
-//   gap: 18px;
-// }
-
-// .carriage-diagram__wrapper.second-class .left-side,
-// .carriage-diagram__wrapper.second-class .right-side {
-//   gap: 14px;
-// }
 
 .row {
   display: flex;
@@ -143,14 +125,6 @@ button {
     padding:  10px 10px 70px 10px;
   }
 
-  // .carriage-diagram__wrapper.first-class {
-  //   padding: 80px 10px 0 10px;
-  // }
-
-  // .carriage-diagram__wrapper.second-class {
-  //   padding: 70px 10px 0 10px;
-  // }
-
   .left-side, .right-side {
     display: flex;
     flex-direction: column;
@@ -190,6 +164,5 @@ button {
     top: auto;
     bottom: 0;
     right:  0;
-
   }
 }

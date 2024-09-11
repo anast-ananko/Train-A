@@ -2,13 +2,6 @@ import * as Leaflet from 'leaflet';
 import { ConnectedStation } from '../stations.model';
 import 'leaflet-contextmenu';
 
-// interface LeafletMapWithMenu extends Leaflet.Map {
-//   contextmenu?: LeafletContextMenu;
-// }
-// interface LeafletContextMenu {
-//   hide: () => void;
-// }
-
 export interface MarkerIdOPtions {
   title?: string;
   lat?: number;

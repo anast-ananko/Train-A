@@ -230,7 +230,6 @@ export class StationCardComponent implements OnInit {
     const day = date.getDate();
     const hours = date.getHours();
     const minutes = date.getMinutes().toString().padStart(2, '0');
-    // const time = `${hours}:${minutes.toString().padStart(2, '0')}`;
 
     if (this.isFirst() && !this.isLast()) {
       return new FormControl(

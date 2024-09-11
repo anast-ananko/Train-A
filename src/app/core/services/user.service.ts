@@ -1,5 +1,4 @@
 import { Injectable, inject } from '@angular/core';
-// import { StorageService } from './storage.service';
 import { Router } from '@angular/router';
 import { Store } from '../../store/store';
 import { FetchClient } from './fetch/fetchClient.service';
@@ -163,7 +162,6 @@ export class UserService {
   }
 
   getStations(): void {
-    // WIP
     this.fetchClient
       .fetch<{ stations: string }>('/api/station')
       .then((result) => {

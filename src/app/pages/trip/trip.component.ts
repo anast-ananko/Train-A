@@ -133,25 +133,6 @@ export class TripComponent implements OnInit {
       `size = ${this.train.size()},`,
       `countSeats = ${this.train.countSeats()}`,
     );
-    // const uniqueCarriages = this.train.getUniqueCarriages();
-    // console.log(
-    //   `count = ${uniqueCarriages
-    //     .map((key, index) => `${key.code}-${uniqueCarriages[index].count}`)
-    //     .join(', ')}`,
-    // );
-    // console.log(
-    //   `availableSeats = ${uniqueCarriages
-    //     .map(
-    //       (key, index) =>
-    //         `${key.code}-${uniqueCarriages[index].availableSeats}`,
-    //     )
-    //     .join(', ')}`,
-    // );
-    // console.log(
-    //   `price = ${uniqueCarriages
-    //     .map((key, index) => `${key.code}-${uniqueCarriages[index].price}`)
-    //     .join(', ')}`,
-    // );
   }
 
   applyTrainFilter(code: string): void {
