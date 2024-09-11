@@ -3,7 +3,6 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
-  inject,
   OnInit,
   signal,
 } from '@angular/core';
@@ -13,7 +12,6 @@ import { TuiButton, TuiError, TuiLink, TuiTextfield } from '@taiga-ui/core';
 import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { passwordMatchValidator } from '../../shared/helpers/passwordMatchValidator';
-import { Store } from '../../store/store';
 import { UserService } from '../../core/services/user.service';
 import { minLengthWithoutSpaces } from '../../shared/helpers/minLengthWithoutSpaces';
 
@@ -36,8 +34,6 @@ import { minLengthWithoutSpaces } from '../../shared/helpers/minLengthWithoutSpa
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SignUpComponent implements OnInit {
-  readonly store = inject(Store);
-
   signUpForm = this.fb.group(
     {
       email: this.fb.control('', [
