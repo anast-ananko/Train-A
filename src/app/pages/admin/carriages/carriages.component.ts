@@ -77,6 +77,8 @@ export class CarriagesComponent implements OnInit {
     this.resetForm();
   }
 
+  // When the save button is clicked, the current carriage is either added
+  // as new or updated based on the `isEditing` flag.
   onSave(): void {
     const body = this.formValues;
 
@@ -134,6 +136,7 @@ export class CarriagesComponent implements OnInit {
     }
   }
 
+  // In edit mode, the fields of the edited carriage are substituted into the form
   onEdit(code: string): void {
     this.editing = true;
     this.selectedCarriageCode = code;
@@ -154,6 +157,7 @@ export class CarriagesComponent implements OnInit {
     }
   }
 
+  // Showing errors from the server
   showNotification(message: string): void {
     this.alerts
       .open('', {

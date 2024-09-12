@@ -91,6 +91,7 @@ export class RoutesComponent implements OnInit {
   ngOnInit(): void {
     this.loadRoutes();
 
+    // Subscribe to change select field to recalculate connected stations and add one empty select
     this.stations.controls.forEach((control, index) => {
       control
         .get('station')
@@ -100,6 +101,7 @@ export class RoutesComponent implements OnInit {
         });
     });
 
+    // Subscribe to change select field to add one empty select
     this.carriages.valueChanges
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((values) => {
@@ -129,6 +131,7 @@ export class RoutesComponent implements OnInit {
     return this.trainRouteForm.get('stations') as FormArray;
   }
 
+  // Getting connected stations, removing unnecessary select fields
   private handleStationChange(
     selectedStationCity: string,
     index: number,
@@ -158,6 +161,7 @@ export class RoutesComponent implements OnInit {
     }
   }
 
+  // Adding a new select with a subscription to changes and a list of connected stations
   private addStationSelect(): void {
     const newControl = this.createStationSelect();
     this.stations.push(newControl);
@@ -190,6 +194,8 @@ export class RoutesComponent implements OnInit {
     this.resetForm();
   }
 
+  // Loading all routes, then loading stations and carriages to replace the id
+  // and code fields with city names and carriage names, respectively
   private loadRoutes(): void {
     forkJoin({
       routes: this.adminService.getRoutes(),
@@ -252,6 +258,8 @@ export class RoutesComponent implements OnInit {
       });
   }
 
+  // Save or update depending on the isEditing flag,
+  // convert city and name fields to id and code respectively
   protected onSave(): void {
     const { stations, carriages } = this.trainRouteForm.controls;
 
@@ -330,6 +338,7 @@ export class RoutesComponent implements OnInit {
     this.paginate();
   }
 
+  // Pagination
   private paginate(): void {
     const start = this.index * this.pageSize;
     const end = start + this.pageSize;
@@ -389,6 +398,7 @@ export class RoutesComponent implements OnInit {
       });
   }
 
+  // Removing a route and handling server errors
   private deleteRoute(id: number): void {
     this.adminService
       .deleteRoute(id)
@@ -440,6 +450,7 @@ export class RoutesComponent implements OnInit {
       .subscribe();
   }
 
+  // In edit mode, the fields of the edited route are substituted into the form
   onEdit(id: number): void {
     this.editing = true;
     this.selectedRouteId = id;
@@ -465,6 +476,7 @@ export class RoutesComponent implements OnInit {
     }
   }
 
+  // Update display when adding and deleting (due to pagination)
   private refreshUI(updatedRoutes: TrainRoute[]): void {
     this.updatedRoutes.set(
       updatedRoutes.map((route) => {
@@ -493,6 +505,7 @@ export class RoutesComponent implements OnInit {
     this.paginate();
   }
 
+  // Recalculation of the number of pagination pages when deleting and adding a route
   private updatePagination(routes: TrainRoute[], isDeleting: boolean): void {
     const totalItems = routes.length;
     const totalPages = Math.ceil(totalItems / this.pageSize);
