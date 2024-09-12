@@ -38,7 +38,7 @@ export class CarriagesComponent implements OnInit {
   readonly store = inject(Store);
   private readonly alerts = inject(TuiAlertService);
 
-  protected open = false;
+  open = false;
   editing = false;
   selectedCarriageCode: string | null = null;
 
@@ -62,7 +62,7 @@ export class CarriagesComponent implements OnInit {
     this.loadCarriages();
   }
 
-  private loadCarriages(): void {
+  loadCarriages(): void {
     this.adminService
       .getCarriages()
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -71,7 +71,7 @@ export class CarriagesComponent implements OnInit {
       });
   }
 
-  protected showDialog(): void {
+  showDialog(): void {
     this.open = true;
     this.editing = false;
     this.resetForm();
@@ -154,7 +154,7 @@ export class CarriagesComponent implements OnInit {
     }
   }
 
-  protected showNotification(message: string): void {
+  showNotification(message: string): void {
     this.alerts
       .open('', {
         label: message,

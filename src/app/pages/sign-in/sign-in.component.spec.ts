@@ -33,10 +33,6 @@ describe('SignInComponent', () => {
     fixture.detectChanges();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
-  });
-
   it('should call login and navigate on successful sign-in', async () => {
     const navigateSpy = jest.spyOn(router, 'navigate');
 

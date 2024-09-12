@@ -1,5 +1,4 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Router } from '@angular/router';
 import { UserService } from '../../core/services/user.service';
@@ -19,15 +18,11 @@ describe('SignUpComponent', () => {
     await TestBed.configureTestingModule({
       imports: [
         SignUpComponent,
-        ReactiveFormsModule,
         RouterTestingModule.withRoutes([
           { path: 'signin', component: SignInComponent },
         ]),
       ],
-      providers: [
-        FormBuilder,
-        { provide: UserService, useValue: mockUserService },
-      ],
+      providers: [{ provide: UserService, useValue: mockUserService }],
     }).compileComponents();
   });
 
