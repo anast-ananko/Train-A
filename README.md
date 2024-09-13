@@ -1,27 +1,99 @@
-# TrainA
+# A-Train Project
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.0.7.
+Welcome to the final project!
 
-## Development server
+---
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+## Project Overview
 
-## Code scaffolding
+### Organization
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+The A-Train project is a collaborative effort involving the following team members:
 
-## Build
+- **Aleksandr Kovalenko**
+- **Tatiana Demianova**
+- **Aliaksandra Tsikhmanovich**
+- **Nastassia Ananka**
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Each team member has contributed their expertise to ensure the successful development of the serverless application.
 
-## Running unit tests
+### Purpose
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+The primary goal is to develop a platform for managing train trips. The platform supports different user roles:
 
-## Running end-to-end tests
+- **Anonymous users**: Can search for routes and trips but must authenticate before booking.
+- **Authorized users**: Can book trips and view their trip history.
+- **Admins**: Can manage stations, carriages, routes and schedules.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+---
 
-## Further help
+## Technical Details
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Libraries and Frameworks
+
+- **Angular**: Core framework for building the application.
+- **Taiga UI**: A UI component library providing various UI components and styling.
+- **Leaflet**: A library for interactive maps.
+- **Signal Store**: A lightweight state management solution using signals.
+
+---
+
+## Project Data
+
+### Manager Credentials
+
+To access the system as an admin, use the following credentials:
+
+- **Email**: `admin@admin.com`
+- **Password**: `my-password`
+
+### Unit Testing
+
+The project uses **Jest** as the primary tool for testing. Jest not only runs the tests but also generates detailed coverage reports, offering insights into the percentage of code covered by tests.
+
+- **Framework**: Jest
+- **Description**: Unit tests are written to test individual components, pages and helpers in isolation. The goal is to ensure that each module behaves as expected and functions independently of other parts of the application.
+
+#### Running Tests
+
+To execute all test suites, use the following command:
+
+```bash
+npm run test
+```
+
+## User Pages
+
+### Registration Page
+
+- **Description**: Allows users to create a new account by providing necessary details such as email and password.
+
+### Login Page
+
+- **Description**: Authenticates users with their credentials (email and password) to grant access to their accounts.
+
+### User Profile Page
+
+- **Description**: Displays user personal information and a history of past trips.
+
+### Orders Page
+
+- **Description**: Displays user trips.
+
+### Search Page
+
+- **Description**: Enables users to search for available train routes, view detailed trip information, and select routes based on their preferences.
+
+## Manager Pages
+
+### Stations Management
+
+- **Description**: Enables managers to add, update, or remove station data. This functionality is crucial for maintaining accurate and current information about train stations.
+
+### Carriages Management
+
+- **Description**: Manages the configuration and details of train carriages. This includes adding new carriages, updating existing ones.
+
+### Routes Management
+
+- **Description**: Allows admins to create, update, or delete train routes. This page also includes functionality for managing ride schedules and ensuring that routes are accurately represented in the system.
