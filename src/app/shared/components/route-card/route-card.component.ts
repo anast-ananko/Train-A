@@ -1,13 +1,11 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  inject,
   input,
   output,
 } from '@angular/core';
 import { TuiIcon } from '@taiga-ui/core';
 import { RouterLink } from '@angular/router';
-import { Store } from '../../../store/store';
 
 @Component({
   selector: 'app-route-card',
@@ -18,8 +16,6 @@ import { Store } from '../../../store/store';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class RouteCardComponent {
-  readonly store = inject(Store);
-
   id = input.required<number>();
   path = input.required<string[]>();
   carriages = input.required<string[]>();

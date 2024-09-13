@@ -38,7 +38,7 @@ export class CarriagesComponent implements OnInit {
   readonly store = inject(Store);
   private readonly alerts = inject(TuiAlertService);
 
-  protected open = false;
+  open = false;
   editing = false;
   selectedCarriageCode: string | null = null;
 
@@ -62,7 +62,7 @@ export class CarriagesComponent implements OnInit {
     this.loadCarriages();
   }
 
-  private loadCarriages(): void {
+  loadCarriages(): void {
     this.adminService
       .getCarriages()
       .pipe(takeUntilDestroyed(this.destroyRef))
@@ -71,12 +71,14 @@ export class CarriagesComponent implements OnInit {
       });
   }
 
-  protected showDialog(): void {
+  showDialog(): void {
     this.open = true;
     this.editing = false;
     this.resetForm();
   }
 
+  // When the save button is clicked, the current carriage is either added
+  // as new or updated based on the `isEditing` flag.
   onSave(): void {
     const body = this.formValues;
 
@@ -134,6 +136,7 @@ export class CarriagesComponent implements OnInit {
     }
   }
 
+  // In edit mode, the fields of the edited carriage are substituted into the form
   onEdit(code: string): void {
     this.editing = true;
     this.selectedCarriageCode = code;
@@ -154,7 +157,8 @@ export class CarriagesComponent implements OnInit {
     }
   }
 
-  protected showNotification(message: string): void {
+  // Showing errors from the server
+  showNotification(message: string): void {
     this.alerts
       .open('', {
         label: message,
