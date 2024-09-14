@@ -4,6 +4,7 @@ import {
   HttpInterceptor,
   HttpHandler,
   HttpRequest,
+  HttpHeaders,
 } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Store } from '../../store/store';
@@ -18,14 +19,24 @@ export class AuthHttpInterceptor implements HttpInterceptor {
   ): Observable<HttpEvent<unknown>> {
     const token = this.store.token();
 
-    const isLocalApi = req.url.startsWith('api/');
+    const isLocalApi = req.url.startsWith('/api');
 
     if (token && isLocalApi) {
-      const cloned = req.clone({
-        setHeaders: {
-          Authorization: `Bearer ${token}`,
-        },
+      /*
+       * When api will support case-insensitive
+       * syntax headers below code remove
+       * commented code leave
+       */
+
+      // const cloned = req.clone({
+      //   setHeaders: {
+      //     Authorization: `Bearer ${token}`,
+      //   },
+      // });
+      const headers = new HttpHeaders({
+        Authorization: `Bearer ${token}`,
       });
+      const cloned = req.clone({ headers });
       return next.handle(cloned);
     }
     return next.handle(req);

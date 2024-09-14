@@ -1,12 +1,11 @@
-import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
-import { inject, Injectable } from '@angular/core';
+import { HttpClient, HttpResponse } from '@angular/common/http';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import {
   Carriage,
   CarriageCode,
   CreateCarriage,
 } from '../../../shared/models/carriage';
-import { Store } from '../../../store/store';
 import {
   CreateTrainRoute,
   TrainRoute,
@@ -18,8 +17,6 @@ import { Station } from '../../../shared/models/station';
   providedIn: 'root',
 })
 export class AdminService {
-  readonly store = inject(Store);
-
   constructor(private readonly http: HttpClient) {}
 
   getCarriages(): Observable<Carriage[]> {
@@ -27,21 +24,11 @@ export class AdminService {
   }
 
   createCarriage(body: CreateCarriage): Observable<CarriageCode> {
-    return this.http.post<CarriageCode>('/api/carriage', body, {
-      headers: this.createHeaders(),
-    });
+    return this.http.post<CarriageCode>('/api/carriage', body);
   }
 
   updateCarriage(body: CreateCarriage, code: string): Observable<CarriageCode> {
-    return this.http.put<CarriageCode>(`/api/carriage/${code}`, body, {
-      headers: this.createHeaders(),
-    });
-  }
-
-  private createHeaders(): HttpHeaders {
-    return new HttpHeaders({
-      Authorization: `Bearer ${this.store.token()}`,
-    });
+    return this.http.put<CarriageCode>(`/api/carriage/${code}`, body);
   }
 
   getRoutes(): Observable<TrainRoute[]> {
@@ -49,20 +36,15 @@ export class AdminService {
   }
 
   createRoute(body: CreateTrainRoute): Observable<TrainRouteCode> {
-    return this.http.post<TrainRouteCode>('/api/route', body, {
-      headers: this.createHeaders(),
-    });
+    return this.http.post<TrainRouteCode>('/api/route', body);
   }
 
   updateRoute(body: CreateTrainRoute, id: number): Observable<TrainRouteCode> {
-    return this.http.put<TrainRouteCode>(`/api/route/${id}`, body, {
-      headers: this.createHeaders(),
-    });
+    return this.http.put<TrainRouteCode>(`/api/route/${id}`, body);
   }
 
   deleteRoute(id: number): Observable<HttpResponse<void>> {
     return this.http.delete<void>(`/api/route/${id}`, {
-      headers: this.createHeaders(),
       observe: 'response',
     });
   }
