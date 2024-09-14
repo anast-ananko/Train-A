@@ -212,7 +212,9 @@ export class OrdersComponent implements OnInit {
         );
       });
   }
-
+  /**
+   * transforms the received data using helper function (transfromOrders)
+   */
   private async enrichOrders(
     orders: Order[],
     carriages: Carriage[],

@@ -31,7 +31,12 @@ export function getCarriageName(
 ): string {
   return carriageMap.get(carriageCode) || 'Unknown Carriage';
 }
-
+/**
+ * Creates 'placeholder' time array for the new ride
+ * @param segmemtsLenth
+ * @param carriges
+ * @returns
+ */
 export function createRidePlaceholder(
   segmemtsLenth: number,
   carriges: string[],
@@ -53,7 +58,11 @@ export function createRidePlaceholder(
     };
   });
 }
-
+/**
+ * Returns transformed time from FormControl in the needed ISOString format
+ * @param control
+ * @returns
+ */
 export function combineTime(control: FormControl): string {
   const [dateObject, timeObject] = control.value;
 

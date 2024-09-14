@@ -96,6 +96,10 @@ export class StationCardComponent implements OnInit {
 
     const arrivalTimeToDate = new Date(this.arrivalTime()!);
 
+    /**
+     * Creates forms group config and dynamically assigns only the needed values to the form controls (for the first station only departure time, etc.).
+     * Then creates stationForm group based on formGroupConfig
+     */
     const formGroupConfig: Partial<{
       arrivalTime: FormControl;
       departureTime: FormControl;
@@ -224,6 +228,11 @@ export class StationCardComponent implements OnInit {
     return stationIndex;
   }
 
+  /**
+   * Returns form controls based on the station index(first, intermediate or last)
+   * @param date
+   * @returns
+   */
   createTimeFormControl(date: Date): FormControl {
     const year = date.getFullYear();
     const month = date.getMonth();

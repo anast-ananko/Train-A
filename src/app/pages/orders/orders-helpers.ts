@@ -18,7 +18,13 @@ function filterCarriagesForTrain(
 function calculateTotalSeatsInCarriage(carriage: Carriage): number {
   return carriage.rows * (carriage.leftSeats + carriage.rightSeats);
 }
-
+/**
+ *
+ * @param seatId
+ * @param orderCarriages
+ * @param trainCarriages
+ * @returns type of the carriage, its number and the number of the seat in the carriage
+ */
 export function findCarriageTypeForSeat(
   seatId: number,
   orderCarriages: string[],
@@ -45,7 +51,11 @@ export function findCarriageTypeForSeat(
   }
   return { carriageType: '', carNumber: 0, seatNumberInCarriage: seatId };
 }
-
+/**
+ * Calculates the duration of the stops
+ * @param schedule
+ * @returns
+ */
 function calculateStopTimes(schedule: Schedule): string[] {
   const stopTimes: string[] = [];
   const { segments } = schedule;
@@ -69,7 +79,10 @@ function calculateStopTimes(schedule: Schedule): string[] {
 
   return stopTimes;
 }
-
+/**
+ * transforms the received data to the required view (stations names, seat number, carriage number, carriage name, etc.)
+ * Returns new order with transfromed data (of type EnrichedOrder)
+ */
 export function transformOrders(
   orders: Order[],
   stations: Station[],

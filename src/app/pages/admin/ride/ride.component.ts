@@ -88,7 +88,12 @@ export class RideComponent implements OnInit {
   getCarriageName(carriageCode: string): string {
     return getCarriageName(carriageCode, this.carriageMap);
   }
-
+  /**
+   * Returns time from the correct segments for stations, based on isFirst/isLast station.
+   * @param index
+   * @param segments
+   * @returns
+   */
   getTimesForStation(
     index: number,
     segments: Segment[],
@@ -145,7 +150,9 @@ export class RideComponent implements OnInit {
   isExpanded(rideId: number): boolean {
     return !!this.expandedRide[rideId];
   }
-
+  /**
+   * Sends fetch request to create new ride, fills the time and price for the segments using helper function, calls store patch method to update the state accordingly
+   */
   onCreateClick(): void {
     this.rideService.createRide().then((response) => {
       const rideId = response.data?.id || 0;
