@@ -33,6 +33,7 @@ const initialState: StoreState = {
 };
 
 export const Store = signalStore(
+  { providedIn: 'root' },
   withState(initialState),
   withMethods((store, storage = inject(StorageService)) => ({
     updateToken(token?: string): void {
