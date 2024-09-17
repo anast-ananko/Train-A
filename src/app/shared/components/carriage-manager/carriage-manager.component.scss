@@ -1,10 +1,11 @@
 @import "../../../../styles.scss";
 
+
 .carriage {
   display: flex;
   border: 1px solid $medium-light-grey;
   border-radius: 10px;
-  padding: 2rem 6rem;
+  padding: 1.4rem 2rem;
   box-shadow: 0 0 5px $medium-light-grey;
   margin: 0 auto $spacing-large;
   width: fit-content;
@@ -57,6 +58,7 @@
   font-weight: bold;
   margin-bottom: 2rem;
   text-align: center;
+  white-space: nowrap;
 }
 
 button {
@@ -87,6 +89,10 @@ button {
   flex-direction: column;
   gap: 2rem;
   overflow-y: hidden;
+  scrollbar-width: thin;
+  user-select: none;
+  padding-bottom: 12px;
+  position: relative;
 
   @media (max-width: $breakpoint-medium) {
     gap: 1rem;
@@ -120,6 +126,7 @@ button {
   line-height: 1.8rem;
   background-color: $light-grey;
   font-size: 1rem;
+  box-shadow: $box-shadow;
 
   @media (max-width: $breakpoint-small) {
     width: 20px;

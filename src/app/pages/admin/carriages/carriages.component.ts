@@ -7,7 +7,11 @@ import {
   OnInit,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { TuiInputModule, TuiInputNumberModule } from '@taiga-ui/legacy';
+import {
+  TuiInputModule,
+  TuiInputNumberModule,
+  TuiTextfieldControllerModule,
+} from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { TuiAlertService, TuiButton, TuiDialog, TuiHint } from '@taiga-ui/core';
 import { TuiAutoFocus } from '@taiga-ui/cdk';
@@ -29,6 +33,7 @@ import { Store } from '../../../store/store';
     TuiHint,
     TuiDialog,
     TuiAutoFocus,
+    TuiTextfieldControllerModule,
   ],
   templateUrl: './carriages.component.html',
   styleUrl: './carriages.component.scss',

@@ -9,38 +9,52 @@
     <form [formGroup]="carriageForm" (ngSubmit)="onSave()">
       <div>
         <label for="name">Name</label>
-        <tui-input id="name" tuiTextfieldSize="m" formControlName="name">
+        <tui-input
+          id="name"
+          tuiTextfieldSize="m"
+          formControlName="name"
+          [tuiTextfieldLabelOutside]="true"
+        >
           <input tuiTextfieldLegacy type="text" />
         </tui-input>
       </div>
 
-      <div>
-        <label for="rows">Rows</label>
-        <tui-input id="rows" tuiTextfieldSize="m" formControlName="rows">
-          <input tuiTextfieldLegacy type="number" min="1" max="30" />
-        </tui-input>
-      </div>
+      <div class="detail-controls">
+        <div>
+          <label for="rows">Rows</label>
+          <tui-input
+            id="rows"
+            tuiTextfieldSize="m"
+            formControlName="rows"
+            [tuiTextfieldLabelOutside]="true"
+          >
+            <input tuiTextfieldLegacy type="number" min="1" max="30" />
+          </tui-input>
+        </div>
 
-      <div>
-        <label for="leftSeats">Left Seats</label>
-        <tui-input
-          id="leftSeats"
-          tuiTextfieldSize="m"
-          formControlName="leftSeats"
-        >
-          <input tuiTextfieldLegacy type="number" min="1" max="4" />
-        </tui-input>
-      </div>
+        <div>
+          <label for="leftSeats">Left Seats</label>
+          <tui-input
+            id="leftSeats"
+            tuiTextfieldSize="m"
+            formControlName="leftSeats"
+            [tuiTextfieldLabelOutside]="true"
+          >
+            <input tuiTextfieldLegacy type="number" min="1" max="4" />
+          </tui-input>
+        </div>
 
-      <div>
-        <label for="rightSeats">Right Seats</label>
-        <tui-input
-          id="rightSeats"
-          tuiTextfieldSize="m"
-          formControlName="rightSeats"
-        >
-          <input tuiTextfieldLegacy type="number" min="1" max="4" />
-        </tui-input>
+        <div>
+          <label for="rightSeats">Right Seats</label>
+          <tui-input
+            id="rightSeats"
+            tuiTextfieldSize="m"
+            formControlName="rightSeats"
+            [tuiTextfieldLabelOutside]="true"
+          >
+            <input tuiTextfieldLegacy type="number" min="1" max="4" />
+          </tui-input>
+        </div>
       </div>
 
       <div class="scroll-container">
