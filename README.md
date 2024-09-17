@@ -2,6 +2,8 @@
 
 Welcome to the final project!
 
+![image](https://github.com/user-attachments/assets/a734f693-ee9f-48a4-b26a-0e312751b3a7)
+
 ---
 
 ## Project Overview
