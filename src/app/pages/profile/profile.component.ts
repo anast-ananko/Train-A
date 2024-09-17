@@ -1,4 +1,8 @@
-import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
+import {
+  TuiInputModule,
+  TuiInputPasswordModule,
+  TuiTextfieldControllerModule,
+} from '@taiga-ui/legacy';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -45,6 +49,7 @@ type UserControlsName = 'name' | 'email';
     TuiAutoFocus,
     TuiDialog,
     TuiInputPasswordModule,
+    TuiTextfieldControllerModule,
   ],
   providers: [TuiConfirmService],
   templateUrl: './profile.component.html',

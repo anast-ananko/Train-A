@@ -28,6 +28,7 @@
               id="name"
               tuiTextfieldSize="m"
               [tuiTextfieldCleaner]="true"
+              [tuiTextfieldLabelOutside]="true"
               formControlName="nameEdit"
             >
               <input
@@ -79,6 +80,7 @@
               id="email"
               tuiTextfieldSize="m"
               [tuiTextfieldCleaner]="true"
+              [tuiTextfieldLabelOutside]="true"
               formControlName="emailEdit"
             >
               <input
@@ -138,9 +140,14 @@
       id="password"
       tuiTextfieldSize="m"
       formControlName="passwordEdit"
+      [tuiTextfieldLabelOutside]="true"
       tuiAutoFocus
     >
-      <input tuiTextfieldLegacy placeholder="Enter new password" />
+      <input
+        tuiTextfieldLegacy
+        placeholder="Enter new password"
+        autocomplete="off"
+      />
     </tui-input-password>
     @if (
       passwordForm.touched &&

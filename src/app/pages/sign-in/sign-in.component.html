@@ -5,11 +5,12 @@
       <label for="email">Email</label>
       <tui-input
         id="email"
-        tuiTextfieldSize="m"
+        tuiTextfieldSize="l"
         [tuiTextfieldCleaner]="true"
         formControlName="email"
+        [tuiTextfieldLabelOutside]="true"
       >
-        <input tuiTextfieldLegacy type="email" />
+        <input tuiTextfieldLegacy type="email" autocomplete="on" />
       </tui-input>
       @if (submitted && signInForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
@@ -30,11 +31,12 @@
       <label for="password">Password</label>
       <tui-input-password
         id="password"
-        tuiTextfieldSize="m"
+        tuiTextfieldSize="l"
         [tuiTextfieldCleaner]="true"
         formControlName="password"
+        [tuiTextfieldLabelOutside]="true"
       >
-        <input tuiTextfieldLegacy type="password" />
+        <input tuiTextfieldLegacy type="password" autocomplete="on" />
       </tui-input-password>
       @if (
         submitted &&

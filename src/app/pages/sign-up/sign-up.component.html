@@ -5,11 +5,12 @@
       <label for="email">Email</label>
       <tui-input
         id="email"
-        tuiTextfieldSize="m"
+        tuiTextfieldSize="l"
         [tuiTextfieldCleaner]="true"
+        [tuiTextfieldLabelOutside]="true"
         formControlName="email"
       >
-        <input tuiTextfieldLegacy type="email" />
+        <input tuiTextfieldLegacy type="email" autocomplete="on" />
       </tui-input>
       @if (submitted && signUpForm.controls.email.errors?.["required"]) {
         <tui-error error="Required" />
@@ -30,11 +31,12 @@
       <label for="password">Password</label>
       <tui-input-password
         id="password"
-        tuiTextfieldSize="m"
+        tuiTextfieldSize="l"
         [tuiTextfieldCleaner]="true"
+        [tuiTextfieldLabelOutside]="true"
         formControlName="password"
       >
-        <input tuiTextfieldLegacy type="password" />
+        <input tuiTextfieldLegacy autocomplete="off" />
       </tui-input-password>
       @if (submitted && signUpForm.controls.password.errors?.["required"]) {
         <tui-error error="Required" />
@@ -48,11 +50,12 @@
       <label for="repeatPassword">Repeat Password</label>
       <tui-input-password
         id="repeatPassword"
-        tuiTextfieldSize="m"
+        tuiTextfieldSize="l"
         [tuiTextfieldCleaner]="true"
+        [tuiTextfieldLabelOutside]="true"
         formControlName="repeatPassword"
       >
-        <input tuiTextfieldLegacy type="password" />
+        <input tuiTextfieldLegacy autocomplete="off" />
       </tui-input-password>
       @if (
         submitted && signUpForm.controls.repeatPassword.errors?.["required"]

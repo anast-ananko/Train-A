@@ -10,7 +10,11 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TuiButton, TuiError, TuiLink, TuiTextfield } from '@taiga-ui/core';
-import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
+import {
+  TuiInputModule,
+  TuiInputPasswordModule,
+  TuiTextfieldControllerModule,
+} from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { UserService } from '../../core/services/user.service';
 import { Store } from '../../store/store';
@@ -28,6 +32,7 @@ import { noWhitespaceOnlyValidator } from '../../shared/helpers/noWhitespaceOnly
     TuiError,
     TuiInputModule,
     TuiInputPasswordModule,
+    TuiTextfieldControllerModule,
     TuiTextfield,
   ],
   templateUrl: './sign-in.component.html',

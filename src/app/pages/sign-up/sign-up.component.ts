@@ -9,7 +9,11 @@ import {
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterModule } from '@angular/router';
 import { TuiButton, TuiError, TuiLink, TuiTextfield } from '@taiga-ui/core';
-import { TuiInputModule, TuiInputPasswordModule } from '@taiga-ui/legacy';
+import {
+  TuiInputModule,
+  TuiInputPasswordModule,
+  TuiTextfieldControllerModule,
+} from '@taiga-ui/legacy';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { passwordMatchValidator } from '../../shared/helpers/passwordMatchValidator';
 import { UserService } from '../../core/services/user.service';
@@ -27,6 +31,7 @@ import { minLengthWithoutSpaces } from '../../shared/helpers/minLengthWithoutSpa
     TuiError,
     TuiInputModule,
     TuiInputPasswordModule,
+    TuiTextfieldControllerModule,
     TuiTextfield,
   ],
   templateUrl: './sign-up.component.html',
