@@ -13,7 +13,7 @@ export interface FetchOptions<BodyType = unknown> {
   method?: 'GET' | 'POST' | 'PUT' | 'DELETE';
   params?: { [key: string]: string | number | boolean };
   body?: BodyType;
-  headers?: HeadersInit; // { [key: string]: string };
+  headers?: HeadersInit; // or { [key: string]: string };
   responseType?: 'json' | 'text' | 'blob' | 'none';
   controller?: AbortController;
   timeout?: number;

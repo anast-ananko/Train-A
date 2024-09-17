@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
+import { sha512 } from 'js-sha512';
 import { handleError, ResponseError } from '../errors/responce-error';
 import { FetchInterceptorService } from './fetchInterceptor.service';
 import { FetchOptions, FetchParams, FetchResult } from './fetch.model';
-// import { SHA256 } from 'crypto-js';
 
 @Injectable({
   providedIn: 'root',
@@ -28,6 +28,25 @@ export class FetchClient {
     this.cache.set(key, responce);
   }
 
+  /**
+   * Asynchronously fetches data from a specified URL with given options.
+   *
+   * @template T - The expected response type.
+   * @template BodyType - The type of the request body.
+   * @param {string} url - The URL to fetch data from.
+   * @param {FetchOptions<BodyType>} [options={}] - The options for the fetch request.
+   * @param {string} [options.method='GET'] - The HTTP method to use.
+   * @param {Record<string, any>} [options.params] - The query parameters to include in the URL.
+   * @param {BodyType} [options.body] - The body of the request.
+   * @param {Record<string, string>} [options.headers] - The headers to include in the request.
+   * @param {'json' | 'text' | 'blob' | 'none'} [options.responseType='json']
+   * - The expected response type.
+   * @param {AbortController} [options.controller=new AbortController()]
+   * - The AbortController to use for the request.
+   * @param {number} [options.timeout=5000] - The timeout duration in milliseconds.
+   * @param {boolean} [options.useCache] - Whether to use cached responses.
+   * @returns {Promise<FetchResult<T>>} A promise that resolves to the fetch result.
+   */
   async fetch<T, BodyType = unknown>(
     url: string,
     options: FetchOptions<BodyType> = {},
@@ -80,7 +99,7 @@ export class FetchClient {
       let cachedResponse: Response | undefined;
       let cacheKey: string | undefined;
       if (useCache) {
-        cacheKey = intercept.url; // SHA256(intercept.url).toString();
+        cacheKey = sha512(intercept.url).toString();
         cachedResponse = this.cache.get(cacheKey);
       }
 
